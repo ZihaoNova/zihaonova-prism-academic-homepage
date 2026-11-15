@@ -1,45 +1,149 @@
-type = "card"
-layout = "grid"
+type = "services"
 title = "Services & Tools"
-description = "Professional peer review service and reproducible geospatial research workflows."
+description = "ORCID-verified peer review service across international SCI journals and reproducible geospatial research workflows."
 
-[[sections]]
-title = "Academic Service"
-icon = "users"
-columns = 1
+[[metrics]]
+value = "20"
+label = "Verified Peer Reviews"
+hint = "Across 9 SCI Journals · ORCID"
 
-[[sections.items]]
-title = "Journal Reviewer"
-subtitle = "Remote sensing, forestry, ecology, and environmental science journals"
+[[metrics]]
+value = "4"
+label = "Methodological Workflows"
+hint = "GEE · Python · Process Models"
+
+[[metrics]]
+value = "1 + 5"
+label = "Patent & Software Copyrights"
+hint = "Authorized & Registered"
+
+[[metrics]]
+value = "ORCID"
+label = "Verified Researcher Record"
+hint = "0000-0002-7443-6515"
+url = "https://orcid.org/0000-0002-7443-6515"
+
+[review_service]
+title = "Peer Review Service"
 date = "2021.09 - Present"
-content = "Reviewer for SCI journals including **International Journal of Applied Earth Observation and Geoinformation**, **Agricultural and Forest Meteorology**, **Journal of Cleaner Production**, **Cell Reports**, **CATENA**, **Ecological Indicators**, **Journal of Environmental Management**, and **Urban Climate**."
-tags = ["Peer review", "Remote sensing", "Ecology", "Environmental science"]
+summary = "20 verified manuscript reviews across 9 international SCI journals covering Earth observation, forest meteorology, LUCC simulation, and environmental sustainability."
+verify_label = "ORCID Record (20 / 9)"
+verify_url = "https://orcid.org/0000-0002-7443-6515"
 
-[[sections]]
-title = "Research Tooling & Workflows"
-icon = "wrench"
-columns = 2
+[[review_service.journals]]
+name = "Remote Sensing of Environment"
+short_name = "RSE"
+category = "Remote Sensing"
+field = "Satellite Earth observation & terrestrial monitoring"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "1 review"
 
-[[sections.items]]
-title = "Google Earth Engine workflows"
+[[review_service.journals]]
+name = "International Journal of Applied Earth Observation and Geoinformation"
+short_name = "JAG"
+category = "Remote Sensing"
+field = "Earth observation, spatial analysis & geoinformatics"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "3 reviews"
+
+[[review_service.journals]]
+name = "CATENA"
+category = "Geosciences"
+field = "Landscape evolution, soil & geo-ecology"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "1 review"
+
+[[review_service.journals]]
+name = "Urban Climate"
+category = "Geosciences"
+field = "Urban climatology & thermal remote sensing"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "3 reviews"
+
+[[review_service.journals]]
+name = "Agricultural and Forest Meteorology"
+short_name = "AFM"
+category = "Forestry"
+field = "Forest meteorology, canopy & carbon fluxes"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "4 reviews"
+
+[[review_service.journals]]
+name = "Ecological Indicators"
+category = "Environment"
+field = "Ecosystem monitoring, carbon & attribution"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "3 reviews"
+
+[[review_service.journals]]
+name = "Cell Reports Sustainability"
+category = "Environment"
+field = "Interdisciplinary sustainability & Earth systems"
+indexing = "SCI"
+publisher = "Cell Press"
+reviews = "1 review"
+
+[[review_service.journals]]
+name = "Journal of Environmental Management"
+short_name = "JEM"
+category = "Environment"
+field = "Land management & ecological restoration"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "3 reviews"
+
+[[review_service.journals]]
+name = "Journal of Cleaner Production"
+short_name = "JCP"
+category = "Environment"
+field = "Environmental sustainability & carbon accounting"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "1 review"
+
+[workflows]
+title = "Research Software & Methodological Workflows"
+
+[[workflows.items]]
+category = "Disturbance & Stand Age"
+title = "Google Earth Engine Workflows"
 subtitle = "Multi-source remote sensing and time-series analysis"
-content = "Cloud-based preprocessing and feature extraction for Landsat, Sentinel, climate, terrain, and ecological covariates used in forest age and LUCC studies."
-tags = ["GEE", "Remote sensing", "Time series"]
+description = "Cloud-based preprocessing and spectral feature extraction for Landsat, Sentinel, climate, terrain, and ecological covariates powering disturbance detection and forest age estimation."
+provenance = "Applied in IEEE TGRS (2023) & Remote Sensing (2022)"
+link_label = "TGRS 2023"
+link_url = "https://ieeexplore.ieee.org/document/10272710/"
+tags = ["GEE", "LandTrendr", "CCDC", "Time Series"]
 
-[[sections.items]]
-title = "Geospatial Python pipelines"
+[[workflows.items]]
+category = "Spatial Computing Infrastructure"
+title = "Geospatial Python Pipelines"
 subtitle = "Rasterio, xarray, Dask, and batch geoprocessing"
-content = "Python workflows for scalable raster processing, tiled computation, scenario data preparation, and reproducible spatial analysis."
+description = "Modular Python pipelines for scalable tiled raster computation, multi-scenario environmental covariate harmonization, and reproducible regional carbon-cycle modeling."
+provenance = "Foundation for 1 patent & 5 registered software copyrights"
 tags = ["Python", "Rasterio", "xarray", "Dask"]
 
-[[sections.items]]
-title = "Raster validation and smoke checks"
-subtitle = "Data QA for large spatial products"
-content = "Validation routines for CRS, nodata, spatial extent, resolution, class values, and batch output integrity across GeoTIFF and NetCDF workflows."
+[[workflows.items]]
+category = "Data Integrity & QA"
+title = "Raster Validation & Smoke Checks"
+subtitle = "Automated quality assurance for large spatial products"
+description = "Validation routines verifying coordinate reference systems, nodata masks, spatial alignment, resolution consistency, class integrity, and batch output completeness across GeoTIFF and NetCDF datasets."
+provenance = "Applied to GeoTIFF & NetCDF AGC storage products"
+link_label = "GSIS 2025"
+link_url = "https://www.tandfonline.com/doi/full/10.1080/10095020.2024.2440615"
 tags = ["GeoTIFF", "NetCDF", "QA", "Validation"]
 
-[[sections.items]]
-title = "Machine learning and deep learning"
-subtitle = "RF, XGBoost, CNN, and LSTM"
-content = "Modeling workflows for forest attribute estimation, disturbance analysis, land-change drivers, and remote-sensing-based ecological prediction."
-tags = ["RF", "XGBoost", "CNN", "LSTM"]
+[[workflows.items]]
+category = "AI & Process-Model Coupling"
+title = "Machine Learning & Process Modeling"
+subtitle = "RF, XGBoost, CNN, LSTM, BIOME-BGC, and InTEC"
+description = "Integrated modeling pipelines bridging machine learning / deep learning feature attribution with process-based forest carbon simulation under SSP-RCP climate and LUCC scenarios."
+provenance = "Applied in AFM (2025) & Ecological Indicators (2025)"
+link_label = "AFM 2025"
+link_url = "https://linkinghub.elsevier.com/retrieve/pii/S0168192325000826"
+tags = ["RF / XGBoost", "CNN / LSTM", "BIOME-BGC", "InTEC"]

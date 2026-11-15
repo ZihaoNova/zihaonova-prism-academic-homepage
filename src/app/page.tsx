@@ -10,6 +10,7 @@ import {
   CardPageConfig,
   ProjectItem,
   ProjectsPageConfig,
+  ServicesPageConfig,
 } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 
@@ -38,7 +39,8 @@ type PageData =
   | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
   | { type: 'text'; id: string; config: TextPageConfig; content: string }
   | { type: 'card'; id: string; config: CardPageConfig }
-  | { type: 'projects'; id: string; config: ProjectsPageConfig };
+  | { type: 'projects'; id: string; config: ProjectsPageConfig }
+  | { type: 'services'; id: string; config: ServicesPageConfig };
 
 function processSections(sections: SectionConfig[], locale?: string): SectionConfig[] {
   return sections.map((section: SectionConfig) => {
@@ -173,6 +175,14 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
             type: 'projects',
             id: item.target,
             config: pageConfig as ProjectsPageConfig,
+          } as PageData;
+        }
+
+        if (pageConfig.type === 'services') {
+          return {
+            type: 'services',
+            id: item.target,
+            config: pageConfig as ServicesPageConfig,
           } as PageData;
         }
 

@@ -1,5 +1,5 @@
 export interface BasePageConfig {
-    type: 'about' | 'publication' | 'card' | 'text' | 'projects';
+    type: 'about' | 'publication' | 'card' | 'text' | 'projects' | 'services';
     title: string;
     description?: string;
 }
@@ -74,4 +74,70 @@ export interface ProjectsPageConfig extends BasePageConfig {
     type: 'projects';
     categories?: ProjectCategory[];
     items: ProjectItem[];
+}
+
+export interface ServiceMetric {
+    value: string;
+    label: string;
+    hint?: string;
+    url?: string;
+}
+
+export interface ServiceJournal {
+    name: string;
+    short_name?: string;
+    category: string;
+    field?: string;
+    indexing?: string;
+    publisher?: string;
+    reviews?: string;
+    role?: string;
+}
+
+export interface ReviewServiceSection {
+    title: string;
+    role?: string;
+    date?: string;
+    summary?: string;
+    verify_label?: string;
+    verify_url?: string;
+    journals: ServiceJournal[];
+}
+
+export interface AcademicRoleItem {
+    title: string;
+    role_type?: string;
+    subtitle?: string;
+    date?: string;
+    description: string;
+    tags?: string[];
+}
+
+export interface AcademicRolesSection {
+    title: string;
+    items: AcademicRoleItem[];
+}
+
+export interface ServiceWorkflowItem {
+    title: string;
+    category?: string;
+    subtitle?: string;
+    description: string;
+    provenance?: string;
+    link_label?: string;
+    link_url?: string;
+    tags?: string[];
+}
+
+export interface ServiceWorkflowsSection {
+    title: string;
+    items: ServiceWorkflowItem[];
+}
+
+export interface ServicesPageConfig extends BasePageConfig {
+    type: 'services';
+    metrics?: ServiceMetric[];
+    review_service?: ReviewServiceSection;
+    academic_roles?: AcademicRolesSection;
+    workflows?: ServiceWorkflowsSection;
 }

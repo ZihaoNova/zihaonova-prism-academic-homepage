@@ -1,45 +1,149 @@
-type = "card"
-layout = "grid"
+type = "services"
 title = "服务与工具"
-description = "专业审稿服务与可复现地理空间研究工作流。"
+description = "基于 ORCID 认证的国际 SCI 期刊同行评议记录与可复现地理空间研究工作流。"
 
-[[sections]]
-title = "学术服务"
-icon = "users"
-columns = 1
+[[metrics]]
+value = "20"
+label = "累计同行评议审稿篇次"
+hint = "覆盖 9 本国际 SCI 期刊 · ORCID"
 
-[[sections.items]]
-title = "期刊审稿人"
-subtitle = "遥感、林业、生态与环境科学相关期刊"
+[[metrics]]
+value = "4"
+label = "核心科研方法流"
+hint = "GEE · Python · 过程模型"
+
+[[metrics]]
+value = "1 + 5"
+label = "授权专利与软件著作权"
+hint = "1 项发明专利 · 5 项软著"
+
+[[metrics]]
+value = "ORCID"
+label = "学者学术认证档案"
+hint = "0000-0002-7443-6515"
+url = "https://orcid.org/0000-0002-7443-6515"
+
+[review_service]
+title = "同行评议与期刊审稿"
 date = "2021.09 - 至今"
-content = "担任多个 SCI 期刊审稿人，包括 **International Journal of Applied Earth Observation and Geoinformation**、**Agricultural and Forest Meteorology**、**Journal of Cleaner Production**、**Cell Reports**、**CATENA**、**Ecological Indicators**、**Journal of Environmental Management** 和 **Urban Climate**。"
-tags = ["同行评议", "遥感", "生态", "环境科学"]
+summary = "已完成 9 本国际 SCI 期刊共 20 篇稿件同行评议，涵盖卫星对地观测、森林气象与碳水通量、LUCC 情景模拟及环境可持续发展等方向。"
+verify_label = "ORCID 审稿记录 (20 篇 / 9 刊)"
+verify_url = "https://orcid.org/0000-0002-7443-6515"
 
-[[sections]]
-title = "科研工具与工作流"
-icon = "wrench"
-columns = 2
+[[review_service.journals]]
+name = "Remote Sensing of Environment"
+short_name = "RSE"
+category = "遥感"
+field = "卫星对地观测与陆表生态遥感"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "审稿 1 篇"
 
-[[sections.items]]
+[[review_service.journals]]
+name = "International Journal of Applied Earth Observation and Geoinformation"
+short_name = "JAG"
+category = "遥感"
+field = "对地观测、空间分析与地理信息科学"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "审稿 3 篇"
+
+[[review_service.journals]]
+name = "CATENA"
+category = "地球科学"
+field = "景观演变、土壤与地生态过程"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "审稿 1 篇"
+
+[[review_service.journals]]
+name = "Urban Climate"
+category = "地球科学"
+field = "城市气候、热环境与遥感监测"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "审稿 3 篇"
+
+[[review_service.journals]]
+name = "Agricultural and Forest Meteorology"
+short_name = "AFM"
+category = "林学"
+field = "农林气象、冠层过程与碳水通量"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "审稿 4 篇"
+
+[[review_service.journals]]
+name = "Ecological Indicators"
+category = "环境"
+field = "生态系统监测、碳指标与归因"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "审稿 3 篇"
+
+[[review_service.journals]]
+name = "Cell Reports Sustainability"
+category = "环境"
+field = "交叉学科可持续发展与地球系统"
+indexing = "SCI"
+publisher = "Cell Press"
+reviews = "审稿 1 篇"
+
+[[review_service.journals]]
+name = "Journal of Environmental Management"
+short_name = "JEM"
+category = "环境"
+field = "土地管理、生态修复与环境决策"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "审稿 3 篇"
+
+[[review_service.journals]]
+name = "Journal of Cleaner Production"
+short_name = "JCP"
+category = "环境"
+field = "环境可持续性与碳核算系统分析"
+indexing = "SCI"
+publisher = "Elsevier"
+reviews = "审稿 1 篇"
+
+[workflows]
+title = "科研方法基础设施与工具"
+
+[[workflows.items]]
+category = "森林扰动与林龄反演"
 title = "Google Earth Engine 工作流"
-subtitle = "多源遥感与时间序列分析"
-content = "面向 Landsat、Sentinel、气候、地形和生态协变量的云端预处理与特征提取。"
-tags = ["GEE", "遥感", "时间序列"]
+subtitle = "多源遥感与长时间序列分析"
+description = "面向 Landsat、Sentinel 及气候、地形与生态协变量的云端预处理与光谱特征提取流程，支撑连续扰动检测与林龄时空制图。"
+provenance = "应用于 IEEE TGRS (2023) 与 Remote Sensing (2022)"
+link_label = "TGRS 2023"
+link_url = "https://ieeexplore.ieee.org/document/10272710/"
+tags = ["GEE", "LandTrendr", "CCDC", "时间序列"]
 
-[[sections.items]]
+[[workflows.items]]
+category = "空间计算流水线"
 title = "地理空间 Python 流水线"
-subtitle = "Rasterio、xarray、Dask 与批处理"
-content = "用于可扩展栅格处理、分块计算、情景数据准备和可复现空间分析的 Python 工作流。"
+subtitle = "Rasterio、xarray、Dask 与大规模批处理"
+description = "构建可扩展的栅格分块并行计算、多情景气候与人文驱动因子对齐及区域碳循环自动化批处理流程。"
+provenance = "支撑 1 项授权发明专利与 5 项软件著作权研发"
 tags = ["Python", "Rasterio", "xarray", "Dask"]
 
-[[sections.items]]
+[[workflows.items]]
+category = "空间数据质量控制"
 title = "栅格验证与快速检查"
-subtitle = "大规模空间产品质量控制"
-content = "检查 CRS、nodata、空间范围、分辨率、类别值和批量输出完整性，服务 GeoTIFF 与 NetCDF 工作流。"
-tags = ["GeoTIFF", "NetCDF", "质量控制", "验证"]
+subtitle = "大规模空间产品自动化质检"
+description = "针对 GeoTIFF 与 NetCDF 批量产出自动校验坐标系、Nodata 掩膜、空间范围对齐、分辨率一致性与类别完整性。"
+provenance = "服务浙江省森林地上碳储量时空数据集质检"
+link_label = "GSIS 2025"
+link_url = "https://www.tandfonline.com/doi/full/10.1080/10095020.2024.2440615"
+tags = ["GeoTIFF", "NetCDF", "质量控制", "数据校验"]
 
-[[sections.items]]
-title = "机器学习与深度学习"
-subtitle = "RF、XGBoost、CNN 和 LSTM"
-content = "用于森林属性估算、扰动分析、土地变化驱动因子分析和遥感生态预测的建模工作流。"
-tags = ["RF", "XGBoost", "CNN", "LSTM"]
+[[workflows.items]]
+category = "人工智能与过程模型耦合"
+title = "机器学习与生态过程建模"
+subtitle = "RF、XGBoost、CNN、LSTM、BIOME-BGC 与 InTEC"
+description = "将机器学习/深度学习预测归因与生态过程模型深度耦合，用于 SSP-RCP 气候与土地变化情景下的森林碳动态模拟。"
+provenance = "应用于 AFM (2025) 与 Ecological Indicators (2025)"
+link_label = "AFM 2025"
+link_url = "https://linkinghub.elsevier.com/retrieve/pii/S0168192325000826"
+tags = ["RF / XGBoost", "CNN / LSTM", "BIOME-BGC", "InTEC"]

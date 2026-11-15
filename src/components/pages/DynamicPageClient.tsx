@@ -4,12 +4,14 @@ import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
 import ProjectsPage from '@/components/pages/ProjectsPage';
+import ServicesPage from '@/components/pages/ServicesPage';
 import { Publication } from '@/types/publication';
 import {
   PublicationPageConfig,
   TextPageConfig,
   CardPageConfig,
   ProjectsPageConfig,
+  ServicesPageConfig,
 } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
@@ -17,7 +19,8 @@ export type DynamicPageLocaleData =
   | { type: 'publication'; config: PublicationPageConfig; publications: Publication[] }
   | { type: 'text'; config: TextPageConfig; content: string }
   | { type: 'card'; config: CardPageConfig }
-  | { type: 'projects'; config: ProjectsPageConfig };
+  | { type: 'projects'; config: ProjectsPageConfig }
+  | { type: 'services'; config: ServicesPageConfig };
 
 interface DynamicPageClientProps {
   dataByLocale: Record<string, DynamicPageLocaleData>;
@@ -46,6 +49,9 @@ export default function DynamicPageClient({ dataByLocale, defaultLocale }: Dynam
       )}
       {pageData.type === 'projects' && (
         <ProjectsPage config={pageData.config} />
+      )}
+      {pageData.type === 'services' && (
+        <ServicesPage config={pageData.config} />
       )}
     </div>
   );
