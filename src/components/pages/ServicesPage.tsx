@@ -6,7 +6,6 @@ import {
     BookOpenCheck,
     Cpu,
     ExternalLink,
-    FileText,
     GraduationCap,
     ShieldCheck,
 } from 'lucide-react';
@@ -14,75 +13,20 @@ import {
     AcademicRolesSection,
     ReviewServiceSection,
     ServiceJournal,
-    ServiceMetric,
     ServicesPageConfig,
     ServiceWorkflowsSection,
 } from '@/types/page';
 import { useMessages } from '@/lib/i18n/useMessages';
 
 /**
- * Top snapshot bar summarizing verified academic service, research tooling, and IP credentials.
- */
-function MetricsStrip({ metrics, embedded }: { metrics: ServiceMetric[]; embedded: boolean }) {
-    if (metrics.length === 0) {
-        return null;
-    }
-
-    return (
-        <div className={`grid grid-cols-2 ${embedded ? 'sm:grid-cols-2' : 'lg:grid-cols-4'} gap-3 mb-8`}>
-            {metrics.map((metric) => {
-                const body = (
-                    <div className="h-full rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-3.5 py-2.5 transition-all duration-200 hover:border-accent/50 hover:shadow-sm flex flex-col justify-between">
-                        <div className="flex items-start justify-between gap-2">
-                            <span className="font-serif text-lg sm:text-xl font-bold text-primary tabular-nums leading-tight">
-                                {metric.value}
-                            </span>
-                            {metric.url && (
-                                <ExternalLink className="h-3.5 w-3.5 text-accent shrink-0 mt-0.5" />
-                            )}
-                        </div>
-                        <div className="mt-1.5">
-                            <p className="text-xs font-medium text-neutral-600 dark:text-neutral-500 leading-snug">
-                                {metric.label}
-                            </p>
-                            {metric.hint && (
-                                <p className="text-[11px] font-medium text-accent mt-0.5 tabular-nums">
-                                    {metric.hint}
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                );
-
-                if (metric.url) {
-                    return (
-                        <a
-                            key={metric.label}
-                            href={metric.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                        >
-                            {body}
-                        </a>
-                    );
-                }
-
-                return <div key={metric.label}>{body}</div>;
-            })}
-        </div>
-    );
-}
-
-/**
- * Single SCI journal review tile styled compactly in academic bibliography typography with indexing and review-count badges.
+ * Single SCI journal review tile styled compactly with indexing and review-count badges.
  */
 function JournalTile({ journal }: { journal: ServiceJournal }) {
     return (
         <div className="rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 border-l-2 border-l-accent/80 p-3.5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-2.5">
             <div>
                 <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-serif italic font-semibold text-sm text-primary leading-snug">
+                    <h3 className="font-semibold text-sm text-primary leading-snug">
                         {journal.name}
                     </h3>
                     {journal.short_name && (
@@ -358,42 +302,18 @@ function WorkflowsSectionView({
                             </p>
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800 space-y-3">
-                            {(item.provenance || (item.link_url && item.link_label)) && (
-                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                    {item.provenance && (
-                                        <span className="inline-flex items-center gap-1.5 text-neutral-600 dark:text-neutral-500 font-medium">
-                                            <FileText className="h-3.5 w-3.5 text-accent shrink-0" />
-                                            <span>{item.provenance}</span>
-                                        </span>
-                                    )}
-                                    {item.link_url && item.link_label && (
-                                        <a
-                                            href={item.link_url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1 font-medium text-accent hover:underline shrink-0"
-                                        >
-                                            <span>{item.link_label}</span>
-                                            <ExternalLink className="h-3 w-3" />
-                                        </a>
-                                    )}
-                                </div>
-                            )}
-
-                            {item.tags && item.tags.length > 0 && (
-                                <div className="flex flex-wrap gap-1.5">
-                                    {item.tags.map((tag) => (
-                                        <span
-                                            key={tag}
-                                            className="text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/60 px-2 py-0.5 rounded border border-slate-200/80 dark:border-slate-700/70"
-                                        >
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+                        {item.tags && item.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+                                {item.tags.map((tag) => (
+                                    <span
+                                        key={tag}
+                                        className="text-xs text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/60 px-2 py-0.5 rounded border border-slate-200/80 dark:border-slate-700/70"
+                                    >
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 ))}
             </div>
@@ -429,10 +349,6 @@ export default function ServicesPage({
                     </p>
                 )}
             </div>
-
-            {config.metrics && config.metrics.length > 0 && (
-                <MetricsStrip metrics={config.metrics} embedded={embedded} />
-            )}
 
             <div className={embedded ? 'space-y-8' : 'space-y-12'}>
                 {config.review_service && config.review_service.journals.length > 0 && (

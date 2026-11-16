@@ -1,27 +1,6 @@
 type = "services"
 title = "服务与工具"
-description = "基于 ORCID 认证的国际 SCI 期刊同行评议记录与可复现地理空间研究工作流。"
-
-[[metrics]]
-value = "20"
-label = "累计同行评议审稿篇次"
-hint = "覆盖 9 本国际 SCI 期刊 · ORCID"
-
-[[metrics]]
-value = "4"
-label = "核心科研方法流"
-hint = "GEE · Python · 过程模型"
-
-[[metrics]]
-value = "1 + 5"
-label = "授权专利与软件著作权"
-hint = "1 项发明专利 · 5 项软著"
-
-[[metrics]]
-value = "ORCID"
-label = "学者学术认证档案"
-hint = "0000-0002-7443-6515"
-url = "https://orcid.org/0000-0002-7443-6515"
+description = "国际 SCI 期刊同行评议服务与地理空间核心科研工作流。"
 
 [review_service]
 title = "同行评议与期刊审稿"
@@ -108,42 +87,28 @@ publisher = "Elsevier"
 reviews = "审稿 1 篇"
 
 [workflows]
-title = "科研方法基础设施与工具"
+title = "科研软件与方法工作流"
 
 [[workflows.items]]
-category = "森林扰动与林龄反演"
 title = "Google Earth Engine 工作流"
 subtitle = "多源遥感与长时间序列分析"
-description = "面向 Landsat、Sentinel 及气候、地形与生态协变量的云端预处理与光谱特征提取流程，支撑连续扰动检测与林龄时空制图。"
-provenance = "应用于 IEEE TGRS (2023) 与 Remote Sensing (2022)"
-link_label = "TGRS 2023"
-link_url = "https://ieeexplore.ieee.org/document/10272710/"
+description = "基于云平台的 Landsat、Sentinel 影像预处理、光谱特征提取与长时间序列森林扰动检测。"
 tags = ["GEE", "LandTrendr", "CCDC", "时间序列"]
 
 [[workflows.items]]
-category = "空间计算流水线"
 title = "地理空间 Python 流水线"
-subtitle = "Rasterio、xarray、Dask 与大规模批处理"
-description = "构建可扩展的栅格分块并行计算、多情景气候与人文驱动因子对齐及区域碳循环自动化批处理流程。"
-provenance = "支撑 1 项授权发明专利与 5 项软件著作权研发"
+subtitle = "Rasterio、xarray、Dask 与批处理计算"
+description = "支持大规模栅格分块并行计算、多源空间数据对齐与区域自动化批处理分析。"
 tags = ["Python", "Rasterio", "xarray", "Dask"]
 
 [[workflows.items]]
-category = "空间数据质量控制"
-title = "栅格验证与快速检查"
-subtitle = "大规模空间产品自动化质检"
-description = "针对 GeoTIFF 与 NetCDF 批量产出自动校验坐标系、Nodata 掩膜、空间范围对齐、分辨率一致性与类别完整性。"
-provenance = "服务浙江省森林地上碳储量时空数据集质检"
-link_label = "GSIS 2025"
-link_url = "https://www.tandfonline.com/doi/full/10.1080/10095020.2024.2440615"
+title = "栅格数据验证与质量控制"
+subtitle = "空间数据集自动化质检"
+description = "针对 GeoTIFF 与 NetCDF 数据自动校验坐标系、Nodata 掩膜、空间对齐、分辨率一致性与数据完整性。"
 tags = ["GeoTIFF", "NetCDF", "质量控制", "数据校验"]
 
 [[workflows.items]]
-category = "人工智能与过程模型耦合"
 title = "机器学习与生态过程建模"
 subtitle = "RF、XGBoost、CNN、LSTM、BIOME-BGC 与 InTEC"
-description = "将机器学习/深度学习预测归因与生态过程模型深度耦合，用于 SSP-RCP 气候与土地变化情景下的森林碳动态模拟。"
-provenance = "应用于 AFM (2025) 与 Ecological Indicators (2025)"
-link_label = "AFM 2025"
-link_url = "https://linkinghub.elsevier.com/retrieve/pii/S0168192325000826"
+description = "耦合机器学习/深度学习与生态过程模型，开展多情景下森林碳循环时空动态模拟。"
 tags = ["RF / XGBoost", "CNN / LSTM", "BIOME-BGC", "InTEC"]

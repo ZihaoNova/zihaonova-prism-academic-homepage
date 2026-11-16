@@ -1,27 +1,6 @@
 type = "services"
 title = "Services & Tools"
-description = "ORCID-verified peer review service across international SCI journals and reproducible geospatial research workflows."
-
-[[metrics]]
-value = "20"
-label = "Verified Peer Reviews"
-hint = "Across 9 SCI Journals · ORCID"
-
-[[metrics]]
-value = "4"
-label = "Methodological Workflows"
-hint = "GEE · Python · Process Models"
-
-[[metrics]]
-value = "1 + 5"
-label = "Patent & Software Copyrights"
-hint = "Authorized & Registered"
-
-[[metrics]]
-value = "ORCID"
-label = "Verified Researcher Record"
-hint = "0000-0002-7443-6515"
-url = "https://orcid.org/0000-0002-7443-6515"
+description = "Peer review service for international SCI journals and core geospatial research workflows."
 
 [review_service]
 title = "Peer Review Service"
@@ -111,39 +90,25 @@ reviews = "1 review"
 title = "Research Software & Methodological Workflows"
 
 [[workflows.items]]
-category = "Disturbance & Stand Age"
 title = "Google Earth Engine Workflows"
-subtitle = "Multi-source remote sensing and time-series analysis"
-description = "Cloud-based preprocessing and spectral feature extraction for Landsat, Sentinel, climate, terrain, and ecological covariates powering disturbance detection and forest age estimation."
-provenance = "Applied in IEEE TGRS (2023) & Remote Sensing (2022)"
-link_label = "TGRS 2023"
-link_url = "https://ieeexplore.ieee.org/document/10272710/"
+subtitle = "Multi-source remote sensing & time-series analysis"
+description = "Cloud-based preprocessing, spectral feature extraction, and time-series disturbance detection using Landsat and Sentinel imagery."
 tags = ["GEE", "LandTrendr", "CCDC", "Time Series"]
 
 [[workflows.items]]
-category = "Spatial Computing Infrastructure"
 title = "Geospatial Python Pipelines"
-subtitle = "Rasterio, xarray, Dask, and batch geoprocessing"
-description = "Modular Python pipelines for scalable tiled raster computation, multi-scenario environmental covariate harmonization, and reproducible regional carbon-cycle modeling."
-provenance = "Foundation for 1 patent & 5 registered software copyrights"
+subtitle = "Rasterio, xarray, Dask & batch geoprocessing"
+description = "Scalable tiled raster computation, multi-source spatial data alignment, and automated regional batch processing."
 tags = ["Python", "Rasterio", "xarray", "Dask"]
 
 [[workflows.items]]
-category = "Data Integrity & QA"
-title = "Raster Validation & Smoke Checks"
-subtitle = "Automated quality assurance for large spatial products"
-description = "Validation routines verifying coordinate reference systems, nodata masks, spatial alignment, resolution consistency, class integrity, and batch output completeness across GeoTIFF and NetCDF datasets."
-provenance = "Applied to GeoTIFF & NetCDF AGC storage products"
-link_label = "GSIS 2025"
-link_url = "https://www.tandfonline.com/doi/full/10.1080/10095020.2024.2440615"
+title = "Raster Validation & Quality Control"
+subtitle = "Automated quality checks for spatial datasets"
+description = "Automated verification of coordinate systems, nodata masks, spatial alignment, resolution consistency, and data completeness."
 tags = ["GeoTIFF", "NetCDF", "QA", "Validation"]
 
 [[workflows.items]]
-category = "AI & Process-Model Coupling"
 title = "Machine Learning & Process Modeling"
-subtitle = "RF, XGBoost, CNN, LSTM, BIOME-BGC, and InTEC"
-description = "Integrated modeling pipelines bridging machine learning / deep learning feature attribution with process-based forest carbon simulation under SSP-RCP climate and LUCC scenarios."
-provenance = "Applied in AFM (2025) & Ecological Indicators (2025)"
-link_label = "AFM 2025"
-link_url = "https://linkinghub.elsevier.com/retrieve/pii/S0168192325000826"
+subtitle = "RF, XGBoost, CNN, LSTM, BIOME-BGC & InTEC"
+description = "Coupling machine learning / deep learning with ecological process models for multi-scenario forest carbon cycle simulation."
 tags = ["RF / XGBoost", "CNN / LSTM", "BIOME-BGC", "InTEC"]
