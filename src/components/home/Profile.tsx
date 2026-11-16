@@ -13,6 +13,7 @@ import { MapPinIcon as MapPinSolidIcon, EnvelopeIcon as EnvelopeSolidIcon } from
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import { Github, Linkedin, Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
+import type { ServiceMetric } from '@/types/page';
 import { withBasePath } from '@/lib/sitePath.mjs';
 import { useMessages } from '@/lib/i18n/useMessages';
 
@@ -57,9 +58,10 @@ interface ProfileProps {
     social: SiteConfig['social'];
     features: SiteConfig['features'];
     researchInterests?: string[];
+    profileMetrics?: ServiceMetric[];
 }
 
-export default function Profile({ author, social, features, researchInterests }: ProfileProps) {
+export default function Profile({ author, social, features, researchInterests, profileMetrics }: ProfileProps) {
     const messages = useMessages();
 
     const [hasLiked, setHasLiked] = useState(false);
@@ -340,6 +342,42 @@ export default function Profile({ author, social, features, researchInterests }:
                     );
                 })}
             </div>
+
+            {/* Scholar Metrics */}
+            {profileMetrics && profileMetrics.length > 0 && (
+                <div
+                    className="bg-neutral-100 dark:bg-neutral-800 rounded-lg py-3 px-2 mb-3.5 grid grid-cols-3 divide-x divide-neutral-200/80 dark:divide-neutral-700/30 text-center transition-all duration-200 hover:shadow-md"
+                    style={{ fontFamily: 'Arial, "Microsoft YaHei", sans-serif' }}
+                >
+                    {profileMetrics.map((metric, index) => {
+                        const inner = (
+                            <>
+                                <div className="text-lg font-bold text-primary tabular-nums leading-tight group-hover:text-accent transition-colors duration-200">
+                                    {metric.value}
+                                </div>
+                                <div className="text-xs text-neutral-600 dark:text-neutral-500 mt-1">
+                                    {metric.label}
+                                </div>
+                            </>
+                        );
+                        return metric.url ? (
+                            <a
+                                key={index}
+                                href={metric.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group block px-1.5 focus:outline-none"
+                            >
+                                {inner}
+                            </a>
+                        ) : (
+                            <div key={index} className="px-1.5">
+                                {inner}
+                            </div>
+                        );
+                    })}
+                </div>
+            )}
 
             {/* Research Interests */}
             {researchInterests && researchInterests.length > 0 && (

@@ -1,11 +1,16 @@
 [[news]]
 date = "2026-06"
-content = "🚀🚀 Launched this PRISM-based backup academic homepage."
+tag = "SITE"
+content = "Launched this PRISM-based backup academic homepage."
 
 [[news]]
 date = "2025-07"
-content = "🎉🎉 One paper was accepted by Ecological Indicators."
+tag = "PAPER"
+content = "One paper was accepted by Ecological Indicators."
+link = "https://www.sciencedirect.com/science/article/pii/S1470160X2500059X"
 
 [[news]]
 date = "2025-04"
-content = "🎉🎉 One paper was accepted by Agricultural and Forest Meteorology."
+tag = "PAPER"
+content = "One paper was accepted by Agricultural and Forest Meteorology."
+link = "https://linkinghub.elsevier.com/retrieve/pii/S0168192325000826"

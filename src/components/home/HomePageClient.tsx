@@ -12,7 +12,7 @@ import ProjectsPage from '@/components/pages/ProjectsPage';
 import ServicesPage from '@/components/pages/ServicesPage';
 import type { SiteConfig } from '@/lib/config';
 import { Publication } from '@/types/publication';
-import { CardPageConfig, ProjectItem, ProjectsPageConfig, PublicationPageConfig, ServicesPageConfig, TextPageConfig } from '@/types/page';
+import { CardPageConfig, ProjectItem, ProjectsPageConfig, PublicationPageConfig, ServiceMetric, ServicesPageConfig, TextPageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
 interface SectionConfig {
@@ -42,6 +42,7 @@ export interface HomePageLocaleData {
   features: SiteConfig['features'];
   enableOnePageMode?: boolean;
   researchInterests?: string[];
+  profileMetrics?: ServiceMetric[];
   pagesToShow: PageData[];
 }
 
@@ -68,6 +69,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
             social={data.social}
             features={data.features}
             researchInterests={data.researchInterests}
+            profileMetrics={data.profileMetrics}
           />
         </div>
 

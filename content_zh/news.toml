@@ -1,11 +1,16 @@
 [[news]]
 date = "2026-06"
-content = "🚀🚀 学术个人主页利用PRISM重新架构并上线维护。"
+tag = "主页"
+content = "学术个人主页利用PRISM重新架构并上线维护。"
 
 [[news]]
 date = "2025-07"
-content = "🎉🎉 Ecological Indicators 期刊上发表一篇学术论文。"
+tag = "论文"
+content = "Ecological Indicators 期刊上发表一篇学术论文。"
+link = "https://www.sciencedirect.com/science/article/pii/S1470160X2500059X"
 
 [[news]]
 date = "2025-04"
-content = "🎉🎉 Agricultural and Forest Meteorology 期刊上发表一篇学术论文。"
+tag = "论文"
+content = "Agricultural and Forest Meteorology 期刊上发表一篇学术论文。"
+link = "https://linkinghub.elsevier.com/retrieve/pii/S0168192325000826"

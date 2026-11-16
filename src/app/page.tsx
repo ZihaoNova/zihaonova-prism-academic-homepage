@@ -10,6 +10,7 @@ import {
   CardPageConfig,
   ProjectItem,
   ProjectsPageConfig,
+  ServiceMetric,
   ServicesPageConfig,
 } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
@@ -32,6 +33,9 @@ interface SectionConfig {
 interface NewsItem {
   date: string;
   content: string;
+  tag?: string;
+  link?: string;
+  link_label?: string;
 }
 
 type PageData =
@@ -119,8 +123,12 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
   const localeConfig = getConfig(locale);
   const enableOnePageMode = localeConfig.features.enable_one_page_mode;
 
-  const aboutConfig = getPageConfig<{ profile?: { research_interests?: string[] }; sections?: SectionConfig[] }>('about', locale);
+  const aboutConfig = getPageConfig<{
+    profile?: { research_interests?: string[]; metrics?: ServiceMetric[] };
+    sections?: SectionConfig[];
+  }>('about', locale);
   const researchInterests = aboutConfig?.profile?.research_interests;
+  const profileMetrics = aboutConfig?.profile?.metrics;
 
   let pagesToShow: PageData[] = [];
 
@@ -203,6 +211,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     features: localeConfig.features,
     enableOnePageMode,
     researchInterests,
+    profileMetrics,
     pagesToShow,
   };
 }

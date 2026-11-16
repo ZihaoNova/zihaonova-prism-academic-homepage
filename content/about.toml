@@ -10,6 +10,20 @@ research_interests = [
   "Geospatial data analysis"
 ]
 
+[[profile.metrics]]
+value = "1,086"
+label = "Citations"
+url = "https://scholar.google.com/citations?user=HwPlKVIAAAAJ&hl=en"
+
+[[profile.metrics]]
+value = "21"
+label = "h-index"
+url = "https://scholar.google.com/citations?user=HwPlKVIAAAAJ&hl=en"
+
+[[profile.metrics]]
+value = "7"
+label = "1st-Author SCI"
+
 [[sections]]
 id = "about"
 type = "markdown"
