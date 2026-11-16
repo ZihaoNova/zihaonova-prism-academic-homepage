@@ -10,9 +10,10 @@ import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
 import ProjectsPage from '@/components/pages/ProjectsPage';
 import ServicesPage from '@/components/pages/ServicesPage';
+import ResearchPage from '@/components/pages/ResearchPage';
 import type { SiteConfig } from '@/lib/config';
 import { Publication } from '@/types/publication';
-import { CardPageConfig, ProjectItem, ProjectsPageConfig, PublicationPageConfig, ServiceMetric, ServicesPageConfig, TextPageConfig } from '@/types/page';
+import { CardPageConfig, ProjectItem, ProjectsPageConfig, PublicationPageConfig, ResearchPageConfig, ServiceMetric, ServicesPageConfig, TextPageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
 interface SectionConfig {
@@ -34,7 +35,8 @@ type PageData =
   | { type: 'text'; id: string; config: TextPageConfig; content: string }
   | { type: 'card'; id: string; config: CardPageConfig }
   | { type: 'projects'; id: string; config: ProjectsPageConfig }
-  | { type: 'services'; id: string; config: ServicesPageConfig };
+  | { type: 'services'; id: string; config: ServicesPageConfig }
+  | { type: 'research'; id: string; config: ResearchPageConfig };
 
 export interface HomePageLocaleData {
   author: SiteConfig['author'];
@@ -144,6 +146,12 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               )}
               {page.type === 'services' && (
                 <ServicesPage
+                  config={page.config}
+                  embedded={true}
+                />
+              )}
+              {page.type === 'research' && (
+                <ResearchPage
                   config={page.config}
                   embedded={true}
                 />

@@ -10,6 +10,7 @@ import {
   CardPageConfig,
   ProjectsPageConfig,
   ServicesPageConfig,
+  ResearchPageConfig,
 } from '@/types/page';
 
 import { Metadata } from 'next';
@@ -60,6 +61,13 @@ function loadDynamicPageData(slug: string, locale?: string): DynamicPageLocaleDa
     return {
       type: 'services',
       config: pageConfig as ServicesPageConfig,
+    };
+  }
+
+  if (pageConfig.type === 'research') {
+    return {
+      type: 'research',
+      config: pageConfig as ResearchPageConfig,
     };
   }
 

@@ -1,5 +1,5 @@
 export interface BasePageConfig {
-    type: 'about' | 'publication' | 'card' | 'text' | 'projects' | 'services';
+    type: 'about' | 'publication' | 'card' | 'text' | 'projects' | 'services' | 'research';
     title: string;
     description?: string;
 }
@@ -140,4 +140,39 @@ export interface ServicesPageConfig extends BasePageConfig {
     review_service?: ReviewServiceSection;
     academic_roles?: AcademicRolesSection;
     workflows?: ServiceWorkflowsSection;
+}
+
+export interface ResearchPipelineStep {
+    step: string;
+    phase: string;
+    title: string;
+    methods: string;
+    target_id: string;
+}
+
+export interface ResearchPaperRef {
+    venue: string;
+    title: string;
+    url: string;
+}
+
+export interface ResearchPillarItem {
+    id: string;
+    step: string;
+    phase: string;
+    title: string;
+    subtitle: string;
+    image: string;
+    caption?: string;
+    overview: string;
+    highlights?: string[];
+    tags?: string[];
+    papers?: ResearchPaperRef[];
+}
+
+export interface ResearchPageConfig extends BasePageConfig {
+    type: 'research';
+    framework_title?: string;
+    pipeline?: ResearchPipelineStep[];
+    pillars: ResearchPillarItem[];
 }

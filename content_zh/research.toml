@@ -1,30 +1,102 @@
-type = "card"
+type = "research"
 title = "研究"
-description = "我的研究结合遥感、土地变化模拟、林龄动态和生态过程模型，量化森林对气候变化与人类活动的响应。"
+description = "围绕亚热带森林碳循环核心科学问题，整合多源定量遥感、土地覆盖时空模拟与生态过程模型，构建“历史林龄重构—未来格局推演—碳汇过程归因”三位一体的研究体系。"
+framework_title = "研究体系架构 · 从历史遥感重构到未来碳循环过程归因"
 
-[[items]]
-title = "基于扰动与恢复检测的林龄估算"
-subtitle = "LandTrendr / CCDC、遥感、机器学习"
-date = "TGRS 2023"
+[[pipeline]]
+step = "01"
+phase = "历史状态重构"
+title = "森林扰动监测与林龄时空反演"
+methods = "Landsat / Sentinel · LandTrendr / CCDC · 随机森林"
+target_id = "pillar-forest-age"
+
+[[pipeline]]
+step = "02"
+phase = "未来格局推演"
+title = "气候与人类驱动下 LUCC 多情景模拟"
+methods = "BPNN-CA-Markov · FLUS / PLUS-SD · RCP / SSP 情景"
+target_id = "pillar-lucc-simulation"
+
+[[pipeline]]
+step = "03"
+phase = "碳汇过程归因"
+title = "森林碳储量与 NEP 过程建模及归因"
+methods = "BIOME-BGC / InTEC · PLS-SEM · 地理探测器"
+target_id = "pillar-forest-carbon"
+
+[[pillars]]
+id = "pillar-forest-age"
+step = "01"
+phase = "历史状态重构"
+title = "基于扰动与恢复检测的时间序列林龄估算"
+subtitle = "LandTrendr / CCDC · 多源遥感时间序列 · 机器学习建模"
 image = "/research/forest-age.png"
-content = "结合森林扰动与恢复检测以及随机森林建模，开展时间序列林龄制图，为亚热带森林林龄空间估算提供支撑。"
-tags = ["林龄", "LandTrendr", "CCDC", "遥感", "机器学习"]
-link = "https://ieeexplore.ieee.org/document/10272710/"
+caption = "长时序遥感森林扰动恢复检测与像素级林龄空间反演框架"
+overview = "林龄是决定森林生态系统碳汇能力演替规律的关键生物物理参数。针对亚热带复杂地形区缺乏连续高分辨率历史林龄数据的难题，本方向利用数十年长时序卫星观测捕捉森林干扰与恢复历史，融合机器学习算法重构空间显式林龄动态产品，为碳循环过程模型提供核心本底输入。"
+highlights = [
+  "联合 LandTrendr 与 CCDC 光谱轨迹分割算法，精准识别长时序 Landsat 影像中的森林采伐、火烧等扰动事件与恢复起始年份。",
+  "综合森林恢复年限、多源光谱特征、地形与气候协变量构建随机森林反演模型，实现未扰动林与次生恢复林像素级林龄协同制图。"
+]
 
-[[items]]
-title = "气候与人类活动影响下的 LUCC 模拟"
-subtitle = "FLUS / PLUS-SD、元胞自动机、情景模拟"
-date = "Remote Sensing 2022"
+[[pillars.papers]]
+venue = "IEEE TGRS 2023"
+title = "An Algorithm of Forest Age Estimation Based on the Forest Disturbance and Recovery Detection"
+url = "https://ieeexplore.ieee.org/document/10272710/"
+
+[[pillars]]
+id = "pillar-lucc-simulation"
+step = "02"
+phase = "未来格局推演"
+title = "气候变化与人类活动耦合下的 LUCC 多情景模拟"
+subtitle = "BPNN-CA-Markov · FLUS / PLUS-SD · 多情景空间推演"
 image = "/research/lucc-simulation.png"
-content = "基于元胞自动机、FLUS 和 BPNN-CA-Markov 等模型，模拟不同气候与人类活动情景下的土地利用/覆盖变化。"
-tags = ["LUCC", "元胞自动机", "情景模拟", "遥感"]
-link = "https://www.mdpi.com/2072-4292/14/7/1698"
+caption = "耦合自然气候梯度与社会经济驱动因子的多情景土地覆盖时空模拟"
+overview = "土地利用/覆盖变化（LUCC）直接改变森林面积消长与景观结构配置。本方向将多期遥感分类数据与元胞自动机、神经网络及系统动力学模型相结合，推演不同气候变化（RCP / SSP）与人类发展政策情景下区域土地覆盖与森林类型的未来空间演变轨迹。"
+highlights = [
+  "构建耦合自然气候因子、地形条件与社会经济人类活动的 BPNN-CA-Markov 与 FLUS 多情景空间模拟框架。",
+  "定量刻画城镇扩张、耕地保护与亚热带不同森林类型（竹林、针叶林、阔叶林等）至 2100 年的时空竞争与转换规律。"
+]
 
-[[items]]
-title = "森林碳储量与 NEP 预测"
-subtitle = "BIOME-BGC / InTEC、PLS-SEM、SSP-RCP 情景"
-date = "AFM 2025"
+[[pillars.papers]]
+venue = "Remote Sensing 2022"
+title = "Simulating Future LUCC by Coupling Climate Change and Human Effects Based on Multi-Phase Remote Sensing Data"
+url = "https://www.mdpi.com/2072-4292/14/7/1698"
+
+[[pillars.papers]]
+venue = "ISPRS IJGI 2020"
+title = "Spatiotemporal LUCC Simulation under Different RCP Scenarios Based on the BPNN_CA_Markov Model: A Case Study of Bamboo Forest in Anji County"
+url = "https://www.mdpi.com/2220-9964/9/12/718"
+
+[[pillars.papers]]
+venue = "遥感学报 2025"
+title = "土地利用/覆盖变化及其对森林碳收支影响研究综述 (Review of research on LUCC and its impact on forest carbon balance)"
+url = "https://www.ygxb.ac.cn/zh/article/doi/10.11834/jrs.20233169/"
+
+[[pillars]]
+id = "pillar-forest-carbon"
+step = "03"
+phase = "碳汇过程归因"
+title = "亚热带森林碳储量与 NEP 百年演变预测及驱动归因"
+subtitle = "BIOME-BGC / InTEC · PLS-SEM · 地理探测器 · SSP-RCP 情景"
 image = "/research/forest-carbon.png"
-content = "将 LUCC、林龄变化、生态过程模型和情景归因分析相结合，开展森林碳储量估算与 NEP 预测。"
-tags = ["森林碳", "NEP", "BIOME-BGC", "InTEC", "SSP-RCP"]
-link = "https://linkinghub.elsevier.com/retrieve/pii/S0168192325000826"
+caption = "耦合 LUCC、林龄动态与生态过程模型的亚热带森林碳汇百年模拟与归因"
+overview = "在历史林龄反演与未来 LUCC 情景推演的基础上，本方向将空间显式土地覆盖变化、森林老化过程与生态过程模型（BIOME-BGC、InTEC）深度耦合，系统模拟并归因 1980—2100 年不同 SSP-RCP 情景下亚热带森林地上碳储量（AGC）与净生态系统生产力（NEP）的演变机制。"
+highlights = [
+  "打通“遥感参数反演—LUCC 情景预测—林龄动态推演—碳循环过程模拟”全链条耦合建模流程，实现区域尺度百年跨度碳收支动态评估。",
+  "结合偏最小二乘结构方程模型（PLS-SEM）与地理探测器，定量剥离气候变化、林龄演替与土地覆盖转换对森林碳汇变化的直接与间接交互效应。"
+]
+
+[[pillars.papers]]
+venue = "AFM 2025"
+title = "Integrating land use/cover change (LUCC) with forest aging to project and attribute net ecosystem productivity (NEP) of subtropical forests from 1980 to 2100 under four SSP-RCP scenarios"
+url = "https://linkinghub.elsevier.com/retrieve/pii/S0168192325000826"
+
+[[pillars.papers]]
+venue = "Ecol. Indic. 2025"
+title = "Centennial spatiotemporal evolution of AGC in subtropical forests and key driving factors based on process modeling and geography detector"
+url = "https://www.sciencedirect.com/science/article/pii/S1470160X2500059X"
+
+[[pillars.papers]]
+venue = "GSIS 2025"
+title = "Assessing the impact of land use and cover change on above-ground carbon storage in subtropical forests: A case study of Zhejiang Province, China"
+url = "https://www.tandfonline.com/doi/full/10.1080/10095020.2024.2440615"

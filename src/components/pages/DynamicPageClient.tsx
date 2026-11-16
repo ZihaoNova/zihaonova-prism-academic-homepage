@@ -5,6 +5,7 @@ import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
 import ProjectsPage from '@/components/pages/ProjectsPage';
 import ServicesPage from '@/components/pages/ServicesPage';
+import ResearchPage from '@/components/pages/ResearchPage';
 import { Publication } from '@/types/publication';
 import {
   PublicationPageConfig,
@@ -12,6 +13,7 @@ import {
   CardPageConfig,
   ProjectsPageConfig,
   ServicesPageConfig,
+  ResearchPageConfig,
 } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
@@ -20,7 +22,8 @@ export type DynamicPageLocaleData =
   | { type: 'text'; config: TextPageConfig; content: string }
   | { type: 'card'; config: CardPageConfig }
   | { type: 'projects'; config: ProjectsPageConfig }
-  | { type: 'services'; config: ServicesPageConfig };
+  | { type: 'services'; config: ServicesPageConfig }
+  | { type: 'research'; config: ResearchPageConfig };
 
 interface DynamicPageClientProps {
   dataByLocale: Record<string, DynamicPageLocaleData>;
@@ -36,8 +39,10 @@ export default function DynamicPageClient({ dataByLocale, defaultLocale }: Dynam
     return null;
   }
 
+  const containerWidth = pageData.type === 'research' ? 'max-w-5xl' : 'max-w-4xl';
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className={`${containerWidth} mx-auto px-4 sm:px-6 lg:px-8 py-12`}>
       {pageData.type === 'publication' && (
         <PublicationsList config={pageData.config} publications={pageData.publications} />
       )}
@@ -52,6 +57,9 @@ export default function DynamicPageClient({ dataByLocale, defaultLocale }: Dynam
       )}
       {pageData.type === 'services' && (
         <ServicesPage config={pageData.config} />
+      )}
+      {pageData.type === 'research' && (
+        <ResearchPage config={pageData.config} />
       )}
     </div>
   );
