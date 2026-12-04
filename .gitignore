@@ -43,3 +43,7 @@ next-env.d.ts
 
 # wrangler
 .wrangler
+
+# git worktrees & superpowers scratch
+.worktrees/
+.superpowers/
