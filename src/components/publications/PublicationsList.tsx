@@ -20,6 +20,23 @@ import FormattedBibTeXText from './FormattedBibTeXText';
 import PublicationImageCarousel from './PublicationImageCarousel';
 import PublicationMetricBadges from './PublicationMetricBadges';
 
+const HIGHLIGHTED_NAMES = new Set(['Zihao Huang', '黄子豪']);
+
+function HighlightedPeopleList({ names, className }: { names: string[]; className: string }) {
+    return (
+        <p className={className}>
+            {names.map((person, idx) => (
+                <span key={`${person}-${idx}`}>
+                    <span className={HIGHLIGHTED_NAMES.has(person.trim()) ? 'font-semibold text-accent' : ''}>
+                        {person}
+                    </span>
+                    {idx < names.length - 1 && ', '}
+                </span>
+            ))}
+        </p>
+    );
+}
+
 interface PublicationsListProps {
     config: PublicationPageConfig;
     publications: Publication[];
@@ -350,6 +367,138 @@ export default function PublicationsList({ config, publications, embedded = fals
                     ))
                 )}
             </div>
+
+            {/* Invention Patents */}
+            {config.patents && config.patents.length > 0 && (
+                <section id="patents" className="mt-12 scroll-mt-24">
+                    <h2 className={`${embedded ? 'text-xl' : 'text-2xl'} font-serif font-bold text-primary mb-4`}>
+                        {config.patents_title || messages.publications.patentsTitle}
+                    </h2>
+                    <div className="space-y-4">
+                        {config.patents.map((patent) => (
+                            <div
+                                key={patent.id}
+                                className="bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
+                            >
+                                <h3 className={`${embedded ? 'text-lg' : 'text-xl'} font-semibold text-primary mb-2 leading-tight`}>
+                                    {patent.title}
+                                </h3>
+                                {patent.inventors && patent.inventors.length > 0 && (
+                                    <HighlightedPeopleList
+                                        names={patent.inventors}
+                                        className={`${embedded ? 'text-sm' : 'text-base'} text-neutral-600 dark:text-neutral-400 mb-2`}
+                                    />
+                                )}
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400 mb-3">
+                                    <span className="font-mono px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                                        {messages.publications.patentNumber}: {patent.patent_number}
+                                    </span>
+                                    {patent.publication_number && (
+                                        <span className="font-mono px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                                            {messages.publications.publicationNumber}: {patent.publication_number}
+                                        </span>
+                                    )}
+                                    {patent.status && (
+                                        <span className="px-2.5 py-1 rounded-md bg-accent/10 text-accent font-medium">
+                                            {patent.status}
+                                        </span>
+                                    )}
+                                </div>
+                                <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-2 flex flex-wrap gap-x-4 gap-y-1">
+                                    <span>{messages.publications.grantDate}: {patent.grant_date}</span>
+                                    {patent.application_date && (
+                                        <span>{messages.publications.applicationDate}: {patent.application_date}</span>
+                                    )}
+                                    {patent.certificate_number && (
+                                        <span>{messages.publications.certificateNumber}: {patent.certificate_number}</span>
+                                    )}
+                                    {patent.patentee && (
+                                        <span>{messages.publications.patentee}: {patent.patentee}</span>
+                                    )}
+                                </p>
+                                {patent.summary && (
+                                    <p className="text-sm text-neutral-600 dark:text-neutral-500 mt-2 leading-relaxed">
+                                        {patent.summary}
+                                    </p>
+                                )}
+                                {patent.url && (
+                                    <div className="flex flex-wrap gap-2 mt-4">
+                                        <a
+                                            href={patent.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                        >
+                                            {messages.publications.viewRecord}
+                                        </a>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {/* Software Copyrights */}
+            {config.software && config.software.length > 0 && (
+                <section id="software" className="mt-10 scroll-mt-24">
+                    <h2 className={`${embedded ? 'text-xl' : 'text-2xl'} font-serif font-bold text-primary mb-4`}>
+                        {config.software_title || messages.publications.softwareTitle}
+                    </h2>
+                    <div className="space-y-4">
+                        {config.software.map((item) => (
+                            <div
+                                key={item.id}
+                                className="bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
+                            >
+                                <h3 className={`${embedded ? 'text-lg' : 'text-xl'} font-semibold text-primary mb-2 leading-tight`}>
+                                    {item.title}
+                                </h3>
+                                {item.developers && item.developers.length > 0 && (
+                                    <HighlightedPeopleList
+                                        names={item.developers}
+                                        className={`${embedded ? 'text-sm' : 'text-base'} text-neutral-600 dark:text-neutral-400 mb-2`}
+                                    />
+                                )}
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400 mb-2">
+                                    {item.registration_number && (
+                                        <span className="font-mono px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                                            {messages.publications.registrationNumber}: {item.registration_number}
+                                        </span>
+                                    )}
+                                    {item.date && (
+                                        <span className="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                                            {item.date}
+                                        </span>
+                                    )}
+                                    {item.status && (
+                                        <span className="px-2.5 py-1 rounded-md bg-accent/10 text-accent font-medium">
+                                            {item.status}
+                                        </span>
+                                    )}
+                                </div>
+                                {item.summary && (
+                                    <p className="text-sm text-neutral-600 dark:text-neutral-500 mt-2 leading-relaxed">
+                                        {item.summary}
+                                    </p>
+                                )}
+                                {item.url && (
+                                    <div className="flex flex-wrap gap-2 mt-4">
+                                        <a
+                                            href={item.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                        >
+                                            {messages.publications.viewRecord}
+                                        </a>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            )}
         </motion.div>
     );
 }

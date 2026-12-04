@@ -56,6 +56,16 @@ export interface LocaleMessages {
     nextImage: string;
     imagePosition: string;
     imageGallery: string;
+    patentsTitle: string;
+    softwareTitle: string;
+    patentNumber: string;
+    publicationNumber: string;
+    certificateNumber: string;
+    grantDate: string;
+    applicationDate: string;
+    patentee: string;
+    registrationNumber: string;
+    viewRecord: string;
   };
   footer: {
     lastUpdated: string;
@@ -121,6 +131,16 @@ const en: LocaleMessages = {
     nextImage: 'Next image',
     imagePosition: 'Image {current} of {total}',
     imageGallery: 'Publication image gallery',
+    patentsTitle: 'Invention Patents',
+    softwareTitle: 'Software Copyrights',
+    patentNumber: 'Patent No.',
+    publicationNumber: 'Pub. No.',
+    certificateNumber: 'Cert. No.',
+    grantDate: 'Granted',
+    applicationDate: 'Filed',
+    patentee: 'Patentee',
+    registrationNumber: 'Reg. No.',
+    viewRecord: 'Record',
   },
   footer: {
     lastUpdated: 'Last updated',
@@ -186,6 +206,16 @@ const zh: LocaleMessages = {
     nextImage: '下一张图片',
     imagePosition: '第 {current} 张，共 {total} 张',
     imageGallery: '论文图片轮播',
+    patentsTitle: '授权发明专利',
+    softwareTitle: '软件著作权',
+    patentNumber: '专利号',
+    publicationNumber: '授权公告号',
+    certificateNumber: '证书号',
+    grantDate: '授权公告日',
+    applicationDate: '申请日',
+    patentee: '专利权人',
+    registrationNumber: '登记号',
+    viewRecord: '检索链接',
   },
   footer: {
     lastUpdated: '最近更新',

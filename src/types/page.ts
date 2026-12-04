@@ -4,9 +4,41 @@ export interface BasePageConfig {
     description?: string;
 }
 
+export interface PatentItem {
+    id: string;
+    title: string;
+    inventors: string[];
+    patent_number: string;
+    publication_number?: string;
+    certificate_number?: string;
+    patentee?: string;
+    application_date?: string;
+    grant_date: string;
+    status?: string;
+    summary?: string;
+    url?: string;
+    tags?: string[];
+}
+
+export interface SoftwareItem {
+    id: string;
+    title: string;
+    developers?: string[];
+    registration_number?: string;
+    date?: string;
+    status?: string;
+    summary?: string;
+    url?: string;
+    tags?: string[];
+}
+
 export interface PublicationPageConfig extends BasePageConfig {
     type: 'publication';
     source: string;
+    patents_title?: string;
+    patents?: PatentItem[];
+    software_title?: string;
+    software?: SoftwareItem[];
 }
 
 export interface TextPageConfig extends BasePageConfig {
