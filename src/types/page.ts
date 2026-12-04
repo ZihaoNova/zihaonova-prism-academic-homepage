@@ -61,6 +61,7 @@ export interface ProjectItem {
     code_id?: string;
     featured?: boolean;
     home_featured?: boolean;
+    href?: string;
     tags?: string[];
     links?: ProjectLink[];
 }

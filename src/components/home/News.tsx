@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { useMessages } from '@/lib/i18n/useMessages';
 
 export interface NewsItem {
@@ -41,14 +42,24 @@ export default function News({ items, title }: NewsProps) {
                             </span>
                         )}
                         {item.link ? (
-                            <a
-                                href={item.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-sm text-neutral-700 hover:text-accent transition-colors duration-200"
-                            >
-                                {item.content}
-                            </a>
+                            item.link.startsWith('/') ? (
+                                <Link
+                                    href={item.link}
+                                    prefetch={true}
+                                    className="text-sm text-neutral-700 hover:text-accent transition-colors duration-200"
+                                >
+                                    {item.content}
+                                </Link>
+                            ) : (
+                                <a
+                                    href={item.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-sm text-neutral-700 hover:text-accent transition-colors duration-200"
+                                >
+                                    {item.content}
+                                </a>
+                            )
                         ) : (
                             <p className="text-sm text-neutral-700">{item.content}</p>
                         )}

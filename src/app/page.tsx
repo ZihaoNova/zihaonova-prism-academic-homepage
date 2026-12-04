@@ -18,7 +18,7 @@ import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list' | 'projects';
+  type: 'markdown' | 'publications' | 'list' | 'projects' | 'research';
   title?: string;
   source?: string;
   filter?: string;
@@ -26,6 +26,7 @@ interface SectionConfig {
   content?: string;
   publications?: Publication[];
   projects?: ProjectItem[];
+  viewAllHref?: string;
   items?: NewsItem[];
   sort_by?: string;
   sortBy?: string;
@@ -113,6 +114,27 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
         return {
           ...section,
           projects: featured.slice(0, section.limit || 3),
+        };
+      }
+      case 'research': {
+        const researchData = getTomlContent<ResearchPageConfig>(section.source || 'research.toml', locale);
+        const pillars = researchData?.pillars || [];
+        const highlights: ProjectItem[] = pillars
+          .slice(0, section.limit || 3)
+          .map((pillar) => ({
+            id: pillar.id,
+            title: pillar.title,
+            category: 'research',
+            role: pillar.phase,
+            image: pillar.image,
+            summary: pillar.caption || pillar.overview,
+            tags: pillar.tags,
+            href: `/research/#${encodeURIComponent(pillar.id)}`,
+          }));
+        return {
+          ...section,
+          projects: highlights,
+          viewAllHref: '/research',
         };
       }
       default:

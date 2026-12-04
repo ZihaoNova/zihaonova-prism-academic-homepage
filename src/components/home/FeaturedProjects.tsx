@@ -11,16 +11,19 @@ import { useMessages } from '@/lib/i18n/useMessages';
 interface FeaturedProjectsProps {
     projects: ProjectItem[];
     title?: string;
+    viewAllHref?: string;
     enableOnePageMode?: boolean;
 }
 
 export default function FeaturedProjects({
     projects,
     title,
+    viewAllHref,
     enableOnePageMode = false,
 }: FeaturedProjectsProps) {
     const messages = useMessages();
     const resolvedTitle = title || messages.home.featuredProjects;
+    const resolvedViewAllHref = viewAllHref || (enableOnePageMode ? '/#projects' : '/projects');
 
     if (!projects || projects.length === 0) {
         return null;
@@ -35,7 +38,7 @@ export default function FeaturedProjects({
             <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl font-serif font-bold text-primary">{resolvedTitle}</h2>
                 <Link
-                    href={enableOnePageMode ? '/#projects' : '/projects'}
+                    href={resolvedViewAllHref}
                     prefetch={true}
                     className="text-accent hover:text-accent-dark text-sm font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm px-2 py-1"
                 >
@@ -45,9 +48,9 @@ export default function FeaturedProjects({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {projects.map((project, index) => {
-                    const href = enableOnePageMode
+                    const href = project.href || (enableOnePageMode
                         ? `/#projects`
-                        : `/projects/#${encodeURIComponent(project.id)}`;
+                        : `/projects/#${encodeURIComponent(project.id)}`);
                     const badge = project.status || project.category_label;
 
                     return (

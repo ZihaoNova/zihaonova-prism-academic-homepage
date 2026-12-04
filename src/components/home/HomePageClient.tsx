@@ -18,7 +18,7 @@ import { useLocaleStore } from '@/lib/stores/localeStore';
 
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list' | 'projects';
+  type: 'markdown' | 'publications' | 'list' | 'projects' | 'research';
   title?: string;
   source?: string;
   filter?: string;
@@ -26,6 +26,7 @@ interface SectionConfig {
   content?: string;
   publications?: Publication[];
   projects?: ProjectItem[];
+  viewAllHref?: string;
   items?: NewsItem[];
 }
 
@@ -103,6 +104,21 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         key={section.id}
                         projects={section.projects || []}
                         title={section.title}
+                        viewAllHref={section.viewAllHref}
+                        enableOnePageMode={data.enableOnePageMode}
+                      />
+                    );
+                  case 'research':
+                    return (
+                      <FeaturedProjects
+                        key={section.id}
+                        projects={
+                          data.enableOnePageMode
+                            ? (section.projects || []).map((project) => ({ ...project, href: '/#research' }))
+                            : (section.projects || [])
+                        }
+                        title={section.title}
+                        viewAllHref={data.enableOnePageMode ? '/#research' : (section.viewAllHref || '/research')}
                         enableOnePageMode={data.enableOnePageMode}
                       />
                     );
