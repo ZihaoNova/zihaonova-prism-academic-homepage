@@ -282,7 +282,7 @@ export default function ProjectsPage({
             </div>
 
             {/* Category Filters */}
-            {categoryTabs.length > 0 && (
+            {categoryTabs.length > 1 && (
                 <div className="flex flex-wrap items-center gap-2 mb-8">
                     <button
                         type="button"
