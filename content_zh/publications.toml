@@ -1,4 +1,26 @@
 type = "publication"
-title = "论文"
-description = "围绕森林遥感、土地利用/覆盖变化模拟、林龄估算和森林碳循环模拟的研究论文。"
+title = "论文与知识产权"
+description = "围绕森林遥感、土地利用/覆盖变化模拟、林龄估算和森林碳循环模拟的研究论文、授权发明专利及软件著作权成果。"
 source = "publications.bib"
+patents_title = "授权发明专利"
+software_title = "软件著作权"
+
+[[patents]]
+id = "patent-forest-age-2026"
+title = "一种结合森林干扰与恢复事件的时间序列林龄制图方法"
+inventors = ["黄子豪", "杜华强", "李雪建", "毛方杰"]
+patent_number = "ZL 2022 1 1624705.1"
+publication_number = "CN 115797501 B"
+certificate_number = "第9353347号"
+patentee = "浙江农林大学"
+application_date = "2022-12-16"
+grant_date = "2026-10-23"
+status = "已授权 · 第一发明人"
+summary = "耦合长时间序列遥感森林干扰事件检测与扰动后恢复演替轨迹，实现亚热带森林像素级时间序列林龄高精度制图。"
+
+[[software]]
+id = "software-copyrights-5"
+title = "登记软件著作权（共 5 项）"
+developers = ["黄子豪"]
+status = "已登记 5 项"
+summary = "涵盖地理空间遥感数据批处理、森林扰动与林龄时间序列反演及森林碳循环模拟分析系统等 5 项国家计算机软件著作权（具体登记号待后续补充拆分）。"

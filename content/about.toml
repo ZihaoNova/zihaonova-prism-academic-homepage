@@ -31,10 +31,10 @@ source = "bio.md"
 title = "About"
 
 [[sections]]
-id = "featured_projects"
-type = "projects"
-title = "Featured Projects"
-source = "projects.toml"
+id = "research_highlights"
+type = "research"
+title = "Research Highlights"
+source = "research.toml"
 limit = 3
 
 [[sections]]

@@ -31,10 +31,10 @@ source = "bio.md"
 title = "关于"
 
 [[sections]]
-id = "featured_projects"
-type = "projects"
-title = "代表性项目"
-source = "projects.toml"
+id = "research_highlights"
+type = "research"
+title = "核心研究方向"
+source = "research.toml"
 limit = 3
 
 [[sections]]
