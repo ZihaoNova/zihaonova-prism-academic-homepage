@@ -1,0 +1,2 @@
+Notice given to user for literature-search-openalex skill on 2026-12-05T19:03:00+08:00:
+Users must review the OpenAlex terms of service at https://help.openalex.org/ and always check the license of individual papers retrieved via the skill for any usage restrictions.

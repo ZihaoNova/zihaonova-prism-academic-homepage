@@ -69,3 +69,20 @@ test('supports Option 1b segmented section tabs in PublicationsList and software
     assert.equal(sw?.count, 5, `${file} software-copyrights-5 should declare count = 5`);
   }
 });
+
+test('PublicationsList makes paper titles clickable links using DOI with URL fallback', () => {
+  const list = read('src/components/publications/PublicationsList.tsx');
+  assert.match(list, /const articleUrl = pub\.doi \? `https:\/\/doi\.org\/\$\{pub\.doi\}` : pub\.url;/);
+  assert.match(list, /<h3[\s\S]*?<a[\s\S]*?href=\{articleUrl\}[\s\S]*?<FormattedBibTeXText/);
+});
+
+test('publications.bib has unique verified DOIs and OpenAlex abstracts', () => {
+  const bib = read('content/publications.bib');
+  const doiMatches = [...bib.matchAll(/^\s*doi\s*=\s*\{([^}]+)\}/gm)].map((m) => m[1].trim().toLowerCase());
+  assert.equal(doiMatches.length, 7);
+  assert.equal(new Set(doiMatches).size, 7, 'Every paper in publications.bib must have a unique DOI');
+  assert.match(bib, /@article\{huang2023forestAge,[\s\S]*?doi\s*=\s*\{10\.1109\/tgrs\.2023\.3322163\}/i);
+
+  const abstractMatches = [...bib.matchAll(/^\s*abstract\s*=\s*\{[^}]+\}/gm)];
+  assert.ok(abstractMatches.length >= 6, 'Expected at least 6 papers with official abstracts');
+});

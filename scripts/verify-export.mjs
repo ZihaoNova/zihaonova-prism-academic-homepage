@@ -9,9 +9,13 @@ const requiredAssets = [
   'research/forest-age.png',
   'research/lucc-simulation.png',
   'research/forest-carbon.png',
-  'papers/forest-age.png',
-  'papers/lucc-simulation.png',
-  'papers/forest-carbon.png',
+  'papers/huang2023forestAge/page-1.png',
+  'papers/huang2025nepProjection/page-1.png',
+  'papers/huang2025agcStorage/page-2.png',
+  'papers/huang2025ecologicalIndicators/page-1.png',
+  'papers/huang2022futureLUCC/page-1.png',
+  'papers/huang2020bambooLUCC/page-1.png',
+  'papers/huang2025luccReview/page-1.png',
   'favicon.svg',
 ];
 const requiredFiles = [...requiredPages, ...requiredAssets];
