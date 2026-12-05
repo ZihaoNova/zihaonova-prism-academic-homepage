@@ -37,12 +37,12 @@ export default function News({ items, title }: NewsProps) {
                             {item.date}
                         </span>
                         {item.tag && (
-                            <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-500 border border-neutral-200 dark:border-slate-700/60 min-w-[3rem] text-center flex-shrink-0 leading-normal">
+                            <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-500 border border-neutral-200 dark:border-slate-700/60 min-w-[4rem] text-center flex-shrink-0 leading-normal">
                                 {item.tag}
                             </span>
                         )}
                         {item.link ? (
-                            item.link.startsWith('/') ? (
+                            item.link.startsWith('/') && !item.link.startsWith('//') ? (
                                 <Link
                                     href={item.link}
                                     prefetch={true}

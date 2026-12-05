@@ -10,6 +10,7 @@ test('News uses Next.js Link for internal routes and anchor _blank for external 
   assert.match(news, /item\.link\.startsWith\(['"]\/['"]\)/);
   assert.match(news, /<Link[\s\S]*?href=\{item\.link\}/);
   assert.match(news, /target="_blank"/);
+  assert.match(news, /min-w-\[4rem\]/);
 });
 
 test('Home page supports research highlights sourced from research.toml pillars', () => {
