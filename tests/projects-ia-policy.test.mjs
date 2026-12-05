@@ -11,14 +11,15 @@ test('ProjectsPage hides redundant category pills when one or zero categories ha
   assert.match(projectsPage, /categoryTabs\.length\s*>\s*1/);
 });
 
-test('bilingual news.toml pins the 2026-10 patent announcement linking to /publications/#patents', () => {
+test('bilingual news.toml pins a concise 2026-10 patent announcement linking to /publications/#patents', () => {
   for (const file of ['content/news.toml', 'content_zh/news.toml']) {
     const data = readToml(file);
     const first = data.news?.[0];
     assert.ok(first, `${file} must have a leading news entry`);
     assert.equal(first.date, '2026-10');
     assert.equal(first.link, '/publications/#patents');
-    assert.match(first.content, /ZL 2022 1 1624705\.1/);
+    assert.equal(first.content.includes('ZL 2022 1 1624705.1'), false, `${file} news item must stay concise without full patent details`);
+    assert.match(first.content, /patent|发明专利/i);
   }
 });
 
