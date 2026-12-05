@@ -66,6 +66,9 @@ export interface LocaleMessages {
     patentee: string;
     registrationNumber: string;
     viewRecord: string;
+    papersTab: string;
+    patentsTab: string;
+    softwareTab: string;
   };
   footer: {
     lastUpdated: string;
@@ -141,6 +144,9 @@ const en: LocaleMessages = {
     patentee: 'Patentee',
     registrationNumber: 'Reg. No.',
     viewRecord: 'Record',
+    papersTab: 'Journal Articles',
+    patentsTab: 'Invention Patents',
+    softwareTab: 'Software Copyrights',
   },
   footer: {
     lastUpdated: 'Last updated',
@@ -216,6 +222,9 @@ const zh: LocaleMessages = {
     patentee: '专利权人',
     registrationNumber: '登记号',
     viewRecord: '检索链接',
+    papersTab: '期刊论文',
+    patentsTab: '授权发明专利',
+    softwareTab: '软件著作权',
   },
   footer: {
     lastUpdated: '最近更新',

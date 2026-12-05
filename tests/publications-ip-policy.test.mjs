@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { parse } from 'smol-toml';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -24,6 +25,9 @@ test('defines PatentItem, SoftwareItem, and bilingual i18n labels', () => {
     'patentee',
     'registrationNumber',
     'viewRecord',
+    'papersTab',
+    'patentsTab',
+    'softwareTab',
   ]) {
     assert.equal(
       (messages.match(new RegExp(`${key}:`, 'g')) ?? []).length,
@@ -47,4 +51,21 @@ test('renders #patents and #software sections below papers in PublicationsList w
     list.indexOf('filteredPublications.map') < list.indexOf('id="patents"'),
     '#patents section must appear below the journal publications list',
   );
+});
+
+test('supports Option 1b segmented section tabs in PublicationsList and software count in TOML', () => {
+  const pageTypes = read('src/types/page.ts');
+  const list = read('src/components/publications/PublicationsList.tsx');
+
+  assert.match(pageTypes, /count\?:\s*number/);
+  assert.match(list, /useState<'all'\s*\|\s*'papers'\s*\|\s*'patents'\s*\|\s*'software'>\('all'\)/);
+  assert.match(list, /activeSection === 'all' \|\| activeSection === 'papers'/);
+  assert.match(list, /activeSection === 'all' \|\| activeSection === 'patents'/);
+  assert.match(list, /activeSection === 'all' \|\| activeSection === 'software'/);
+
+  for (const file of ['content/publications.toml', 'content_zh/publications.toml']) {
+    const data = parse(read(file));
+    const sw = data.software?.find((item) => item.id === 'software-copyrights-5');
+    assert.equal(sw?.count, 5, `${file} software-copyrights-5 should declare count = 5`);
+  }
 });

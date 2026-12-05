@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import {
@@ -51,6 +51,43 @@ export default function PublicationsList({ config, publications, embedded = fals
     const [showFilters, setShowFilters] = useState(false);
     const [expandedBibtexId, setExpandedBibtexId] = useState<string | null>(null);
     const [expandedAbstractId, setExpandedAbstractId] = useState<string | null>(null);
+    const [activeSection, setActiveSection] = useState<'all' | 'papers' | 'patents' | 'software'>('all');
+
+    const patents = useMemo(() => config.patents ?? [], [config.patents]);
+    const software = useMemo(() => config.software ?? [], [config.software]);
+    const hasPatents = patents.length > 0;
+    const hasSoftware = software.length > 0;
+    const showSectionTabs = hasPatents || hasSoftware;
+
+    const sectionTabs = useMemo(() => {
+        if (!showSectionTabs) return [];
+        const papersCount = publications.length;
+        const patentsCount = patents.length;
+        const softwareCount = software.reduce((sum, item) => sum + (item.count ?? 1), 0);
+        const totalCount = papersCount + patentsCount + softwareCount;
+
+        const tabs: Array<{ id: 'all' | 'papers' | 'patents' | 'software'; label: string; count: number }> = [
+            { id: 'all', label: messages.common.all, count: totalCount },
+            { id: 'papers', label: messages.publications.papersTab, count: papersCount },
+        ];
+        if (hasPatents) {
+            tabs.push({ id: 'patents', label: config.patents_title || messages.publications.patentsTab, count: patentsCount });
+        }
+        if (hasSoftware) {
+            tabs.push({ id: 'software', label: config.software_title || messages.publications.softwareTab, count: softwareCount });
+        }
+        return tabs;
+    }, [showSectionTabs, publications.length, patents.length, software, hasPatents, hasSoftware, messages.common.all, messages.publications.papersTab, messages.publications.patentsTab, messages.publications.softwareTab, config.patents_title, config.software_title]);
+
+    useEffect(() => {
+        const handleHashChange = () => {
+            if (window.location.hash === '#patents' || window.location.hash === '#software') {
+                setActiveSection('all');
+            }
+        };
+        window.addEventListener('hashchange', handleHashChange);
+        return () => window.removeEventListener('hashchange', handleHashChange);
+    }, []);
 
     // Extract unique years and types for filters
     const years = useMemo(() => {
@@ -85,7 +122,7 @@ export default function PublicationsList({ config, publications, embedded = fals
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
         >
-            <div className="mb-8">
+            <div className={showSectionTabs ? 'mb-6' : 'mb-8'}>
                 <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</h1>
                 {config.description && (
                     <p className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 max-w-2xl`}>
@@ -94,7 +131,33 @@ export default function PublicationsList({ config, publications, embedded = fals
                 )}
             </div>
 
-            {/* Search and Filter Controls */}
+            {showSectionTabs && (
+                <div className="flex flex-wrap items-center gap-2 mb-8">
+                    {sectionTabs.map((tab) => {
+                        const isActive = activeSection === tab.id;
+                        return (
+                            <button
+                                key={tab.id}
+                                type="button"
+                                onClick={() => setActiveSection(tab.id)}
+                                className={cn(
+                                    'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium border transition-all duration-200',
+                                    isActive
+                                        ? 'bg-accent/15 text-accent border-accent/50 shadow-sm'
+                                        : 'bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-500 border-neutral-200 dark:border-neutral-800 hover:border-accent/40 hover:text-primary',
+                                )}
+                            >
+                                <span>{tab.label}</span>
+                                <span className="text-xs opacity-75 tabular-nums">({tab.count})</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+
+            {(activeSection === 'all' || activeSection === 'papers') && (
+                <>
+                    {/* Search and Filter Controls */}
             <div className="mb-8 space-y-4">
                 {/* ... (keep existing controls) ... */}
                 <div className="flex flex-col sm:flex-row gap-4">
@@ -367,10 +430,12 @@ export default function PublicationsList({ config, publications, embedded = fals
                     ))
                 )}
             </div>
+                </>
+            )}
 
             {/* Invention Patents */}
-            {config.patents && config.patents.length > 0 && (
-                <section id="patents" className="mt-12 scroll-mt-24">
+            {config.patents && config.patents.length > 0 && (activeSection === 'all' || activeSection === 'patents') && (
+                <section id="patents" className={`${activeSection === 'all' ? 'mt-12' : 'mt-2'} scroll-mt-24`}>
                     <h2 className={`${embedded ? 'text-xl' : 'text-2xl'} font-serif font-bold text-primary mb-4`}>
                         {config.patents_title || messages.publications.patentsTitle}
                     </h2>
@@ -440,8 +505,8 @@ export default function PublicationsList({ config, publications, embedded = fals
             )}
 
             {/* Software Copyrights */}
-            {config.software && config.software.length > 0 && (
-                <section id="software" className="mt-10 scroll-mt-24">
+            {config.software && config.software.length > 0 && (activeSection === 'all' || activeSection === 'software') && (
+                <section id="software" className={`${activeSection === 'all' ? 'mt-10' : 'mt-2'} scroll-mt-24`}>
                     <h2 className={`${embedded ? 'text-xl' : 'text-2xl'} font-serif font-bold text-primary mb-4`}>
                         {config.software_title || messages.publications.softwareTitle}
                     </h2>
@@ -460,23 +525,25 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         className={`${embedded ? 'text-sm' : 'text-base'} text-neutral-600 dark:text-neutral-400 mb-2`}
                                     />
                                 )}
-                                <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400 mb-2">
-                                    {item.registration_number && (
-                                        <span className="font-mono px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
-                                            {messages.publications.registrationNumber}: {item.registration_number}
-                                        </span>
-                                    )}
-                                    {item.date && (
-                                        <span className="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
-                                            {item.date}
-                                        </span>
-                                    )}
-                                    {item.status && (
-                                        <span className="px-2.5 py-1 rounded-md bg-accent/10 text-accent font-medium">
-                                            {item.status}
-                                        </span>
-                                    )}
-                                </div>
+                                {(item.registration_number || item.date || item.status) && (
+                                    <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400 mb-2">
+                                        {item.registration_number && (
+                                            <span className="font-mono px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                                                {messages.publications.registrationNumber}: {item.registration_number}
+                                            </span>
+                                        )}
+                                        {item.date && (
+                                            <span className="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+                                                {item.date}
+                                            </span>
+                                        )}
+                                        {item.status && (
+                                            <span className="px-2.5 py-1 rounded-md bg-accent/10 text-accent font-medium">
+                                                {item.status}
+                                            </span>
+                                        )}
+                                    </div>
+                                )}
                                 {item.summary && (
                                     <p className="text-sm text-neutral-600 dark:text-neutral-500 mt-2 leading-relaxed">
                                         {item.summary}

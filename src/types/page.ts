@@ -27,6 +27,7 @@ export interface SoftwareItem {
     registration_number?: string;
     date?: string;
     status?: string;
+    count?: number;
     summary?: string;
     url?: string;
     tags?: string[];

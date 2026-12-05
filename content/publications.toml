@@ -23,4 +23,5 @@ id = "software-copyrights-5"
 title = "Registered Software Copyrights (5 Items)"
 developers = ["Zihao Huang"]
 status = "5 Registered"
+count = 5
 summary = "Five registered software copyrights covering geospatial remote sensing preprocessing, time-series forest disturbance/age mapping, and forest carbon modeling toolkits (individual registration numbers pending update)."
