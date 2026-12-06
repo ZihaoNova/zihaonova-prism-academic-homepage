@@ -532,20 +532,27 @@ export default function Profile({ author, social, features, researchInterests, p
                 </div>
             )}
 
-            {/* Research Interests */}
-            {researchInterests && researchInterests.length > 0 && (
-                <div className={`bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 ${personalNote ? 'mb-3.5' : 'mb-6'} hover:shadow-lg transition-all duration-200 hover:scale-[1.02]`}>
-                    <h3 className="font-semibold text-primary mb-3">{messages.profile.researchInterests}</h3>
-                    <div className="space-y-2 text-sm text-neutral-700 dark:text-slate-300">
-                        {researchInterests.map((interest, index) => (
-                            <div key={index}>{interest}</div>
-                        ))}
+            {/* Research Interests & Personal Note Easter Egg */}
+            {(() => {
+                const researchCard = researchInterests && researchInterests.length > 0 ? (
+                    <div className={`bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 ${personalNote ? 'h-full' : 'mb-6'} hover:shadow-lg transition-all duration-200 hover:scale-[1.02]`}>
+                        <h3 className="font-semibold text-primary mb-3">{messages.profile.researchInterests}</h3>
+                        <div className="space-y-2 text-sm text-neutral-700 dark:text-slate-300">
+                            {researchInterests.map((interest, index) => (
+                                <div key={index}>{interest}</div>
+                            ))}
+                        </div>
                     </div>
-                </div>
-            )}
+                ) : null;
 
-            {/* Personal Note Easter Egg */}
-            {personalNote && <PersonalNotePopover personalNote={personalNote} />}
+                return personalNote ? (
+                    <PersonalNotePopover personalNote={personalNote}>
+                        {researchCard}
+                    </PersonalNotePopover>
+                ) : (
+                    researchCard
+                );
+            })()}
 
             {/* Like Button */}
             {features.enable_likes && (

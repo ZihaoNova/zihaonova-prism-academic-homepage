@@ -8,18 +8,25 @@ import { useMessages } from '@/lib/i18n/useMessages';
 
 interface PersonalNotePopoverProps {
   personalNote: ProfilePersonalNote;
+  children?: React.ReactNode;
 }
 
 const CONSTELLATION_STARS = [
-  { cx: 16, cy: 12, r: 2.2, opacity: 1 },
-  { cx: 30, cy: 19, r: 1.8, opacity: 0.95 },
-  { cx: 46, cy: 38, r: 1.5, opacity: 0.75 },
-  { cx: 66, cy: 43, r: 1.7, opacity: 0.85 },
-  { cx: 88, cy: 35, r: 1.5, opacity: 0.75 },
-  { cx: 106, cy: 24, r: 1.8, opacity: 0.95 },
-  { cx: 124, cy: 10, r: 2.5, opacity: 1 },
-  { cx: 86, cy: 19, r: 1.4, opacity: 0.7 },
-  { cx: 56, cy: 21, r: 1.4, opacity: 0.7 },
+  { cx: 65, cy: 21, r: 1.55, opacity: 0.9 },
+  { cx: 82, cy: 39, r: 1.35, opacity: 0.72 },
+  { cx: 103, cy: 44, r: 1.55, opacity: 0.85 },
+  { cx: 126, cy: 37, r: 1.35, opacity: 0.75 },
+  { cx: 145, cy: 28, r: 1.35, opacity: 0.75 },
+  { cx: 158, cy: 19, r: 1.6, opacity: 0.9 },
+  { cx: 128, cy: 20, r: 1.25, opacity: 0.65 },
+  { cx: 94, cy: 22, r: 1.25, opacity: 0.65 },
+];
+
+const FIELD_STARS = [
+  { cx: 26, cy: 16, r: 0.8, opacity: 0.24 },
+  { cx: 42, cy: 42, r: 0.7, opacity: 0.2 },
+  { cx: 182, cy: 40, r: 0.75, opacity: 0.22 },
+  { cx: 196, cy: 15, r: 0.85, opacity: 0.25 },
 ];
 
 function SymbolMark({ symbol, className }: { symbol: string; className?: string }) {
@@ -29,14 +36,14 @@ function SymbolMark({ symbol, className }: { symbol: string; className?: string 
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
         className={className || 'h-3.5 w-3.5 text-accent shrink-0'}
         aria-hidden="true"
       >
-        <path d="M4 7.5 L6 7.5 L9.2 15.5 L12.4 7.5 C13.3 6.2 15.2 6.8 15.2 9.2 L15.2 16.2 C15.2 18.4 13.6 19.8 11.8 19.8" />
-        <circle cx="17.6" cy="15.8" r="2.4" />
+        <path d="M3.5 7.5 L5.2 7.5 L8.5 15.5 L11.8 7.5 C12.6 5.8 15 6.2 15 8.8 L15 16.5 C15 18.7 13.3 20 11.3 20" />
+        <circle cx="17.8" cy="15.2" r="2.75" />
       </svg>
     );
   }
@@ -48,7 +55,7 @@ function SymbolMark({ symbol, className }: { symbol: string; className?: string 
   );
 }
 
-export default function PersonalNotePopover({ personalNote }: PersonalNotePopoverProps) {
+export default function PersonalNotePopover({ personalNote, children }: PersonalNotePopoverProps) {
   const messages = useMessages();
   const prefersReducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
@@ -81,108 +88,161 @@ export default function PersonalNotePopover({ personalNote }: PersonalNotePopove
     };
   }, [isOpen]);
 
+  const footnoteParts = personalNote.footnote
+    ? personalNote.footnote.split('·').map((part) => part.trim()).filter(Boolean)
+    : [];
+
   return (
-    <div ref={containerRef} className="relative flex justify-center mb-6 print:hidden">
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={popoverId}
-        onClick={() => setIsOpen((prev) => !prev)}
-        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
-          isOpen
-            ? 'bg-white dark:bg-slate-900 border-accent/60 text-primary shadow-sm'
-            : 'bg-neutral-100/80 dark:bg-neutral-800/80 border-neutral-200/80 dark:border-slate-700/70 text-neutral-600 dark:text-slate-300 hover:text-primary hover:border-accent/50'
-        }`}
-      >
-        <SymbolMark symbol={personalNote.symbol} className="h-3.5 w-3.5 text-accent shrink-0" />
-        <span>{personalNote.trigger_label}</span>
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id={popoverId}
-            role="region"
-            aria-label={personalNote.badge}
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.97 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.97 }}
-            transition={{ duration: prefersReducedMotion ? 0.1 : 0.16 }}
-            className="absolute bottom-full mb-2.5 left-0 w-full z-20"
+    <div ref={containerRef} className="mb-6">
+      <div className="grid grid-cols-1">
+        {children && (
+          <div
+            aria-hidden={isOpen || undefined}
+            className={`col-start-1 row-start-1 transition-all duration-200 print:!opacity-100 print:!scale-100 ${
+              isOpen ? 'opacity-0 scale-[0.98] pointer-events-none select-none' : 'opacity-100 scale-100'
+            }`}
           >
-            <div className="relative rounded-xl border border-accent/35 dark:border-accent/40 bg-white dark:bg-slate-900 p-4 shadow-xl text-left space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <SymbolMark symbol={personalNote.symbol} className="h-4 w-4 text-accent shrink-0" />
-                  <span className="text-xs font-semibold tracking-wide text-primary truncate">
-                    {personalNote.badge}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsOpen(false);
-                    triggerRef.current?.focus();
-                  }}
-                  aria-label={messages.projects.close}
-                  className="p-1.5 -m-1.5 rounded-md text-neutral-600 dark:text-slate-300 hover:text-primary hover:bg-neutral-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors cursor-pointer shrink-0"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-
-              <svg viewBox="0 0 140 52" className="w-full h-11 text-accent" aria-hidden="true">
-                <polyline
-                  points="16,12 30,19 46,38 66,43 88,35 106,24 124,10 86,19 56,21 30,19"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeOpacity="0.42"
-                  strokeWidth="1.15"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {CONSTELLATION_STARS.map((star, idx) => (
-                  <circle
-                    key={idx}
-                    cx={star.cx}
-                    cy={star.cy}
-                    r={star.r}
-                    fill="currentColor"
-                    fillOpacity={star.opacity}
-                  />
-                ))}
-              </svg>
-
-              <p className="text-xs leading-relaxed text-neutral-700 dark:text-slate-200">
-                {personalNote.quote}
-              </p>
-
-              {personalNote.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  {personalNote.tags.map((tag, index) => (
-                    <span
-                      key={tag}
-                      className={
-                        index === 0
-                          ? 'px-2 py-0.5 rounded-full text-xs bg-accent/12 text-accent-dark dark:text-accent font-medium'
-                          : 'px-2 py-0.5 rounded-full text-xs border border-neutral-200 dark:border-slate-700 text-neutral-600 dark:text-slate-300'
-                      }
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <div
-                aria-hidden="true"
-                className="absolute top-full left-1/2 -translate-x-1/2 -mt-[5px] w-2.5 h-2.5 rotate-45 bg-white dark:bg-slate-900 border-r border-b border-accent/35 dark:border-accent/40"
-              />
-            </div>
-          </motion.div>
+            {children}
+          </div>
         )}
-      </AnimatePresence>
+
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              id={popoverId}
+              role="region"
+              aria-label={personalNote.badge}
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985, y: 4 }}
+              animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985, y: 3 }}
+              transition={{ duration: prefersReducedMotion ? 0.1 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="col-start-1 row-start-1 z-10 flex print:hidden"
+            >
+              <div className="w-full h-full rounded-lg p-4 flex flex-col justify-between gap-2.5 text-left bg-gradient-to-b from-white via-slate-50/95 to-slate-100/90 dark:from-slate-800 dark:via-slate-800/95 dark:to-slate-900/95 border border-accent/30 dark:border-accent/25 shadow-sm dark:shadow-lg ring-1 ring-inset ring-accent/10">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-accent/12 text-accent-dark dark:text-accent shrink-0">
+                      <SymbolMark symbol={personalNote.symbol} className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="text-xs font-semibold tracking-wide text-primary truncate">
+                      {personalNote.badge}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      triggerRef.current?.focus();
+                    }}
+                    aria-label={messages.projects.close}
+                    className="p-1.5 -m-1.5 rounded-md text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-slate-200/60 dark:hover:bg-slate-700/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors cursor-pointer shrink-0"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <svg viewBox="0 0 220 52" className="w-full h-11 text-accent select-none" aria-hidden="true">
+                  <ellipse cx="110" cy="26" rx="76" ry="20" fill="currentColor" fillOpacity="0.05" />
+                  <path
+                    d="M 16 39 Q 110 13 204 33"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeOpacity="0.18"
+                    strokeWidth="0.75"
+                    strokeDasharray="2 3"
+                  />
+                  {FIELD_STARS.map((star, idx) => (
+                    <circle
+                      key={`field-${idx}`}
+                      cx={star.cx}
+                      cy={star.cy}
+                      r={star.r}
+                      fill="currentColor"
+                      fillOpacity={star.opacity}
+                    />
+                  ))}
+                  <polyline
+                    points="52,14 65,21 82,39 103,44 126,37 145,28 158,19 170,11"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeOpacity="0.55"
+                    strokeWidth="1.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <polyline
+                    points="170,11 128,20 94,22 65,21"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeOpacity="0.32"
+                    strokeWidth="0.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  {CONSTELLATION_STARS.map((star, idx) => (
+                    <circle
+                      key={`star-${idx}`}
+                      cx={star.cx}
+                      cy={star.cy}
+                      r={star.r}
+                      fill="currentColor"
+                      fillOpacity={star.opacity}
+                    />
+                  ))}
+                  {/* Primary anchor stars with soft halo & 4-point glint */}
+                  <circle cx="52" cy="14" r="4" fill="currentColor" fillOpacity="0.14" />
+                  <path
+                    d="M 52 9.8 L 52.8 13.2 L 56.2 14 L 52.8 14.8 L 52 18.2 L 51.2 14.8 L 47.8 14 L 51.2 13.2 Z"
+                    fill="currentColor"
+                  />
+                  <circle cx="170" cy="11" r="4.5" fill="currentColor" fillOpacity="0.16" />
+                  <path
+                    d="M 170 6.2 L 170.9 10.1 L 174.8 11 L 170.9 11.9 L 170 15.8 L 169.1 11.9 L 165.2 11 L 169.1 10.1 Z"
+                    fill="currentColor"
+                  />
+                </svg>
+
+                <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                  {personalNote.quote}
+                </p>
+
+                {footnoteParts.length > 0 && (
+                  <div className="pt-2 border-t border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                    {footnoteParts.map((part, index) => (
+                      <span key={`${part}-${index}`} className="inline-flex items-center gap-1.5">
+                        {index > 0 && (
+                          <span className="text-accent opacity-75" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                        <span>{part}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <div className={`${children ? 'mt-3' : ''} flex justify-center print:hidden`}>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={popoverId}
+          onClick={() => setIsOpen((prev) => !prev)}
+          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
+            isOpen
+              ? 'bg-slate-100 dark:bg-slate-800/90 border-accent/35 text-primary'
+              : 'bg-transparent hover:bg-slate-100/80 dark:hover:bg-slate-800/70 border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-primary hover:border-accent/40'
+          }`}
+        >
+          <SymbolMark symbol={personalNote.symbol} className="h-3.5 w-3.5 text-accent shrink-0" />
+          <span>{personalNote.trigger_label}</span>
+        </button>
+      </div>
     </div>
   );
 }

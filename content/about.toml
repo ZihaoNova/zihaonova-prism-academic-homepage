@@ -29,8 +29,8 @@ auto_source = "first_author_count"
 symbol = "♑"
 trigger_label = "Off the Record"
 badge = "Capricorn · INFJ"
-quote = "Drawn to slow variables and long horizons—in forest dynamics as in life. Quiet at first, always open to thoughtful conversations."
-tags = ["Long-horizon", "Deep talks", "Forests & RS"]
+quote = "Drawn to slow variables and long horizons—in forest rings as in life. Quiet at first, always open to sincere conversation."
+footnote = "Capricornian discipline · INFJ quiet empathy"
 
 [[sections]]
 id = "about"

@@ -23,13 +23,13 @@ test('normalizePersonalNote returns null for absent or incomplete inputs', () =>
   }
 });
 
-test('normalizePersonalNote trims fields, defaults symbol to ♑, and filters blank tags', () => {
+test('normalizePersonalNote trims fields, defaults symbol to ♑, and normalizes optional footnote', () => {
   const normalized = normalizePersonalNote({
     symbol: '  ',
     trigger_label: '  Off the Record  ',
     badge: '  Capricorn · INFJ  ',
     quote: '  Drawn to slow variables.  ',
-    tags: ['  Long-horizon  ', '', '   ', 123, 'Deep talks'],
+    footnote: '  Capricornian discipline · INFJ quiet empathy  ',
   });
 
   assert.deepEqual(normalized, {
@@ -37,34 +37,37 @@ test('normalizePersonalNote trims fields, defaults symbol to ♑, and filters bl
     trigger_label: 'Off the Record',
     badge: 'Capricorn · INFJ',
     quote: 'Drawn to slow variables.',
-    tags: ['Long-horizon', 'Deep talks'],
+    footnote: 'Capricornian discipline · INFJ quiet empathy',
   });
 
   const withoutOptionalFields = normalizePersonalNote({
     trigger_label: 'Note',
     badge: 'Badge',
     quote: 'Quote',
+    footnote: '   ',
   });
   assert.deepEqual(withoutOptionalFields, {
     symbol: '♑',
     trigger_label: 'Note',
     badge: 'Badge',
     quote: 'Quote',
-    tags: [],
   });
 });
 
-test('bilingual about.toml files define valid spec-matching personal_note configs', () => {
+test('bilingual about.toml files define concise persona footnote and omit redundant tags', () => {
   const aboutEn = parse(read('content/about.toml'));
   const aboutZh = parse(read('content_zh/about.toml'));
+
+  assert.equal(aboutEn.profile?.personal_note?.tags, undefined);
+  assert.equal(aboutZh.profile?.personal_note?.tags, undefined);
 
   assert.deepEqual(normalizePersonalNote(aboutEn.profile?.personal_note), {
     symbol: '♑',
     trigger_label: 'Off the Record',
     badge: 'Capricorn · INFJ',
     quote:
-      'Drawn to slow variables and long horizons—in forest dynamics as in life. Quiet at first, always open to thoughtful conversations.',
-    tags: ['Long-horizon', 'Deep talks', 'Forests & RS'],
+      'Drawn to slow variables and long horizons—in forest rings as in life. Quiet at first, always open to sincere conversation.',
+    footnote: 'Capricornian discipline · INFJ quiet empathy',
   });
 
   assert.deepEqual(normalizePersonalNote(aboutZh.profile?.personal_note), {
@@ -72,8 +75,8 @@ test('bilingual about.toml files define valid spec-matching personal_note config
     trigger_label: '科研之外',
     badge: '摩羯座 · INFJ',
     quote:
-      '偏爱慢变量与长周期——森林年轮如此，科研与相处亦然。慢热，但始终欢迎认真、深入的交流。',
-    tags: ['长期主义', '深度讨论', '林间与遥感'],
+      '偏爱慢变量与长周期——森林年轮如此，治学与相处亦然。慢热，但始终欢迎真诚、深入的交流。',
+    footnote: '摩羯的秩序与笃定 · INFJ 的内敛与共情',
   });
 });
 
@@ -83,48 +86,44 @@ test('homepage data layer defines ProfilePersonalNote and threads personalNote t
   const homeClient = read('src/components/home/HomePageClient.tsx');
 
   assert.match(pageTypes, /export interface ProfilePersonalNote/);
+  assert.match(pageTypes, /footnote\?:\s*string/);
+  assert.doesNotMatch(pageTypes, /export interface ProfilePersonalNote[\s\S]*?tags:/);
   assert.match(homePage, /normalizePersonalNote/);
   assert.match(homePage, /personalNote/);
   assert.match(homeClient, /personalNote\?:\s*ProfilePersonalNote\s*\|\s*null/);
   assert.match(homeClient, /personalNote=\{data\.personalNote\}/);
 });
 
-test('PersonalNotePopover implements accessible upward popover, constellation SVG, dismissal handlers, and print:hidden', () => {
+test('PersonalNotePopover uses shared grid slot over Research Interests, star-chart SVG, dismissal handlers, and print preservation', () => {
   const popover = read('src/components/home/PersonalNotePopover.tsx');
   const profile = read('src/components/home/Profile.tsx');
 
+  // Shared single-cell CSS Grid overlay prevents top-gap drift and underlying card bleed
+  assert.match(popover, /grid grid-cols-1/);
+  assert.match(popover, /col-start-1 row-start-1/);
+  assert.doesNotMatch(popover, /bottom-full/);
+
+  // Underlying Research Interests stays visible in print even if popover was open
+  assert.match(popover, /print:!opacity-100/);
   assert.match(popover, /print:hidden/);
+
+  // Accessibility & dismissal
   assert.match(popover, /aria-expanded=\{isOpen\}/);
   assert.match(popover, /aria-controls=\{popoverId\}/);
-  assert.match(popover, /bottom-full mb-2\.5 left-0 w-full/);
   assert.match(popover, /event\.key === ['"]Escape['"]/);
-  assert.match(popover, /pointerdown|mousedown/);
+  assert.match(popover, /pointerdown/);
   assert.match(popover, /removeEventListener/);
+
+  // Monochrome glyph + astronomical chart SVG with ecliptic arc & star glints
+  assert.match(popover, /SymbolMark/);
+  assert.match(popover, /strokeDasharray/);
   assert.match(popover, /<svg[\s\S]*?<polyline[\s\S]*?<circle/);
+
+  // Zero hardcoded persona copy in components
   assert.doesNotMatch(popover, /Capricorn|INFJ|摩羯座|科研之外|Off the Record/);
   assert.doesNotMatch(profile, /Capricorn|INFJ|摩羯座|科研之外|Off the Record/);
 
+  // Profile wraps Research Interests inside PersonalNotePopover when personalNote is present
   assert.match(profile, /import PersonalNotePopover from ['"]@\/components\/home\/PersonalNotePopover['"]/);
-  assert.match(profile, /\{personalNote && <PersonalNotePopover personalNote=\{personalNote\} \/>\}/);
-});
-
-test('PersonalNotePopover renders monochrome SVG glyph for default symbol to prevent color emoji fallback', () => {
-  const popover = read('src/components/home/PersonalNotePopover.tsx');
-  assert.match(popover, /SymbolMark/);
-  assert.match(popover, /['"]\\u2651['"]|['"]♑['"]/);
-  assert.match(popover, /<svg[\s\S]*?stroke="currentColor"[\s\S]*?<path/);
-});
-
-test('PersonalNotePopover meets light-mode contrast, focus-visible ring, and close button target size', () => {
-  const popover = read('src/components/home/PersonalNotePopover.tsx');
-
-  // Closed trigger pill uses neutral-600 (not neutral-500) on light surface
-  assert.match(popover, /text-neutral-600 dark:text-slate-300 hover:text-primary/);
-  // Close button uses neutral-600, >=24px target (p-1.5 -m-1.5 around h-3.5 w-3.5), and focus-visible ring
-  assert.match(
-    popover,
-    /aria-label=\{messages\.projects\.close\}[\s\S]*?p-1\.5 -m-1\.5[\s\S]*?text-neutral-600 dark:text-slate-300[\s\S]*?focus-visible:ring-2/,
-  );
-  // First tag uses darker accent in light mode for readable contrast
-  assert.match(popover, /text-accent-dark dark:text-accent/);
+  assert.match(profile, /<PersonalNotePopover personalNote=\{personalNote\}>/);
 });

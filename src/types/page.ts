@@ -125,7 +125,7 @@ export interface ProfilePersonalNote {
     trigger_label: string;
     badge: string;
     quote: string;
-    tags: string[];
+    footnote?: string;
 }
 
 export interface ServiceJournal {

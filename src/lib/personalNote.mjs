@@ -4,7 +4,7 @@
  * @property {string} trigger_label
  * @property {string} badge
  * @property {string} quote
- * @property {string[]} tags
+ * @property {string} [footnote]
  */
 
 /**
@@ -30,19 +30,9 @@ export function normalizePersonalNote(raw) {
 
   const rawSymbol = typeof record.symbol === 'string' ? record.symbol.trim() : '';
   const symbol = rawSymbol || '♑';
+  const footnote = typeof record.footnote === 'string' ? record.footnote.trim() : '';
 
-  const tags = Array.isArray(record.tags)
-    ? record.tags
-        .filter((item) => typeof item === 'string')
-        .map((item) => item.trim())
-        .filter(Boolean)
-    : [];
-
-  return {
-    symbol,
-    trigger_label,
-    badge,
-    quote,
-    tags,
-  };
+  return footnote
+    ? { symbol, trigger_label, badge, quote, footnote }
+    : { symbol, trigger_label, badge, quote };
 }
