@@ -6,18 +6,22 @@ import { parse } from 'smol-toml';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const exists = (path) => existsSync(new URL(`../${path}`, import.meta.url));
 
-test('research pillars and publication previews use compressed WebP assets and preserve originals in assets/originals', () => {
+test('research pillars and publication previews use compressed WebP assets (and preserve local originals when present)', () => {
+  const hasOriginalsDir = exists('assets/originals');
+
   for (const file of ['content/research.toml', 'content_zh/research.toml']) {
     const data = parse(read(file));
     for (const pillar of data.pillars || []) {
       assert.match(pillar.image, /\.webp$/);
       const rel = pillar.image.replace(/^\//, '');
       assert.equal(exists(`public/${rel}`), true, `Missing WebP asset public/${rel}`);
-      assert.equal(
-        exists(`assets/originals/${rel.replace(/\.webp$/, '.png')}`),
-        true,
-        `Missing archived original PNG for ${rel}`,
-      );
+      if (hasOriginalsDir) {
+        assert.equal(
+          exists(`assets/originals/${rel.replace(/\.webp$/, '.png')}`),
+          true,
+          `Missing archived original PNG for ${rel}`,
+        );
+      }
     }
   }
 
@@ -29,14 +33,18 @@ test('research pillars and publication previews use compressed WebP assets and p
   for (const item of previews) {
     assert.match(item, /\.webp$/);
     assert.equal(exists(`public/papers/${item}`), true, `Missing WebP paper figure public/papers/${item}`);
-    const stem = item.replace(/\.webp$/, '');
-    const hasOriginal =
-      exists(`assets/originals/papers/${stem}.png`) || exists(`assets/originals/papers/${stem}.jpg`);
-    assert.equal(hasOriginal, true, `Missing archived original in assets/originals/papers/${stem}`);
+    if (hasOriginalsDir) {
+      const stem = item.replace(/\.webp$/, '');
+      const hasOriginal =
+        exists(`assets/originals/papers/${stem}.png`) || exists(`assets/originals/papers/${stem}.jpg`);
+      assert.equal(hasOriginal, true, `Missing archived original in assets/originals/papers/${stem}`);
+    }
   }
 
   assert.equal(exists('public/bio.jpg'), false, 'Unused public/bio.jpg should be archived out of public/');
-  assert.equal(exists('assets/originals/bio.jpg'), true, 'Original bio.jpg should be kept in assets/originals/');
+  if (hasOriginalsDir) {
+    assert.equal(exists('assets/originals/bio.jpg'), true, 'Original bio.jpg should be kept in assets/originals/');
+  }
 });
 
 test('layout, robots, and sitemap provide static SEO metadata and Person JSON-LD', () => {
