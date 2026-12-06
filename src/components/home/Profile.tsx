@@ -13,9 +13,10 @@ import { MapPinIcon as MapPinSolidIcon, EnvelopeIcon as EnvelopeSolidIcon } from
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import { Database, Github, Globe, Linkedin, Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
-import type { ServiceMetric } from '@/types/page';
+import type { ProfilePersonalNote, ServiceMetric } from '@/types/page';
 import { withBasePath } from '@/lib/sitePath.mjs';
 import { useMessages } from '@/lib/i18n/useMessages';
+import PersonalNotePopover from '@/components/home/PersonalNotePopover';
 
 // Custom ORCID icon component
 const OrcidIcon = ({ className }: { className?: string }) => (
@@ -137,9 +138,10 @@ interface ProfileProps {
     features: SiteConfig['features'];
     researchInterests?: string[];
     profileMetrics?: ServiceMetric[];
+    personalNote?: ProfilePersonalNote | null;
 }
 
-export default function Profile({ author, social, features, researchInterests, profileMetrics }: ProfileProps) {
+export default function Profile({ author, social, features, researchInterests, profileMetrics, personalNote }: ProfileProps) {
     const messages = useMessages();
 
     const [hasLiked, setHasLiked] = useState(false);
@@ -532,7 +534,7 @@ export default function Profile({ author, social, features, researchInterests, p
 
             {/* Research Interests */}
             {researchInterests && researchInterests.length > 0 && (
-                <div className="bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 mb-6 hover:shadow-lg transition-all duration-200 hover:scale-[1.02]">
+                <div className={`bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 ${personalNote ? 'mb-3.5' : 'mb-6'} hover:shadow-lg transition-all duration-200 hover:scale-[1.02]`}>
                     <h3 className="font-semibold text-primary mb-3">{messages.profile.researchInterests}</h3>
                     <div className="space-y-2 text-sm text-neutral-700 dark:text-slate-300">
                         {researchInterests.map((interest, index) => (
@@ -541,6 +543,9 @@ export default function Profile({ author, social, features, researchInterests, p
                     </div>
                 </div>
             )}
+
+            {/* Personal Note Easter Egg */}
+            {personalNote && <PersonalNotePopover personalNote={personalNote} />}
 
             {/* Like Button */}
             {features.enable_likes && (

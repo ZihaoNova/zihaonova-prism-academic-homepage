@@ -2,6 +2,7 @@ import { getConfig } from '@/lib/config';
 import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig } from '@/lib/content';
 import { parseBibTeX } from '@/lib/bibtexParser';
 import { loadPublicationPageDatasets, resolveDynamicProfileMetrics } from '@/lib/publicationDatasets';
+import { normalizePersonalNote } from '@/lib/personalNote.mjs';
 import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
 import { Publication } from '@/types/publication';
 import {
@@ -149,11 +150,12 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
   const enableOnePageMode = localeConfig.features.enable_one_page_mode;
 
   const aboutConfig = getPageConfig<{
-    profile?: { research_interests?: string[]; metrics?: ServiceMetric[] };
+    profile?: { research_interests?: string[]; metrics?: ServiceMetric[]; personal_note?: unknown };
     sections?: SectionConfig[];
   }>('about', locale);
   const researchInterests = aboutConfig?.profile?.research_interests;
   const profileMetrics = resolveDynamicProfileMetrics(aboutConfig?.profile?.metrics, locale);
+  const personalNote = normalizePersonalNote(aboutConfig?.profile?.personal_note);
 
   let pagesToShow: PageData[] = [];
 
@@ -246,6 +248,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     enableOnePageMode,
     researchInterests,
     profileMetrics,
+    personalNote,
     pagesToShow,
   };
 }

@@ -25,6 +25,13 @@ value = "7"
 label = "一作 SCI"
 auto_source = "first_author_count"
 
+[profile.personal_note]
+symbol = "♑"
+trigger_label = "科研之外"
+badge = "摩羯座 · INFJ"
+quote = "偏爱慢变量与长周期——森林年轮如此，科研与相处亦然。慢热，但始终欢迎认真、深入的交流。"
+tags = ["长期主义", "深度讨论", "林间与遥感"]
+
 [[sections]]
 id = "about"
 type = "markdown"

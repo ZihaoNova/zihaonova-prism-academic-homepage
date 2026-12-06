@@ -25,6 +25,13 @@ value = "7"
 label = "1st-Author SCI"
 auto_source = "first_author_count"
 
+[profile.personal_note]
+symbol = "♑"
+trigger_label = "Off the Record"
+badge = "Capricorn · INFJ"
+quote = "Drawn to slow variables and long horizons—in forest dynamics as in life. Quiet at first, always open to thoughtful conversations."
+tags = ["Long-horizon", "Deep talks", "Forests & RS"]
+
 [[sections]]
 id = "about"
 type = "markdown"

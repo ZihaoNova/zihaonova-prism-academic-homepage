@@ -120,6 +120,14 @@ export interface ServiceMetric {
     auto_source?: 'first_author_count';
 }
 
+export interface ProfilePersonalNote {
+    symbol: string;
+    trigger_label: string;
+    badge: string;
+    quote: string;
+    tags: string[];
+}
+
 export interface ServiceJournal {
     name: string;
     short_name?: string;
