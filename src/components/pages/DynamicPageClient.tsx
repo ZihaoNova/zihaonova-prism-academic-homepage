@@ -18,7 +18,7 @@ import {
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
 export type DynamicPageLocaleData =
-  | { type: 'publication'; config: PublicationPageConfig; publications: Publication[] }
+  | { type: 'publication'; config: PublicationPageConfig; publications: Publication[]; coauthoredPublications?: Publication[] }
   | { type: 'text'; config: TextPageConfig; content: string }
   | { type: 'card'; config: CardPageConfig }
   | { type: 'projects'; config: ProjectsPageConfig }
@@ -39,12 +39,19 @@ export default function DynamicPageClient({ dataByLocale, defaultLocale }: Dynam
     return null;
   }
 
-  const containerWidth = pageData.type === 'research' ? 'max-w-5xl' : 'max-w-4xl';
+  const containerWidth =
+    pageData.type === 'research' || pageData.type === 'projects'
+      ? 'max-w-6xl'
+      : 'max-w-5xl';
 
   return (
-    <div className={`${containerWidth} mx-auto px-4 sm:px-6 lg:px-8 py-12`}>
+    <div className={`${containerWidth} mx-auto px-4 sm:px-6 lg:px-8 py-12 print:py-0 print:px-0 print:max-w-none`}>
       {pageData.type === 'publication' && (
-        <PublicationsList config={pageData.config} publications={pageData.publications} />
+        <PublicationsList
+          config={pageData.config}
+          publications={pageData.publications}
+          coauthoredPublications={pageData.coauthoredPublications}
+        />
       )}
       {pageData.type === 'text' && (
         <TextPage config={pageData.config} content={pageData.content} />

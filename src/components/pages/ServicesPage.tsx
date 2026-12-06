@@ -30,13 +30,13 @@ function JournalTile({ journal }: { journal: ServiceJournal }) {
                         {journal.name}
                     </h3>
                     {journal.short_name && (
-                        <span className="shrink-0 font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-300/70 dark:border-slate-700">
+                        <span className="shrink-0 font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-300/70 dark:border-slate-700">
                             {journal.short_name}
                         </span>
                     )}
                 </div>
                 {journal.field && (
-                    <p className="text-xs text-neutral-600 dark:text-neutral-500 mt-1 leading-snug">
+                    <p className="text-xs text-neutral-600 dark:text-slate-400 mt-1 leading-snug">
                         {journal.field}
                     </p>
                 )}
@@ -44,17 +44,17 @@ function JournalTile({ journal }: { journal: ServiceJournal }) {
 
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 {journal.indexing && (
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-800/60">
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-800/60">
                         {journal.indexing}
                     </span>
                 )}
                 {journal.publisher && (
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-300/70 dark:border-slate-700">
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-300/70 dark:border-slate-700">
                         {journal.publisher}
                     </span>
                 )}
                 {journal.reviews && (
-                    <span className="ml-auto inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-accent/10 text-accent border border-accent/25 tabular-nums">
+                    <span className="ml-auto inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-accent/10 text-accent border border-accent/25 tabular-nums">
                         {journal.reviews}
                     </span>
                 )}
@@ -216,7 +216,7 @@ function AcademicRolesSectionView({
                         <div>
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 {item.role_type && (
-                                    <span className="text-[11px] font-semibold uppercase tracking-wider text-accent">
+                                    <span className="text-xs font-semibold uppercase tracking-wider text-accent">
                                         {item.role_type}
                                     </span>
                                 )}
@@ -232,7 +232,7 @@ function AcademicRolesSectionView({
                             {item.subtitle && (
                                 <p className="text-sm font-medium text-accent mt-1">{item.subtitle}</p>
                             )}
-                            <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed">
+                            <p className="mt-3 text-sm text-neutral-600 dark:text-slate-400 leading-relaxed">
                                 {item.description}
                             </p>
                         </div>
@@ -287,7 +287,7 @@ function WorkflowsSectionView({
                     >
                         <div>
                             {item.category && (
-                                <p className="text-[11px] font-semibold uppercase tracking-wider text-accent mb-1.5">
+                                <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-1.5">
                                     {item.category}
                                 </p>
                             )}
@@ -297,7 +297,7 @@ function WorkflowsSectionView({
                             {item.subtitle && (
                                 <p className="text-sm font-medium text-accent mt-1">{item.subtitle}</p>
                             )}
-                            <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed">
+                            <p className="mt-3 text-sm text-neutral-600 dark:text-slate-400 leading-relaxed">
                                 {item.description}
                             </p>
                         </div>
@@ -340,11 +340,11 @@ export default function ServicesPage({
             transition={{ duration: 0.6, delay: 0.2 }}
         >
             <div className={embedded ? 'mb-6' : 'mb-8'}>
-                <h1 className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-3`}>
+                <h1 className={`${embedded ? 'text-2xl' : 'text-3xl sm:text-4xl'} font-serif font-bold tracking-tight text-primary mb-3`}>
                     {config.title}
                 </h1>
                 {config.description && (
-                    <p className={`${embedded ? 'text-base' : 'text-lg'} text-neutral-600 dark:text-neutral-500 max-w-2xl leading-relaxed`}>
+                    <p className={`${embedded ? 'text-base' : 'text-lg'} text-neutral-600 dark:text-slate-400 max-w-2xl leading-relaxed`}>
                         {config.description}
                     </p>
                 )}

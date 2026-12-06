@@ -36,6 +36,7 @@ export interface SoftwareItem {
 export interface PublicationPageConfig extends BasePageConfig {
     type: 'publication';
     source: string;
+    coauthored_source?: string;
     patents_title?: string;
     patents?: PatentItem[];
     software_title?: string;
@@ -68,6 +69,7 @@ export interface CardSection {
 export interface CardPageConfig extends BasePageConfig {
     type: 'card';
     layout?: 'grid' | 'timeline';
+    pdf_url?: string;
     items?: CardItem[];
     sections?: CardSection[];
 }
@@ -115,6 +117,7 @@ export interface ServiceMetric {
     label: string;
     hint?: string;
     url?: string;
+    auto_source?: 'first_author_count';
 }
 
 export interface ServiceJournal {

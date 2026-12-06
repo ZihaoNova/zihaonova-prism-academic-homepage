@@ -36,7 +36,7 @@ export default function FeaturedProjects({
             transition={{ duration: 0.6, delay: 0.3 }}
         >
             <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-serif font-bold text-primary">{resolvedTitle}</h2>
+                <h2 className="text-2xl font-serif font-bold tracking-tight text-primary">{resolvedTitle}</h2>
                 <Link
                     href={resolvedViewAllHref}
                     prefetch={true}
@@ -77,7 +77,7 @@ export default function FeaturedProjects({
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent opacity-70 group-hover:opacity-50 transition-opacity duration-300" />
                                         {badge && (
-                                            <span className="absolute top-2.5 right-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-background/85 text-primary backdrop-blur-md border border-neutral-200/70 dark:border-slate-700/70 shadow-sm">
+                                            <span className="absolute top-2.5 right-2.5 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-background/85 text-primary backdrop-blur-md border border-neutral-200/70 dark:border-slate-700/70 shadow-sm">
                                                 {badge}
                                             </span>
                                         )}
@@ -91,10 +91,10 @@ export default function FeaturedProjects({
                                             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                                         </div>
                                     )}
-                                    <h3 className="font-serif font-semibold text-base text-primary leading-snug mb-1.5 group-hover:text-accent transition-colors line-clamp-2">
+                                    <h3 className="font-serif font-semibold text-base sm:text-[17px] text-primary leading-snug mb-1.5 group-hover:text-accent transition-colors line-clamp-2">
                                         {project.title}
                                     </h3>
-                                    <p className="text-xs text-neutral-600 dark:text-neutral-500 leading-relaxed line-clamp-2 flex-1">
+                                    <p className="text-sm text-neutral-600 dark:text-slate-400 leading-relaxed line-clamp-2 flex-1">
                                         {project.summary}
                                     </p>
 
@@ -103,7 +103,7 @@ export default function FeaturedProjects({
                                             {project.tags.slice(0, 2).map((tag) => (
                                                 <span
                                                     key={tag}
-                                                    className="text-[11px] px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900/70 text-neutral-600 dark:text-neutral-500 border border-neutral-200/80 dark:border-slate-700/70"
+                                                    className="text-xs px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900/70 text-neutral-600 dark:text-slate-300 border border-neutral-200/80 dark:border-slate-700/70"
                                                 >
                                                     {tag}
                                                 </span>

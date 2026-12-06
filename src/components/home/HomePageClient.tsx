@@ -32,7 +32,7 @@ interface SectionConfig {
 
 type PageData =
   | { type: 'about'; id: string; sections: SectionConfig[] }
-  | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
+  | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[]; coauthoredPublications?: Publication[] }
   | { type: 'text'; id: string; config: TextPageConfig; content: string }
   | { type: 'card'; id: string; config: CardPageConfig }
   | { type: 'projects'; id: string; config: ProjectsPageConfig }
@@ -64,7 +64,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-1">
           <Profile
@@ -138,6 +138,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                 <PublicationsList
                   config={page.config}
                   publications={page.publications}
+                  coauthoredPublications={page.coauthoredPublications}
                   embedded={true}
                 />
               )}

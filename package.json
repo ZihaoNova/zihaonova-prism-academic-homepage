@@ -9,9 +9,14 @@
     "start": "next start",
     "lint": "next lint",
     "test:node": "node --test tests/*.test.mjs",
-    "verify:export": "node scripts/verify-export.mjs"
+    "verify:export": "node scripts/verify-export.mjs",
+    "sync:coauthored": "node scripts/sync-coauthored.mjs",
+    "sync:reviews": "node scripts/sync-reviews.mjs",
+    "sync:all": "node scripts/sync-coauthored.mjs && node scripts/sync-reviews.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
     "@headlessui/react": "^2.2.4",
     "@heroicons/react": "^2.2.0",
     "bibtex-parse-js": "^0.0.24",

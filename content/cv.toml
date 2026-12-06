@@ -1,6 +1,8 @@
 type = "card"
 title = "CV"
 description = "Academic experience, education, and talks. Honors and reviewing service are listed on the **Awards** and **Services** pages."
+# To enable a downloadable PDF CV, place your file in `public/files/` and uncomment below:
+# pdf_url = "/files/Zihao_Huang_CV.pdf"
 
 # Items within each section are sorted automatically by date (newest first).
 # Each item: date -> location -> title -> subtitle (institution / event) -> content.

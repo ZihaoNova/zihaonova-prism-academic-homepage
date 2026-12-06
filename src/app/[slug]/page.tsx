@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { getPageConfig, getMarkdownContent, getBibtexContent } from '@/lib/content';
+import { getPageConfig, getMarkdownContent } from '@/lib/content';
 import { getConfig } from '@/lib/config';
-import { parseBibTeX } from '@/lib/bibtexParser';
+import { loadPublicationPageDatasets } from '@/lib/publicationDatasets';
 import DynamicPageClient, { type DynamicPageLocaleData } from '@/components/pages/DynamicPageClient';
 import {
   BasePageConfig,
@@ -25,11 +25,12 @@ function loadDynamicPageData(slug: string, locale?: string): DynamicPageLocaleDa
 
   if (pageConfig.type === 'publication') {
     const pubConfig = pageConfig as PublicationPageConfig;
-    const bibtex = getBibtexContent(pubConfig.source, locale);
+    const { publications, coauthoredPublications } = loadPublicationPageDatasets(pubConfig, locale);
     return {
       type: 'publication',
       config: pubConfig,
-      publications: parseBibTeX(bibtex, locale),
+      publications,
+      coauthoredPublications,
     };
   }
 

@@ -2,6 +2,7 @@ type = "publication"
 title = "论文与知识产权"
 description = "围绕森林遥感、土地利用/覆盖变化模拟、林龄估算和森林碳循环模拟的研究论文、授权发明专利及软件著作权成果。"
 source = "publications.bib"
+coauthored_source = "coauthored.bib"
 patents_title = "授权发明专利"
 software_title = "软件著作权"
 

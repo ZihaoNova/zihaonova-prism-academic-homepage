@@ -1,6 +1,7 @@
 import { getConfig } from '@/lib/config';
 import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig } from '@/lib/content';
 import { parseBibTeX } from '@/lib/bibtexParser';
+import { loadPublicationPageDatasets, resolveDynamicProfileMetrics } from '@/lib/publicationDatasets';
 import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
 import { Publication } from '@/types/publication';
 import {
@@ -42,7 +43,7 @@ interface NewsItem {
 
 type PageData =
   | { type: 'about'; id: string; sections: SectionConfig[] }
-  | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
+  | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[]; coauthoredPublications?: Publication[] }
   | { type: 'text'; id: string; config: TextPageConfig; content: string }
   | { type: 'card'; id: string; config: CardPageConfig }
   | { type: 'projects'; id: string; config: ProjectsPageConfig }
@@ -152,7 +153,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     sections?: SectionConfig[];
   }>('about', locale);
   const researchInterests = aboutConfig?.profile?.research_interests;
-  const profileMetrics = aboutConfig?.profile?.metrics;
+  const profileMetrics = resolveDynamicProfileMetrics(aboutConfig?.profile?.metrics, locale);
 
   let pagesToShow: PageData[] = [];
 
@@ -175,12 +176,13 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
 
         if (pageConfig.type === 'publication') {
           const pubConfig = pageConfig as PublicationPageConfig;
-          const bibtex = getBibtexContent(pubConfig.source, locale);
+          const { publications, coauthoredPublications } = loadPublicationPageDatasets(pubConfig, locale);
           return {
             type: 'publication',
             id: item.target,
             config: pubConfig,
-            publications: parseBibTeX(bibtex, locale),
+            publications,
+            coauthoredPublications,
           } as PageData;
         }
 

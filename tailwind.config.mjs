@@ -12,8 +12,14 @@ export default {
     extend: {
       fontFamily: {
         sans: [
+          'Inter Variable',
           'Inter',
           ...defaultTheme.fontFamily.sans,
+        ],
+        serif: [
+          'Source Serif 4 Variable',
+          'Source Serif 4',
+          ...defaultTheme.fontFamily.serif,
         ],
       },
       colors: {

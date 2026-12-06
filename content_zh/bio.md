@@ -4,8 +4,8 @@
 
 主要研究方法涵盖：(1) 元胞自动机与 **FLUS** 等土地利用/覆盖模拟模型；(2) **LandTrendr** 与 CCDC 等森林扰动检测算法；(3) RF、XGBoost 等机器学习及 CNN、LSTM 等深度学习算法；(4) BIOME-BGC 与 **InTEC** 等森林碳汇生态过程模型；(5) **结构方程**与地理探测器等空间统计与分析模型。
 
-截至2026年11月，以第一作者身份在 **《IEEE Transactions on Geoscience and Remote Sensing》**、**《Agricultural and Forest Meteorology》**、**《Geo-spatial Information Science》** 等国内外优质期刊上发表学术论文**7篇**，累计IF逾**38**；合作参与发表遥感、地学与林学类期刊论文**48**篇；论文总被引**1086次**，他引**872**次，H指数**21** (WoS)。
+截至2026年12月，以第一作者或共同一作身份在 **《IEEE Transactions on Geoscience and Remote Sensing》**、**《Agricultural and Forest Meteorology》**、**《Geo-spatial Information Science》** 及 **《遥感学报》** 等国内外优质期刊上发表学术论文**7篇**，累计IF逾**38**；合作参与发表遥感、地学与林学类SCI/核心期刊论文**44**篇；论文总被引**1,243次**，H指数**23** (Google Scholar)。
 
 技术成果方面，以第一发明人获授权**国家发明专利1项**、登记软件著作权**5项**。
 
-诚挚欢迎土地覆盖模拟、林业定量遥感与森林碳循环等相关领域的同行学者们开展交流与合作！
+诚挚欢迎对森林资源遥感、土地利用/覆盖模拟与森林碳循环模型方向感兴趣的同行学者、研究生（硕士/联合培养）及科研伙伴通过邮件联系开展学术交流与合作研究！

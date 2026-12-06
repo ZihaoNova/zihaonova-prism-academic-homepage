@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/inter/wght-italic.css';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { getConfig } from '@/lib/config';
+import { getPageConfig } from '@/lib/content';
 import { withBasePath } from '@/lib/sitePath.mjs';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
+
+const SITE_ORIGIN = 'https://zihaonova.github.io';
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = getConfig();
@@ -15,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const openGraphLocale = runtimeI18n.defaultLocale === 'zh' ? 'zh_CN' : 'en_US';
 
   return {
+    metadataBase: new URL(SITE_ORIGIN),
     title: {
       default: config.site.title,
       template: `%s | ${config.site.title}`,
@@ -120,8 +128,40 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const config = getConfig();
+  const aboutConfig = getPageConfig<{ profile?: { research_interests?: string[] } }>('about');
   const runtimeI18n = getRuntimeI18nConfig(config.i18n);
   const targetLocales = runtimeI18n.enabled ? runtimeI18n.locales : [runtimeI18n.defaultLocale];
+
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: config.author.name,
+    alternateName: '黄子豪',
+    jobTitle: config.author.title,
+    affiliation: {
+      '@type': 'Organization',
+      name: config.author.institution,
+    },
+    url: `${SITE_ORIGIN}${withBasePath('/')}`,
+    image: `${SITE_ORIGIN}${withBasePath(config.author.avatar)}`,
+    ...(config.social.email ? { email: `mailto:${config.social.email}` } : {}),
+    ...(aboutConfig?.profile?.research_interests?.length
+      ? { knowsAbout: aboutConfig.profile.research_interests }
+      : {}),
+    sameAs: [
+      config.social.orcid,
+      config.social.google_scholar,
+      config.social.researchgate,
+      config.social.scopus,
+      config.social.web_of_science,
+      config.social.openalex,
+      config.social.rednote,
+      config.social.github,
+      config.social.institutional_profile,
+      config.social.gee,
+      config.social.zenodo,
+    ].filter(Boolean),
+  };
 
   const {
     navigationByLocale,
@@ -158,6 +198,12 @@ export default function RootLayout({
             __html: buildLocaleBootstrapScript(runtimeI18n),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider>
@@ -170,7 +216,7 @@ export default function RootLayout({
               itemsByLocale={navigationByLocale}
               siteTitleByLocale={siteTitleByLocale}
             />
-            <main className="min-h-screen pt-16 lg:pt-20">
+            <main className="min-h-screen pt-16 lg:pt-20 print:pt-0">
               {children}
             </main>
             <Footer

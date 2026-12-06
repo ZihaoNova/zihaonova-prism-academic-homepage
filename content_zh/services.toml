@@ -5,8 +5,8 @@ description = "国际 SCI 期刊同行评议服务与地理空间核心科研工
 [review_service]
 title = "同行评议与期刊审稿"
 date = "2021.09 - 至今"
-summary = "已完成 9 本国际 SCI 期刊共 20 篇稿件同行评议，涵盖卫星对地观测、森林气象与碳水通量、LUCC 情景模拟及环境可持续发展等方向。"
-verify_label = "ORCID 审稿记录 (20 篇 / 9 刊)"
+summary = "已完成 10 本国际 SCI 期刊共 25 篇稿件同行评议，涵盖卫星对地观测、森林气象与碳水通量、LUCC 情景模拟及环境可持续发展等方向。"
+verify_label = "ORCID 审稿记录 (25 篇 / 10 刊)"
 verify_url = "https://orcid.org/0000-0002-7443-6515"
 
 [[review_service.journals]]
@@ -16,7 +16,7 @@ category = "遥感"
 field = "卫星对地观测与陆表生态遥感"
 indexing = "SCI"
 publisher = "Elsevier"
-reviews = "审稿 1 篇"
+reviews = "审稿 2 篇"
 
 [[review_service.journals]]
 name = "International Journal of Applied Earth Observation and Geoinformation"
@@ -33,7 +33,7 @@ category = "地球科学"
 field = "景观演变、土壤与地生态过程"
 indexing = "SCI"
 publisher = "Elsevier"
-reviews = "审稿 1 篇"
+reviews = "审稿 2 篇"
 
 [[review_service.journals]]
 name = "Urban Climate"
@@ -50,7 +50,7 @@ category = "林学"
 field = "农林气象、冠层过程与碳水通量"
 indexing = "SCI"
 publisher = "Elsevier"
-reviews = "审稿 4 篇"
+reviews = "审稿 6 篇"
 
 [[review_service.journals]]
 name = "Ecological Indicators"
@@ -84,6 +84,15 @@ category = "环境"
 field = "环境可持续性与碳核算系统分析"
 indexing = "SCI"
 publisher = "Elsevier"
+reviews = "审稿 1 篇"
+
+[[review_service.journals]]
+name = "Earth System Science Data"
+short_name = "ESSD"
+category = "地球科学"
+field = "地球系统权威观测数据集与开放科学数据"
+indexing = "SCI"
+publisher = "Copernicus Publications"
 reviews = "审稿 1 篇"
 
 [workflows]

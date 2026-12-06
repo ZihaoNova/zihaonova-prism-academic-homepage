@@ -2,6 +2,8 @@ export interface LocaleMessages {
   common: {
     all: string;
     copyToClipboard: string;
+    downloadCv: string;
+    learnMore: string;
   };
   navigation: {
     openMainMenu: string;
@@ -66,7 +68,10 @@ export interface LocaleMessages {
     patentee: string;
     registrationNumber: string;
     viewRecord: string;
+    coreOutputsTab: string;
     papersTab: string;
+    coauthoredTab: string;
+    coauthoredNotice: string;
     patentsTab: string;
     softwareTab: string;
   };
@@ -80,6 +85,8 @@ const en: LocaleMessages = {
   common: {
     all: 'All',
     copyToClipboard: 'Copy to clipboard',
+    downloadCv: 'Download CV (PDF)',
+    learnMore: 'Learn more',
   },
   navigation: {
     openMainMenu: 'Open main menu',
@@ -144,9 +151,12 @@ const en: LocaleMessages = {
     patentee: 'Patentee',
     registrationNumber: 'Reg. No.',
     viewRecord: 'Record',
-    papersTab: 'Journal Articles',
-    patentsTab: 'Invention Patents',
-    softwareTab: 'Software Copyrights',
+    coreOutputsTab: 'Core Outputs',
+    papersTab: 'First / Corresponding',
+    coauthoredTab: 'Co-authored',
+    coauthoredNotice: 'Peer-reviewed co-authored journal articles synced via ORCID (0000-0002-7443-6515) and OpenAlex, excluding preprints.',
+    patentsTab: 'Patents',
+    softwareTab: 'Software',
   },
   footer: {
     lastUpdated: 'Last updated',
@@ -158,6 +168,8 @@ const zh: LocaleMessages = {
   common: {
     all: '全部',
     copyToClipboard: '复制到剪贴板',
+    downloadCv: '下载 PDF 简历',
+    learnMore: '查看详情',
   },
   navigation: {
     openMainMenu: '打开主菜单',
@@ -222,8 +234,11 @@ const zh: LocaleMessages = {
     patentee: '专利权人',
     registrationNumber: '登记号',
     viewRecord: '检索链接',
-    papersTab: '期刊论文',
-    patentsTab: '授权发明专利',
+    coreOutputsTab: '代表性成果',
+    papersTab: '一作/通讯论文',
+    coauthoredTab: '合作论文',
+    coauthoredNotice: '经 ORCID（0000-0002-7443-6515）与 OpenAlex 核验的正式发表合作期刊论文（不含预印本）。',
+    patentsTab: '发明专利',
     softwareTab: '软件著作权',
   },
   footer: {

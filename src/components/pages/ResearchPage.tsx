@@ -123,7 +123,7 @@ function PillarSection({
                         </span>
                     </div>
 
-                    <h2 className="text-xl sm:text-2xl font-bold text-primary leading-snug mb-1.5">
+                    <h2 className="text-xl sm:text-2xl font-serif font-bold tracking-tight text-primary leading-snug mb-1.5">
                         {pillar.title}
                     </h2>
 
@@ -131,12 +131,12 @@ function PillarSection({
                         {pillar.subtitle}
                     </p>
 
-                    <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-600 leading-relaxed mb-4">
+                    <p className="text-sm sm:text-base text-neutral-700 dark:text-slate-300 leading-relaxed mb-4">
                         {pillar.overview}
                     </p>
 
                     {pillar.highlights && pillar.highlights.length > 0 && (
-                        <ul className="space-y-1.5 mb-5 text-sm text-neutral-600 dark:text-neutral-500">
+                        <ul className="space-y-1.5 mb-5 text-sm text-neutral-600 dark:text-slate-400">
                             {pillar.highlights.map((point, i) => (
                                 <li key={i} className="flex items-start gap-2">
                                     <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
@@ -148,7 +148,7 @@ function PillarSection({
 
                     {pillar.papers && pillar.papers.length > 0 && (
                         <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
-                            <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2.5">
+                            <div className="text-xs font-semibold text-neutral-500 dark:text-slate-400 mb-2.5">
                                 {isZh ? '该方向代表性论文' : 'Representative Publications'}
                             </div>
                             <div className="space-y-2">
@@ -158,9 +158,9 @@ function PillarSection({
                                         href={paper.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="group flex items-baseline gap-2.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-500 hover:text-accent transition-colors duration-200"
+                                        className="group flex items-baseline gap-2.5 text-xs sm:text-sm text-neutral-700 dark:text-slate-300 hover:text-accent transition-colors duration-200"
                                     >
-                                        <span className="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border border-neutral-200/80 dark:border-neutral-700/60 tabular-nums">
+                                        <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-slate-300 border border-neutral-200/80 dark:border-neutral-700/60 tabular-nums">
                                             {paper.venue}
                                         </span>
                                         <span className="flex-1 leading-snug group-hover:underline">
@@ -198,8 +198,8 @@ export default function ResearchPage({
             <div className={embedded ? 'mb-6' : 'mb-8'}>
                 <h1
                     className={`${
-                        embedded ? 'text-2xl' : 'text-4xl'
-                    } font-bold text-primary mb-3`}
+                        embedded ? 'text-2xl' : 'text-3xl sm:text-4xl'
+                    } font-serif font-bold tracking-tight text-primary mb-3`}
                 >
                     {config.title}
                 </h1>
@@ -207,7 +207,7 @@ export default function ResearchPage({
                     <p
                         className={`${
                             embedded ? 'text-base' : 'text-lg'
-                        } text-neutral-600 dark:text-neutral-500 max-w-3xl leading-relaxed`}
+                        } text-neutral-600 dark:text-slate-400 max-w-2xl leading-relaxed`}
                     >
                         {config.description}
                     </p>

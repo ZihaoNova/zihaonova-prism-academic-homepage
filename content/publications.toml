@@ -2,6 +2,7 @@ type = "publication"
 title = "Publications"
 description = "Research publications on forest remote sensing, land use/cover change simulation, forest age estimation, and forest carbon cycle modeling, together with authorized patents and registered software."
 source = "publications.bib"
+coauthored_source = "coauthored.bib"
 patents_title = "Authorized Invention Patents"
 software_title = "Software Copyrights"
 

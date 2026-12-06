@@ -2,7 +2,7 @@
 title = "Zihao Huang"
 description = "Academic homepage of Zihao Huang, Lecturer at Zhejiang A&F University, focusing on forest remote sensing, LUCC simulation, forest age dynamics, and forest carbon cycle modeling."
 favicon = "/favicon.svg"
-last_updated = "December 4, 2026"
+last_updated = "December 6, 2026"
 
 [author]
 name = "Zihao Huang"
@@ -18,12 +18,19 @@ location_details = [
   "School of Environmental and Resource Sciences,",
   "Zhejiang A&F University, Hangzhou, China"
 ]
+institutional_profile = "https://et.zafu.edu.cn/info/1206/23856.htm"
+github = "https://github.com/ZihaoNova"
 google_scholar = "https://scholar.google.com/citations?user=HwPlKVIAAAAJ&hl=en"
 orcid = "https://orcid.org/0000-0002-7443-6515"
-github = "https://github.com/ZihaoNova"
 researchgate = "https://www.researchgate.net/profile/Zihao-Huang-8?ev=hdr_xprf"
-institutional_profile = "https://et.zafu.edu.cn/info/1206/23856.htm"
+scopus = "https://www.scopus.com/authid/detail.uri?authorId=57211927267"
+openalex = "https://openalex.org/authors/A5035422964"
 rednote = "https://xhslink.com/m/A3mUg2X4scg"
+# Optional academic / open-science links (uncomment and fill to expand):
+# web_of_science = "https://www.webofscience.com/wos/author/record/YOUR-ID"
+# gee = "https://code.earthengine.google.com/"
+# zenodo = "https://zenodo.org/communities/YOUR-COMMUNITY"
+# sciprofiles = "https://sciprofiles.com/profile/2011255"
 
 [features]
 enable_likes = false

@@ -1,0 +1,542 @@
+% Auto-generated peer-reviewed co-authored publications synced via ORCID (0000-0002-7443-6515) and OpenAlex.
+% Preprints and papers curated in content/publications.bib are excluded automatically.
+% Regenerate with: pnpm run sync:coauthored
+@article{zheng2026bridging,
+  title = {Bridging Individual-Tree and Stand-Scale Aboveground Biomass Estimation for Chinese Fir Using LiDAR and Machine Learning},
+  author = {Yuanqing Zheng and Yinyin Zhao and Xiaodi Zhao and Huaqiang Du and Fangjie Mao and Li Chen and Hongyu Zhu and Zihao Huang and Kehan Mo and Xuejian Li},
+  journal = {Remote Sensing},
+  year = {2026},
+  month = {8},
+  volume = {18},
+  number = {16},
+  pages = {2749},
+  doi = {10.3390/rs18162749},
+  abstract = {The accurate estimation of forest aboveground biomass (AGB) typically relies on extensive field surveys, which are highly time-consuming and cost-prohibitive. While unmanned aerial vehicle (UAV) Light Detection and Ranging (LiDAR) provides ultra-high point densities capable of reliable individual-tree analysis, its limited flight coverage restricts large-scale applications. Conversely, regional airborne laser scanning (ALS) offers broad spatial coverage, but its relatively low point cloud density makes individual-tree level analysis unreliable. To bridge this scale and data gap, this study develops a scale-consistent framework that integrates UAV-LiDAR, three-dimensional simulation, multisource remote sensing, and machine learning for Chinese fir (Cunninghamia lanceolata) plantation AGB estimation. High-density UAV-LiDAR data were first used to construct individual-tree AGB models, and the predicted tree-level biomass was aggregated to generate spatially representative “agent plots” for stand-scale modeling. A three-dimensional (3D) radiative transfer simulation framework was further employed to reproduce airborne LiDAR observations under different point densities, enabling the evaluation of structural information loss caused by LiDAR sparsity. Structural features derived from simulated LiDAR and spectral information from Sentinel-2 imagery were integrated using the Tabular Prior-data Fitted Network (TabPFN). Model reliability was assessed through 10-fold spatial block cross-validation and Monte Carlo simulations, which quantified spatial generalization and uncertainty propagation from individual-tree estimation to stand-level prediction. Feature interpretation using SHapley Additive exPlanations (SHAP) revealed that the LiDAR-derived vertical canopy structure provided the primary constraints for biomass estimation, whereas Sentinel-2 shortwave infrared features supplied complementary information related to canopy conditions. The optimal TabPFN model achieved a stand-level accuracy of R2 = 0.88 and RMSE = 9.23 Mg·ha−1 using LiDAR combined with Sentinel-2 data. Uncertainty analysis further demonstrated the robustness of the proposed framework under propagated errors, highlighting its potential for scalable and reliable forest biomass estimation in data-limited subtropical ecosystems.}
+}
+
+@article{huang2026remote,
+  title = {Remote Sensing Estimation and Spatiotemporal Variation Characteristics of Forest Aboveground Carbon Storage in Qianjiangyuan Baishanzu National Park},
+  author = {Lei Huang and Xuejian Li and Fangjie Mao and Zihao Huang and Huaqiang Du},
+  journal = {Remote Sensing},
+  year = {2026},
+  month = {6},
+  volume = {18},
+  number = {11},
+  pages = {1791},
+  doi = {10.3390/rs18111791},
+  abstract = {National forest parks play an important role in maintaining the integrity of ecosystems, the sustainability of biodiversity, and the improvement of ecological service functions. Aboveground carbon storage (AGC) is an important indicator for evaluating forest ecosystem functions. Qianjiangyuan–Baishanzu National Park, located in the southern part of Lishui City, serves as a typical representative of the mid-subtropical evergreen broad-leaved forest ecosystem. It is characterized by high biodiversity and serves as a concentration area for rare and endangered species. Therefore, assessing the spatiotemporal dynamics of forest AGC in the typical subtropical forests of Qianjiangyuan–Baishanzu National Park is of great scientific significance. Taking Qianjiangyuan–Baishanzu National Park as a case study, this research utilized three periods of Landsat satellite remote sensing data (2009, 2014, and 2019) alongside contemporaneous ground-based AGC survey samples. Feature variables were extracted and subsequently screened using the Boruta algorithm. There were three algorithms, including least squares (LS), support vector regression (SVR), and random forest (RF), constructed to estimate forest AGC. The optimal AGC estimation model was selected, and the spatiotemporal variation characteristics of forest AGC within the national park were systematically analyzed. Research has shown that (1) texture features are important parameters for constructing forest AGC estimation models, accounting for up to 71%, with the 7 × 7 window having the greatest impact. (2) All three models can achieve high accuracy in estimating the forest AGC and its spatial distribution in Qianjiangyuan Baishanzu National Park. Among them, the RF model has the highest overall accuracy in estimating forest AGC, with a training set R2 of 0.938, RMSE of 5.550 Mg/ha, rRMSE of 12.517%, a test set R2 of 0.954, RMSE of 4.653 Mg/ha, and rRMSE of 10.087%. (3) The distribution of forest AGC in Qianjiangyuan Baishanzu National Park shows significant spatial heterogeneity, with higher carbon storage in the central, southern, and southeastern regions, while the northern region has relatively lower carbon storage. From 2009 to 2019, the forest AGC in the Qianjiangyuan–Baishanzu National Park exhibited a steady annual increase, with AGC density rising from 37.64 Mg/ha to 66 Mg/ha and total AGC stock increasing from 2.16 Tg C to 4.36 Tg C. These findings provide precise data support and a scientific basis for decision-making regarding differentiated ecological carbon enhancement and functional zone management within the national park.}
+}
+
+@article{xu2026spatio,
+  title = {Spatio-temporal evolution of carbon sequestration in Chinese bamboo forests using OCO-2 SIF combined InTEC model and its response to phenology},
+  author = {Yanxin Xu and Huaqiang Du and Xuejian Li and Fangjie Mao and Zihao Huang and Jie Xuan and Yinyin Zhao},
+  journal = {Agricultural and Forest Meteorology},
+  year = {2026},
+  month = {5},
+  volume = {387},
+  pages = {111260},
+  doi = {10.1016/j.agrformet.2026.111260},
+  abstract = {Vegetation phenology is an important indicator for monitoring carbon sequestration processes in forest ecosystems and modeling vegetation productivity. The length of the growing season(LOS) influences the net carbon flux of ecosystems by regulating the duration of photosynthesis and respiration. Bamboo forests have a strong carbon sequestration capacity. However, bamboo phenology is special and difficult to obtain accurately. The accuracy of the ecosystem carbon cycle model in estimating the productivity of bamboo forests will be limited by the uncertainty surrounding the LOS. Building on earlier findings that combine vegetation indices(VIs, representing canopy structure) with sun-induced chlorophyll fluorescence(SIF, representing photosynthetic activity) improves bamboo forest phenology extraction, this study employs the combined SVs(combination of both) indices at an 8-day timestep. The threshold method is used to extract the LOS of bamboo forests in China, and this process is integrated into the Integrated Terrestrial Ecosystem Carbon cycle(InTEC) model to estimate the bamboo forest’s gross primary productivity(GPP) and net ecosystem productivity(NEP). The GPP and NEP estimated by the model were then validated using ground observation data. Finally, the spatial distribution of GPP and NEP of bamboo forests in China from 2001 to 2019 was simulated using the updated model, which also demonstrated how LOS and meteorological conditions affected bamboo productivity. The results showed that: (1) the R 2 of GPP and NEP estimated by the improved model increased by 83.7% and 45.1%, and the RMSE decreased by 36.4% and 21.5%, respectively; (2) the mean values of GPP and NEP in bamboo forests were 682.98 g C m −2 yr −1 and 392.64 g C m −2 yr −1 , respectively, and both of them showed an increasing trend; (3) LOS and temperature have significant positive and negative effects on GPP, respectively. This research elucidates bamboo forests' carbon sequestration mechanisms, advancing understanding of global carbon cycling and climate change.}
+}
+
+@article{zhao2026retrieval,
+  title = {Retrieval of forest LAI using UAV 3D real scenes combined with satellite remote sensing: a case study of moso bamboo forests},
+  author = {Yinyin Zhao and Xuejian Li and Liyong Fu and Fangjie Mao and Zihao Huang and Yuanqing Zheng and Jiewen Wang and Siyu An and Huaqiang Du},
+  journal = {Computers and Electronics in Agriculture},
+  year = {2026},
+  month = {3},
+  volume = {246},
+  pages = {111619},
+  doi = {10.1016/j.compag.2026.111619}
+}
+
+@article{li2026disentangling,
+  title = {Disentangling the effects of drought on bamboo forest ecosystem productivity in China over the last six decades},
+  author = {Xuejian Li and Huaqiang Du and Fangjie Mao and Jie Xuan and Yinyin Zhao and Zihao Huang and Jiacong Yu and Lujin Lv},
+  journal = {Agricultural and Forest Meteorology},
+  year = {2026},
+  volume = {376},
+  pages = {110934},
+  doi = {10.1016/j.agrformet.2025.110934}
+}
+
+@article{zhu2025enhancing,
+  title = {Enhancing phenological model accuracy in subtropical forests using data assimilation coupled with deep learning},
+  author = {Hongyu Zhu and Xuejian Li and Huaqiang Du and Li Chen and Fangjie Mao and Jie Xuan and Yinyin Zhao and Zihao Huang and Kehan Mo and Yuanqing Zheng},
+  journal = {GIScience & Remote Sensing},
+  year = {2025},
+  month = {12},
+  volume = {62},
+  number = {1},
+  pages = {2602213},
+  doi = {10.1080/15481603.2025.2602213},
+  abstract = {Accurate monitoring of forest phenology and its temporal and spatial pattern has significant scientific relevance in revealing the carbon fixation mechanism. The subtropical zone of China has the diversity of subtropical forest types and complex climate conditions, and the existing traditional vegetation index and inversion method are difficult to retrieve forest phenology, so the variations in forest phenology are ignored in the simulation of forest carbon cycle model, resulting in limited accuracy of carbon cycle simulation. Therefore, this study proposed a subtropical forest phenology inversion model coupling data assimilation and a deep learning model (SFPDADL) to improve phenology estimation accuracy. Integrating ground-observed phenological data, climate, soil, and other environmental data, the phenology metrics are estimated to use an assimilated LAI product coupled with a convolutional neural network and multi-head attention mechanism model from 2001 to 2019. The outcomes are contrasted with those extracted from the MODIS LAI, EVI and GOSIF data. We found that the SFPDADL model had the highest testing accuracy (R2 = 0.63–0.77) and the lowest error (RMSE = 7.67–14.76 day), indicating its excellent ability to simulate subtropical forest phenology. The R2 values between the phenological metrics estimated by the SFPDADL model and the observed phenology values are the highest (0.5–0.65) and the RMSEs are the smallest (11.75–20.81 days), while the R2 values of the phenological metrics based on the MODIS LAI and EVI are the lowest, and the RMSE is the largest. Compared to GOSIF, the R2 values for the anticipated phenological metrics by the SFPDADL model are improved by 27.50%–32.65%, and the RMSEs are reduced by 9.55%–17.52%. The spatiotemporal patterns of the phenology metrics of the subtropical forests are estimated with the SFPDADL model, and a total of 41.6%, 35.9%, and 27.9% of all pixels exhibited a SOS significantly advanced trend, an EOS significantly delay trend and LOS significantly lengthen trend. The results show that the SFPDADL model effectively captures information on subtropical phenological changes and has the potential to simulate subtropical forest phenology on a large scale, providing new ideas for precise phenological monitoring of subtropical forests.}
+}
+
+@article{chen2025interpretable,
+  title = {An interpretable LAI time series prediction model of subtropic forests using a ConvLSTM coupling spatiotemporal attention mechanism model},
+  author = {Li Chen and Xuejian Li and Huaqiang Du and Fangjie Mao and Hongyu Zhu and Jie Xuan and Yinyin Zhao and Zihao Huang and Kehan Mo and Yuanqing Zheng},
+  journal = {Ecological Indicators},
+  year = {2025},
+  month = {11},
+  volume = {181},
+  pages = {114437},
+  doi = {10.1016/j.ecolind.2025.114437},
+  abstract = {• An interpretable LAI time series prediction model is proposed based on ConvLSTM-STAM and SHAP model. • The model captures key LAI-predicted variables during the growth process of forest. • The contribution of variables to the predicted LAI is opposite in spring-winter and summer-autumn seasons. Leaf Area Index (LAI) is a critical biophysical parameter for understanding vegetation dynamics and carbon cycling, yet achieving high-precision LAI prediction in structurally complex forest environments remains a significant scientific challenge. This study proposes an interpretable ConvLSTM model coupled with a Spatio-Temporal Attention Mechanism (ConvLSTM-STAM) to predict forest LAI in Zhejiang Province (2013–2018) by integrating multi-source remote sensing, meteorological, and topographic data. Unlike conventional deep learning approaches, the model combines predictive power with interpretability through spatiotemporal attention weights and SHAP (SHapley Additive exPlanations) analysis. The ConvLSTM-STAM achieved state-of-the-art accuracy (R 2 = 0.887, RMSE = 0.349 m 2 /m 2 ), significantly outperforming MODIS products and benchmark models. More importantly, it provides spatiotemporal interpretability by quantifying feature contributions and revealing seasonal mechanisms of LAI variability, with Tmin and Tavg dominating in spring and winter, and LAI itself leading in summer and autumn. This dual capability of accurate prediction and mechanistic insight bridges remote sensing observations and ecological process modeling, advancing both theoretical understanding and practical applications in ecological research.}
+}
+
+@article{xuan2025deep,
+  title = {Deep learning combined with smartphone for intelligent estimation of diameter at breast height and AGB in urban forests - dual LiDAR system for validation},
+  author = {Jie Xuan and Xuejian Li and Fangjie Mao and Jingyi Wang and Bo Zhang and Yulin Gong and Zihao Huang and Chao Chen and Lujin Lv and Yinyin Zhao and Huaqiang Du},
+  journal = {Urban forestry & urban greening},
+  year = {2025},
+  month = {10},
+  volume = {113},
+  pages = {129119},
+  doi = {10.1016/j.ufug.2025.129119}
+}
+
+@article{wang2025new,
+  title = {A new geographically weighted stacked regression method for forest aboveground carbon storage estimation: A case study of bamboo forest},
+  author = {Jingyi Wang and Xuejian Li and Huaqiang Du and Guomo Zhou and Fangjie Mao and Mingshi Li and Enbin Liu and Weiliang Fan and Ning Han and Yanxin Xu and Zihao Huang},
+  journal = {Ecological Indicators},
+  year = {2025},
+  month = {8},
+  volume = {178},
+  pages = {114055},
+  doi = {10.1016/j.ecolind.2025.114055},
+  abstract = {Forest aboveground carbon storage (AGC) is a key criterion reflects the carbon sequestration capacity, health and productivity of forest ecosystem. Bamboo forests are potential to sequester carbon thereby are significant in climate change investigations. Currently, monitoring forest AGC is an essential mission when pursuing Chinese Double-Carbon Goals Policy. However, the spatial heterogeneity of the forest AGC may impact model fitting, necessitating specially designed models to capture and reflect this heterogeneity. Moreover, neighboring pixels in remote sensing imagery are often highly correlated, yet few studies have explored how this spatial correlation affects AGC estimating. In this study, a geographically weighted stacked regression strategy was proposed which added the geographical information to model integration and provided a highly-accurate predictions with R 2 of 0.83, and RMSE at 1.84 Mg ha −1 . Its R 2 increased by 19 % compared to the least accurate model, while the RMSE was decreased by 40 %. The predicted AGC distribution is similar to the actual, which representing the practical value of the proposed method. The resulting AGC maps can targeted develop the bamboo forests in response to ongoing climate change.}
+}
+
+@article{zhu2025spatiotemporal,
+  title = {The Spatiotemporal Dynamics and Evolutionary Relationship Between Urbanization and Eco-Environmental Quality: A Case Study in Hangzhou City, China},
+  author = {Di’en Zhu and Huaqiang Du and Guomo Zhou and Mengchen Hu and Zihao Huang},
+  journal = {Remote Sensing},
+  year = {2025},
+  month = {4},
+  volume = {17},
+  number = {9},
+  pages = {1567},
+  doi = {10.3390/rs17091567},
+  abstract = {The rapid expansion of urban spaces driven by accelerating urbanization has profoundly impacted the eco-environmental quality. However, the dynamic relationship between urbanization and eco-environmental quality remains insufficiently understood. This study quantifies urbanization intensity and eco-environmental quality using the impervious surface distribution density (ISDD) and Remote Sensing-based Ecological Index (RSEI). By examining the spatiotemporal dynamics and evolutionary relationships of these indicators in Hangzhou from 1985 to 2020, we found that urban expansion drove ecological degradation in expansion areas, whereas ecological quality in the old city significantly improved. The ecological response to urbanization intensity exhibited spatial variation: in low-intensity urbanized expansion areas, ecological quality declined with increasing urbanization, whereas in the high-intensity urbanized old city, ecological quality improved. Additionally, the degree of coupling coordination between urbanization and ecological quality steadily increased over time, underscoring the importance of rational urban planning and ecological management in achieving sustainable development. This study provides a scientific foundation for urban ecological environment management and offers practical insights for fostering green development in rapidly urbanizing regions.}
+}
+
+@article{hu2025simulation,
+  title = {Simulation of the Carbon Cycle’s Spatiotemporal Dynamics in the Hangzhou Forest Ecosystem and How It Responds to Phenology},
+  author = {Mengchen Hu and Huaqiang Du and Xuejian Li and Guomo Zhou and Fangjie Mao and Zihao Huang and Jie Xuan and Yinyin Zhao},
+  journal = {Remote Sensing},
+  year = {2025},
+  month = {4},
+  volume = {17},
+  number = {9},
+  pages = {1531},
+  doi = {10.3390/rs17091531},
+  abstract = {The carbon cycle of forest ecosystems is a component of the global terrestrial ecosystem carbon cycle, and the productivity of forest ecosystems is significantly influenced by vegetation phenology. In this investigation, we simulated the spatiotemporal trends of the carbon cycle in forest ecosystems in Hangzhou between 2001 and 2020 by means of the phenology-driven InTEC model and analyzed the mechanisms of carbon cycle changes in response to phenological changes. The results of this study suggested that the gross primary productivity (GPP), the net primary production (NPP), and the net ecosystem productivity (NEP) have obvious heterogeneity in spatiotemporal distribution, and the tendency of the start of the growing season (SOS) advancement, the end of the growing season (EOS) postponement, and the length of the growing season (LOS) lengthening is significant for a GPP increase with positive effects. Both phenology and climate have direct impacts on carbon cycle changes, while climate change indirectly affects carbon cycle changes through phenology changes.}
+}
+
+@article{ni2025spatiotemporal,
+  title = {Spatiotemporal Evolution and Influencing Factors of Forest Carbon Storage Based on BIOME-BGC Model and Geographical Detector in Eight Basins of Zhejiang Province in China},
+  author = {Chi Ni and Fangjie Mao and Huaqiang Du and Xuejian Li and Yanxin Xu and Zihao Huang},
+  journal = {Forests},
+  year = {2025},
+  month = {2},
+  volume = {16},
+  number = {2},
+  pages = {316},
+  doi = {10.3390/f16020316},
+  abstract = {As the basic unit of nature, basins concentrate most of the vegetation cover of terrestrial ecosystems and play an important role in forest carbon fixation and regulation of local climates. However, there are obvious differences between different basins in terms of topography, climate, population, economy, and other factors, so it is important to conduct a comparative study on the spatiotemporal patterns of factors affecting forest carbon storage in different basins. The province of Zhejiang is rich in vegetation resources, and there are obvious differences in the natural and economic factors within the province; GDP is higher in the eastern and northern regions, and natural resources are more abundant in the western and southern regions. Therefore, we used the BIOME-BGC model and the Optimal Parameters-based Geographical Detector (OPGD) model to simulate and analyze the spatiotemporal evolution and driving mechanism of forest aboveground carbon (AGC) storage in eight basins of Zhejiang Province over the past 30 years (1984–2014). The results showed that (1) the overall simulation accuracy of AGC in different basins based on the BIOME-BGC model is high, with the overall simulation accuracy ranging from 0.67 to 0.77. (2) The forest AGC of the eight basins showed an increasing trend over the past 30 years, with a growth rate ranging from 0.07 Tg C/10 yr to 3.45 Tg C/10 yr. (3) Climatic conditions (temperature and precipitation) play a dominant role in the variation in AGC, with an explanatory power above 16% in the southern and northern basins, and the explanatory power of human activities on the AGC is secondary, with more than 9% in the central basins. (4) The interaction between natural factors and socio-economic factors (especially the population density factor) has a more obvious effect on the changes in AGC in each basin, and the explanatory power of the interaction is much larger than that of the single factor. (5) The results of the risk detection showed that human activities were negatively correlated with AGC in all basins.}
+}
+
+@article{zhou2025enhanced,
+  title = {Enhanced interpretation of green space surface for land surface temperature through a novel voxel-based landscape index from UAV LiDAR},
+  author = {Lv Zhou and Xuejian Li and Zihao Huang and Cheng Tan and Huaguo Huang and Huaqiang Du},
+  journal = {Urban forestry & urban greening},
+  year = {2025},
+  volume = {104},
+  pages = {128623},
+  doi = {10.1016/j.ufug.2024.128623}
+}
+
+@article{chen2025forest,
+  title = {Forest age estimation using UAV-LiDAR and Sentinel-2 data with machine learning algorithms- a case study of Masson pine (Pinus massoniana)},
+  author = {Jinjin Chen and Xuejian Li and Zihao Huang and Jie Xuan and Chao Chen and Mengchen Hu and Cheng Tan and Yongxia Zhou and Yinyin Zhao and Jiacong Yu and Lei Huang and Meixuan Song and Huaqiang Du},
+  journal = {Geo-spatial Information Science},
+  year = {2025},
+  volume = {28},
+  number = {3},
+  pages = {1051--1071},
+  doi = {10.1080/10095020.2024.2362752},
+  abstract = {The assessment of ecological functions, such as those of forest structure zoning and carbon sinks, heavily relies on forest age classification. Therefore, monitoring forest age is a crucial element of forest resource surveys. With the increased availability of high-quality open-access satellite data and advancements in Unmanned Aerial Vehicle Light Detection and Ranging (UAV-LiDAR) technology, remote sensing has emerged as an essential method for acquiring accurate forest age information. In this study, Sentinel-2 remote sensing data, UAV-LiDAR data, and combined Sentinel-2 and LiDAR data are used as data sources. Three machine learning algorithms, Adaptive Boosting (AdaBoost), Random Forest (RF), and Extreme Random Tree (ERT), are used to predict forest age in a Masson pine (Pinus massoniana Lamb.) forest. The optimal model is used to predict the forest age and simulate the spatial age distribution. The machine learning models based on separate Sentinel-2 and LiDAR data accurately predict the age of the Masson pine forest. Nevertheless, the accuracy of the RF model with combined data was higher than that in other cases, with an accuracy R value of 0.81. The model displayed good stability, and the spatial uncertainty of age estimation was low. Compared with the RF model using only Sentinel-2 data (R = 0.43), the RF model with combined LiDAR and Sentinel-2 data achieved the highest accuracy, with R values 88.37% higher. In addition, the forest canopy structure parameters, such as the average height of the forest stand extracted from UAV-LiDAR data, had a significant impact on the estimation of forest age. Thus, when the combined Sentinel-2 and LiDAR data were used to establish these parameters, the highest accuracy in the estimation of Masson pine was obtained. The findings of this study provide new insights for forest age estimation based on multi-source remote sensing data.}
+}
+
+@article{huang2024landsat,
+  title = {Landsat-based spatiotemporal estimation of subtropical forest aboveground carbon storage using machine learning algorithms with hyperparameter tuning},
+  author = {Lei Huang and Zihao Huang and Weilong Zhou and Su‐Mei Wu and Xuejian Li and Fangjie Mao and Meixuan Song and Yinyin Zhao and Lujin Lv and Jiacong Yu and Huaqiang Du},
+  journal = {Frontiers in Plant Science},
+  year = {2024},
+  month = {8},
+  volume = {15},
+  pages = {1421567},
+  doi = {10.3389/fpls.2024.1421567},
+  abstract = {Introduction: The aboveground carbon storage (AGC) in forests serves as a crucial metric for evaluating both the composition of the forest ecosystem and the quality of the forest. It also plays a significant role in assessing the quality of regional ecosystems. However, current technical limitations introduce a degree of uncertainty in estimating forest AGC at a regional scale. Despite these challenges, remote sensing technology provides an accurate means of monitoring forest AGC. Furthermore, the implementation of machine learning algorithms can enhance the precision of AGC estimates. Lishui City, with its rich forest resources and an approximate forest coverage rate of 80%, serves as a representative example of the typical subtropical forest distribution in Zhejiang Province. Methods: Therefore, this study uses Landsat remote sensing images, employing backpropagation neural network (BPNN), random forest (RF), and categorical boosting (CatBoost) to model the forest AGC of Lishui City, selecting the best model to estimate and analyze its forest AGC spatiotemporal dynamics over the past 30 years (1989-2019). Results: The study shows that: (1) The texture information calculated based on 9×9 and 11×11 windows is an important variable in constructing the remote sensing estimation model of the forest AGC in Lishui City; (2) All three machine learning techniques are capable of estimating forest AGC in Lishui City with high precision. Notably, the CatBoost algorithm outperforms the others in terms of accuracy, achieving a model training accuracy and testing accuracy R2 of 0.95 and 0.83, and RMSE of 2.98 Mg C ha-1 and 4.93 Mg C ha-1, respectively. (3) Spatially, the central and southwestern regions of Lishui City exhibit high levels of forest AGC, whereas the eastern and northeastern regions display comparatively lower levels. Over time, there has been a consistent increase in the total forest AGC in Lishui City over the past three decades, escalating from 1.36×107 Mg C in 1989 to 6.16×107 Mg C in 2019. Discussion: This study provided a set of effective hyperparameters and model of machine learning suitable for subtropical forests and a reference data for improving carbon sequestration capacity of subtropical forests in Lishui City.}
+}
+
+@article{song2024multi,
+  title = {Multi-scale geographically weighted regression estimation of carbon storage on coniferous forests considering residual distribution using remote sensing data},
+  author = {Meixuan Song and Zihao Huang and Chao Chen and Xuejian Li and Fangjie Mao and Lei Huang and Yinyin Zhao and Lujin Lv and Jiacong Yu and Huaqiang Du},
+  journal = {Ecological Indicators},
+  year = {2024},
+  month = {8},
+  volume = {166},
+  pages = {112495},
+  doi = {10.1016/j.ecolind.2024.112495},
+  abstract = {The Above-Ground Carbon (AGC) is an important indicator reflecting the carbon sink function of forest ecosystems. The area of coniferous forests in China accounts for about 50 % of the national forest area. Accurately estimating the AGC of coniferous forests plays an important role in evaluating forest carbon sink function. This study takes coniferous forests in Chun’an, Zhejiang Province as an example, using Landsat 8 OLI as the remote sensing data source, and innovatively proposes a multi-scale Geographically Weighted Regression model (MGWR) combined with Co-Kriging (COK), namely MGWR-COK and Ordinary Kriging (OK), namely MGWR-OK, for AGC estimation. This method first processes Landsat8 OLI remote sensing data, extracts and screens variables, and then constructs an MGWR model with AGC survey samples to estimate AGC and calculate residuals; Afterwards, two models, COK and OK, were used to spatially estimate the residuals; Finally, the AGC estimation results are overlaid with the residual estimation results to obtain the spatial distribution of AGC in coniferous forests. The study indicates that: (1) The selected remote sensing feature variables such as Optimized Soil-Adjusted Vegetation Index (OSAVI), Normalized Difference Vegetation Index (NDVI), Entropy (B3_ent_1 and B2_ent_2), Correlation (B4_corr and B5_corr_2) of texture information, B754 with band combination and elevation have a significant impact on AGC estimation. (2) The AGC accuracy R 2 estimated by MGWR-OK and MGWR-COK are 0.837 and 0.857, respectively, which are 6 % and 8 % higher than the MGWR model, and the root mean square error is also reduced by 10 % and 12 %, respectively. This indicates that the combination of MGWR and Kriging interpolation can effectively reduce its spatial estimation error. (3) The range of AGC values estimated by the MGWR-COK model is 0.189–62.591 Mg ∙ hm −2 , with a mean of 28.795 Mg ∙ hm −2 . The spatial distribution shows a characteristic of high in the southeast and low in the northwest, which is consistent with the actual situation in the study area.}
+}
+
+@article{yu2024solar,
+  title = {Solar-induced fluorescence-based phenology of subtropical forests in China and its response to climate factors},
+  author = {Jiacong Yu and Xuejian Li and Huaqiang Du and Fangjie Mao and Yanxin Xu and Zihao Huang and Yinyin Zhao and Lujin Lv and Meixuan Song and Lei Huang and Dejin Dong},
+  journal = {Agricultural and Forest Meteorology},
+  year = {2024},
+  month = {8},
+  volume = {356},
+  pages = {110182},
+  doi = {10.1016/j.agrformet.2024.110182},
+  abstract = {Vegetation phenology refers to the cyclical changes of plant development in different seasons of the year, and is the result of the interaction between environmental factors and biological internal regulatory mechanisms. Current large-scale phenology studies mainly use vegetation indices for remote sensing retrieval, while the greenness information of subtropical forests is inconspicuous, causing regular vegetation indices to retrieve their phenology ineffectively. SIF (Solar-induced chlorophyll fluorescence) is strongly coupled with GPP (Gross Primary Productivity), and has great potential in vegetation phenology research. In this study, we used m-SG (modified Savitzky-Golay) filter to reconstruct OCO-2 (Orbiting Carbon Observatory 2) GOSIF time-series, and used D-L (Double-Logistic) curve fitting to retrieve subtropical forests phenology in China from 2001 to 2018. Then we used phenology retrieved from GPP products and flux GPP as well as phenology observation data to validate the GOSIF phenology. Finally, we analyzed the spatiotemporal distribution pattern of subtropical forests phenology and the influence of climate factors on it. The results showed that: (1) GOSIF can retrieve subtropical forests phenology, and the R2 of SOS (Start of Growth Season), EOS (End of Growth Season) and LOS (Length of Growth Season) based on GOSIF and GPP products reached 0.50, 0.68, 0.59, respectively, while the R2 of SOS, EOS, and LOS based on GOSIF and flux GPP as well as phenology observation data were 0.20, 0.43, 0.56, respectively. (2) The spatial distribution of subtropical forests phenology showed that SOS gradually delayed, EOS gradually advanced and LOS gradually shortened from southeast to northwest. Moreover, different types of forests showed different trends of advanced SOS, delayed EOS and prolonged LOS over time. (3) The annual average minimum temperature was the main climate factor affecting the subtropical forests phenology while the impact of annual total precipitation also cannot be ignored. For every 1 °C increase in the annual average minimum temperature, the overall SOS advanced by 2.94 days, EOS delayed by 2.14 days and LOS prolonged by 4.91 days.}
+}
+
+@article{chen2024improving,
+  title = {Improving forest age prediction performance using ensemble learning algorithms base on satellite remote sensing data},
+  author = {Jinjin Chen and Huaqiang Du and Fangjie Mao and Zihao Huang and Chao Chen and Mengchen Hu and Xuejian Li},
+  journal = {Ecological Indicators},
+  year = {2024},
+  month = {7},
+  volume = {166},
+  pages = {112327},
+  doi = {10.1016/j.ecolind.2024.112327},
+  abstract = {Forest age plays a crucial role in assessing forest structure, carbon sinks, and other ecological functions. How to estimate forest age by satellite remote sensing data has been a hot research topic. This study focused on the forests of Zhejiang Province, utilizing Landsat 5 as the remote sensing data source to extract distribution information of broadleaf and coniferous forests. Then, the remote sensing feature variables were screened, and the age of broadleaf forests and coniferous forests was estimated by using the multiple linear regression model MLR, the machine learning model (K-nearest neighbor method regression model KNN, support vector regression model SVR), and the ensemble learning model (adaptive boosting model AdaBoost, random forest model RF, and eXtreme gradient boosting XGBoost). After analyzing the forest age estimation results from different models, the best-performing model was selected to create a spatial distribution map of forest age in Zhejiang Province. The study shows that the ensemble machine learning model can better realize the remote sensing inversion of forest age. The optimal model for broadleaf forests is the XGBoost model, with a coefficient of determination R2 of 0.832, a root mean square error (RMSE) of 5.823a and a relative root mean square error (rRMSE) of 21.009%. And the top model for coniferous forests is the RF model, with R2 of 0.800, RMSE of 5.076a and rRMSE of 19.782%. Compared with the MLR model, the best broadleaf and coniferous forest age inversion models improved the R2 by 75.120% and 82.500%, and reduced the RMSE by 52.674% and 47.540%, and reduced the rRMSE by 52.703% and 47.480% respectively. Additionally, the analysis revealed that 50% of the remote sensing feature variables involved in forest age inversion are texture features, indicating that texture is an important feature variable for the construction of forest age remote sensing inversion models.}
+}
+
+@article{xu2024effects,
+  title = {Effects of chlorophyll fluorescence on environment and gross primary productivity of moso bamboo during the leaf-expansion stage},
+  author = {Yanxin Xu and Huaqiang Du and Fangjie Mao and Xuejian Li and Guomo Zhou and Zihao Huang and Keruo Guo and Meng Zhang and Xin Luo and Chao Chen and Yinyin Zhao},
+  journal = {Journal of Environmental Management},
+  year = {2024},
+  month = {5},
+  volume = {360},
+  pages = {121185},
+  doi = {10.1016/j.jenvman.2024.121185},
+  abstract = {Chlorophyll fluorescence is the long-wave light released by the residual energy absorbed by vegetation after photosynthesis and dissipation, which can directly and non-destructively reflect the photosynthetic state of plants from the perspective of the mechanism of photosynthetic process. Moso bamboo has a substantial carbon sequestration ability, and leaf-expansion stage is an important phenological period for carbon sequestration. Gross primary production (GPP) is a key parameter reflecting vegetation carbon sequestration process. However, the ability of chlorophyll fluorescence in moso bamboo to explain GPP changes is unclear. The research area of this study is located in the bamboo forest near the flux station of Anji County, Zhejiang Province, where an observation tower is built to monitor the carbon flux and meteorological change of bamboo forest. The chlorophyll fluorescence physiological parameters (Fp) and fluorescence yield (Fy) indices were measured and calculated for the leaves of newborn moso bamboo (I Du bamboo) and the old leaves of 4- to 5-year-old moso bamboo (Ⅲ Du bamboo) during the leaf-expansion stage. The chlorophyll fluorescence in response to the environment and its effect on carbon flux were analyzed. The results showed that: Fv/Fm, Y(II) and α of Ⅰ Du bamboo gradually increased, while Ⅲ Du bamboo gradually decreased, and FYint and FY687/FY738 of Ⅰ Du bamboo were higher than those of Ⅲ Du bamboo; moso bamboo was sensitive to changes in air temperature(Ta), relative humidity(RH), water vapor pressure(E), soil temperature(ST) and soil water content (SWC), the Fy indices of the upper, middle and lower layers were significantly correlated with Ta, E and ST; single or multiple vegetation indices were able to estimate the fluorescence yield indices well (all with R2 greater than 0.77); chlorophyll fluorescence (Fp and Fy indices) of Ⅰ Du bamboo and Ⅲ Du bamboo could explain 74.4% and 72.7% of the GPP variation, respectively; chlorophyll fluorescence and normalized differential vegetation index of the canopy (NDVIc) could estimate GPP well using random forest (Ⅰ Du bamboo: r = 0.929, RMSE = 0.069 g C·m-2; Ⅲ Du bamboo: r = 0.899, RMSE = 0.134 g C·m-2). The results of this study show that chlorophyll fluorescence can provide a basis for judging the response of moso bamboo to environmental changes and can well explain GPP. This study has important scientific significance for evaluating the potential mechanisms of growth, stress feedback and photosynthetic carbon sequestration of bamboo.}
+}
+
+@article{li2024estimation,
+  title = {Estimation aboveground biomass in subtropical bamboo forests based on an interpretable machine learning framework},
+  author = {Xuejian Li and Huaqiang Du and Fangjie Mao and Yanxin Xu and Zihao Huang and Jie Xuan and Yongxia Zhou and Mengchen Hu},
+  journal = {Environmental Modelling & Software},
+  year = {2024},
+  month = {5},
+  volume = {178},
+  pages = {106071},
+  doi = {10.1016/j.envsoft.2024.106071},
+  abstract = {Forest biomass is an essential indicator of forest ecosystem carbon cycle and global climate change research, and traditional machine learning cannot explain the mechanism of feature variable impact on forest aboveground biomass (AGB). Therefore, we proposed an interpretable bamboo forest AGB prediction method based on Shaply Additive exPlanation (SHAP) and XGBoost model to explain the impact mechanism of feature variables on AGB. The bamboo forest AGB is estimated using the monthly and annual scale leaf area index (LAI), enhanced vegetation index (EVI), ratio vegetation index (RVI), precipitation (Pre), maximum temperature (Tmax), minimum temperature (Tmin) and solar radiation (Rad) data. The results showed that the method could be effectively predict AGB, and precipitation more important than temperature. The framework revealed the threshold effect, exceeded the threshold value, the impacts of LAI_Ann, EVI_Ann, and Pre_11 on AGB were stable. The SHAP interaction value between LAI_Ann and EVI_Ann decreased with increasing EVI_Ann and LAI_Ann. By contrast, when Pre_11 increased, the SHAP interaction value between LAI_Ann and Pre_11 increased with increasing LAI_Ann. The framework could also be easily implemented, providing an interpretable machine learning model of forest AGB.}
+}
+
+@article{sun2024improving,
+  title = {Improving the Simulation Accuracy of the Net Ecosystem Productivity of Subtropical Forests in China: Sensitivity Analysis and Parameter Calibration Based on the BIOME-BGC Model},
+  author = {Jiaqian Sun and Fangjie Mao and Huaqiang Du and Xuejian Li and Cenheng Xu and Zhaodong Zheng and Xianfeng Teng and Fengfeng Ye and Ningxin Yang and Zihao Huang},
+  journal = {Forests},
+  year = {2024},
+  month = {3},
+  volume = {15},
+  number = {3},
+  pages = {552},
+  doi = {10.3390/f15030552},
+  abstract = {Subtropical forests have strong carbon sequestration potential; however, the spatiotemporal patterns of their carbon sink are unclear. The BIOME-BGC model is a powerful tool for forest carbon sink estimation while the numerous parameters, as well as the localization, limit their application. This study takes three typical subtropical forests (evergreen broadleaf forest, EBF; evergreen needleleaf forest, ENF; and bamboo forest, BF) in China as examples, assesses the sensitivity of 43 ecophysiological parameters in the BIOME-BGC model both by the Morris method and the extended Fourier amplitude sensitivity test (EFAST), and then evaluates the net ecosystem productivity (NEP) estimation accuracy based on the dataset of the fiveFi long-term carbon flux sites of those three typical forests from 2000 to 2015. The results showed that (1) both sensitivity analysis methods can effectively screen out important parameters affecting NEP simulation while the Morris method is more computationally efficient and the EFAST is better in the quantitative evaluation of sensitivity. (2) The highly sensitive parameters obtained using the two methods are basically the same; however, their importance varies across sites and vegetation types, e.g., the most sensitive parameters are k for the EBF and ENF and Ract25 for the BF, respectively. (3) The optimized parameters successfully improved the NEP simulation accuracy in subtropical forests, with average correlation coefficients increased by 25.19% and normalized root mean square error reduced by 21.74% compared with those simulated by original parameters. This study provides a theoretical basis for the optimization of process model parameters and important technical support for accurate NEP simulations of subtropical forest ecosystems.}
+}
+
+@article{tan2024detection,
+  title = {Detection of the Infection Stage of Pine Wilt Disease and Spread Distance Using Monthly UAV-Based Imagery and a Deep Learning Approach},
+  author = {Cheng Yong Tan and Qi-nan Lin and Huaqiang Du and Chao Chen and Mengchen Hu and Jinjin Chen and Zihao Huang and Yanxin Xu},
+  journal = {Remote Sensing},
+  year = {2024},
+  month = {1},
+  volume = {16},
+  number = {2},
+  pages = {364},
+  doi = {10.3390/rs16020364},
+  abstract = {Pine wood nematode (PWN) is an invasive species which causes pine wilt disease (PWD), posing a significant threat to coniferous forests globally. Despite its destructive nature, strategies for the management of PWD spread lack a comprehensive understanding of the occurrence pattern of PWNs. This study investigates the outbreak timing and spread distances of PWD on a monthly scale. Two regions (A and B) in southeastern China, characterized by varying mixed ratios of coniferous and broadleaf trees, were examined. Infected trees were classified into early, middle, late, and dead stages. Monthly unmanned aerial vehicle (UAV) RGB data covering one year and three deep learning algorithms (i.e., Faster R-CNN, YOLOv5, and YOLOv8) were employed to identify the stress stages and positions of the trees. Further, each month, newly infected trees were recorded to calculate spread distances from the location of surrounding trees. The results indicate that the YOLOv5 model achieved the highest accuracy (mean average precision (mAP) = 0.58, F1 = 0.63), followed by Faster R-CNN (mAP = 0.55, F1 = 0.58) and YOLOv8 (mAP = 0.57, F1 = 0.61). Two PWD outbreak periods occurred between September–October and February of the following year, with early and middle-stage outbreaks in August and September and late and dead-tree outbreaks occurring between October and February of the following year. Over one year, the nearest spread distance for PWD-infected trees averaged 12.54 m (median: 9.24 m) for region A in September and 13.14 m (median: 10.26 m) for region B in October. This study concludes that February through August represents the optimal period for PWD control. Additionally, mixed conifer–broadleaf forests with a higher proportion of broadleaf trees prove beneficial in mitigating PWD outbreaks and reducing the number of infected trees. This work demonstrates the effectiveness of integrating monthly UAV-based imagery and deep learning algorithms for monitoring PWD outbreak times and spread distances, offering technical support for forest pest prevention and management.}
+}
+
+@article{hu2024remote,
+  title = {Remote sensing monitoring of the spatiotemporal dynamics of urban forest phenology and its response to climate and urbanization},
+  author = {Mengchen Hu and Xuejian Li and Yanxin Xu and Zihao Huang and Chao Chen and Jinjin Chen and Huaqiang Du},
+  journal = {Urban Climate},
+  year = {2024},
+  month = {1},
+  volume = {53},
+  pages = {101810},
+  doi = {10.1016/j.uclim.2024.101810},
+  abstract = {Urban forests are an important part of urban ecosystems, and urban forest phenology is of extraordinary significance for exploring climate change in terrestrial ecosystems and related issues arising from urbanization. In this study, the urban forest phenology of Hangzhou was extracted using the dynamic thresholding method based on MODIS EVI data from 2001 to 2020 by reconstructing the time series through the double logistic function. Additionally, this study combines climate data (temperature, precipitation) and urbanization indicators (impervious surface, urban–rural gradient) to analyze the response of Hangzhou urban forest phenology to climate and urbanization. The results of the study showed that the urban forest phenology in Hangzhou as a whole tended to have an advanced start of the growing season (SOS), delayed end of the growing season (EOS), and extended length of the growing season (LOS). The greater a region's urbanization, the more obvious the trend. In response to climate change, temperature had the most significant effect on urban forest phenology, with the SOS advancing by 0.4 days and the EOS delaying by 0.3 days for every 1 °C increase in temperature. Our study contributes to the understanding of urban forest phenology in Hangzhou and serves as a reference for the study of subtropical urban forest phenology.}
+}
+
+@article{xu2023spatiotemporal,
+  title = {Spatiotemporal variation in bamboo Solar-induced chlorophyll fluorescence (SIF) in China based on the global Orbiting Carbon Observatory-2 (OCO-2) carbon satellite and study on the response to climate and terrain},
+  author = {Yanxin Xu and Xuejian Li and Huaqiang Du and Fangjie Mao and Guomo Zhou and Zihao Huang and Di’en Zhu and Qi Chen and Chi Ni and Keruo Guo},
+  journal = {GIScience & Remote Sensing},
+  year = {2023},
+  month = {9},
+  volume = {60},
+  number = {1},
+  pages = {2253952},
+  doi = {10.1080/15481603.2023.2253952},
+  abstract = {Bamboo forests have a high carbon sequestration potential. Solar-induced chlorophyll fluorescence (SIF) provides fresh insights into the temporal and geographical variations in bamboo development and its interactions with the environment. SIF can serve as a probe for photosynthesis. In this study, we used distribution information on Chinese bamboo forests as well as a global SIF product, the global Orbiting Carbon Observatory-2 (OCO-2) SIF (GOSIF), which is derived from the OCO-2 carbon satellite. Thus, we used SIF as an indicator of bamboo forest growth. We investigated the spatial and temporal variations as well as the trends of bamboo forest SIF in China from 2008 to 2019 and explained the response mechanisms of bamboo forest growth to climate change and terrain differences in the region. We also evaluated the combined effects of climate and terrain on bamboo forest growth using the partial least squares path model (PLS-PM). The results were as follows: (1) Low values were found in the west and north, while high values were found in the east and south, according to the average bamboo forest SIF values in China from 2008 to 2019. More than 88% of the pixels had significantly increasing values. In conclusion, bamboo forests in China are growing well. (2) Solar radiation (Rad) and minimum temperature (Tmin) promoted the growth of most bamboo stands, while precipitation (Pre) and maximum temperature (Tmax) did the opposite. (3) The terrain, with a digital elevation model (DEM) less than 1000 m and a slope less than 9°, had a positive effect on bamboo forest SIF. (4) Climate and terrain jointly explained 45% of the bamboo forest growth change, and the major factor was climate change.}
+}
+
+@article{xu2023improving,
+  title = {Improving extraction phenology accuracy using SIF coupled with the vegetation index and mapping the spatiotemporal pattern of bamboo forest phenology},
+  author = {Yanxin Xu and Xuejian Li and Huaqiang Du and Fangjie Mao and Guomo Zhou and Zihao Huang and Weiliang Fan and Qi Chen and Chi Ni and Keruo Guo},
+  journal = {Remote Sensing of Environment},
+  year = {2023},
+  month = {8},
+  volume = {297},
+  pages = {113785},
+  doi = {10.1016/j.rse.2023.113785},
+  abstract = {Monitoring plant phenology is vital to maintaining the global carbon balance and management under climate change. Bamboo forest is an essential forest type in subtropical China with a strong carbon sequestration capacity. In recent years, vegetation indices (VIs), which characterize canopy structural parameters, and solar-induced chlorophyll fluorescence (SIF), indicating the photosynthetic activity of vegetation, have provided new perspectives on plant phenology at regional and global scales. However, the best data sources and methods for extracting the phenology of bamboo forests remain to be explored. In this study, new vegetation indices were innovatively constructed by normalizing the VIs (enhanced vegetation index (EVI), two-band enhanced vegetation index (EVI2), and near-infrared reflectance of vegetation (NIRv)) based on Moderate Resolution Imaging Spectroradiometer (MODIS) products and SIF products (GOSIF) based on OCO-2 satellites and then taking the mean values of the normalized VIs (EVI, EVI2 and NIRv) and SIF. We called the new indices SVs (SIF and VIs combined indices, including Se (SIF and EVI combined index), Se2 (SIF and EVI2 combined index), or Sn (SIF and NIRv combined index)). Two time series reconstruction methods (asymmetric Gaussian (AG) function fitting and double logistic (DL) function) and two extractive phenology parameter methods (dynamic threshold method (DT) and comparative threshold method (CT)) were employed to extract phenological information. The advantages of SVs for extracting bamboo forest phenology (BFP) were verified by comparing the extraction performance of VIs, SIF, and SVs on the SOS and EOS of bamboo forests. Thus, the best way to extract BFP was explored, and the spatial distribution and spatial-temporal variation characteristics of BFP in China from 2011 to 2020 were analyzed. The results are described as follows: (1) SVs are better able to extract BFP parameters compared with VIs and SIF, especially in bamboo forest-specific off-years and on-years; (2) SIF has better accuracy than VIs in extracting BFP, where both SOS and EOS values obtained from VIs are overestimated, and SIF can reflect BFP information earlier; and (3) the best data sources for extracting SOS and EOS in bamboo forests are Sn and Se, respectively, and the optimal methods are AG_CT and DL_DT, respectively. Compared with SIF, the R2 values of Sn and Se extracted SOS and EOS are improved by 40.7% and 7.7%, and the RMSE values are reduced by 24.7% and 0.7%, respectively; and (4) the SOS for bamboo forests in China from 2011 to 2020 was mainly concentrated in 80–100 days, with an overall advancing trend; the EOS was mainly concentrated in 300–320 days, with an overall delay. The results show that the SVs obtained by coupling VIs and SIF can better track the BFP information, providing a practical reference for macroscopic monitoring of BFP based on medium-resolution time series data.}
+}
+
+@article{mao2023land,
+  title = {Land use and cover in subtropical East Asia and Southeast Asia from 1700 to 2018},
+  author = {Fangjie Mao and Xuejian Li and Guomo Zhou and Zihao Huang and Yanxing Xu and Qi Chen and Mengjie Yan and Jiaqian Sun and Cenheng Xu and Huaqiang Du},
+  journal = {Global and Planetary Change},
+  year = {2023},
+  month = {5},
+  volume = {226},
+  pages = {104157},
+  doi = {10.1016/j.gloplacha.2023.104157}
+}
+
+@article{guo2023wavelet,
+  title = {Wavelet Vegetation Index to Improve the Inversion Accuracy of Leaf V25cmax of Bamboo Forests},
+  author = {Keruo Guo and Xuejian Li and Huaqiang Du and Fangjie Mao and Chi Ni and Qi Chen and Yanxin Xu and Zihao Huang},
+  journal = {Remote Sensing},
+  year = {2023},
+  month = {4},
+  volume = {15},
+  number = {9},
+  pages = {2362},
+  doi = {10.3390/rs15092362},
+  abstract = {Maximum carboxylation rate (Vcmax) is a key parameter to characterize the forest carbon cycle process. Hence, monitoring the Vcmax of different forest types is a hot research topic at home and abroad, and hyperspectral remote sensing is an important technique for Vcmax inversion. Moso bamboo is a unique forest type with a high carbon sequestration capacity in subtropical regions, but the lack of Vcmax data is a major limitation to accurately modeling carbon cycling processes in moso bamboo forests. Our study area was selected in the moso bamboo forest carbon sink research base in Shanchuan Township, Anji County, Zhejiang Province, China, which has a typical subtropical climate and is widely distributed with moso bamboo forests. In this study, the hyperspectral reflectance and V25cmax (Vcmax converted to 25 °C) of leaves of newborn moso bamboo (I du bamboo) and 2- to 3-year-old moso bamboo (II du bamboo) were measured at different canopy positions, i.e., the top, middle and bottom, in the moso bamboo forest. Then, we applied a discrete wavelet transform (DWT) to the obtained leaf hyperspectral reflectance to construct the wavelet vegetation index (WVI), analyzed the relationship between the WVI and moso bamboo leaf V25cmax, and compared the WVI to the existing hyperspectral vegetation index (HVI). The ability of the WVI to characterize the moso bamboo V25cmax was interpreted. Finally, the partial least squares regression (PLSR) method was used to construct a model to invert the V25cmax of moso bamboo leaves. We showed the following: (1) There are significant leaf V25cmax differences between I du and II du bamboo, and there are also significant leaf V25cmax differences between the top, middle and bottom canopy positions of I du bamboo. (2) Compared to that with the HVI, the detection wavelength of the V25cmax of the WVI expanded to the shortwave infrared region, and thus the WVI had a higher correlation with the V25cmax. The absolute value of the correlation coefficient between the V25cmax of I du bamboo and SR2148,2188 constructed by cD1 was 0.75, and the absolute value of the correlation coefficient between the V25cmax of II du bamboo and DVI2069,407 constructed by cD2 was 0.67. The highest absolute value of the correlation coefficient between V25cmax and WVI at the three different canopy positions was also 13–21% higher than that with the HVI. The longest wavelength used by the WVI was 2441 nm. (3) The validation accuracies of the V25cmax inversion models constructed with the WVI as a variable were all higher than those of the models constructed with the HVI as a variable for all ages and positions, with the highest R2 value of 0.97 and a reduction of 20–60% in the root mean square error (RMSE) value. After the wavelet decomposition of the hyperspectral reflectance of moso bamboo leaves, the low-frequency components contained no noise, and the high-frequency components highlighted the original spectral detail features. The WVI constructed by these components increases the wavelength range of V25cmax interpretation. Therefore, the V25cmax retrieval model based on the WVI encompasses different resolutions and levels of spectral characteristics, which can better reflect the changes in bamboo leaves and can provide a new method for the inversion of the V25cmax of moso bamboo forests based on hyperspectral remote sensing.}
+}
+
+@article{yan2023spatiotemporal,
+  title = {Spatiotemporal dynamic of subtropical forest carbon storage and its resistance and resilience to drought in China},
+  author = {Mengjie Yan and Fangjie Mao and Huaqiang Du and Xuejian Li and Qi Chen and Chi Ni and Zihao Huang and Yanxin Xu and Yulin Gong and Keruo Guo and Jiaqian Sun and Cenheng Xu},
+  journal = {Frontiers in Plant Science},
+  year = {2023},
+  month = {1},
+  volume = {14},
+  pages = {1067552},
+  doi = {10.3389/fpls.2023.1067552},
+  abstract = {Subtropical forests are rich in vegetation and have high photosynthetic capacity. China is an important area for the distribution of subtropical forests, evergreen broadleaf forests (EBFs) and evergreen needleleaf forests (ENFs) are two typical vegetation types in subtropical China. Forest carbon storage is an important indicator for measuring the basic characteristics of forest ecosystems and is of great significance for maintaining the global carbon balance. Drought can affect forest activity and may even lead to forest death and the stability characteristics of different forest ecosystems varied after drought events. Therefore, this study used meteorological data to simulate the standardized precipitation evapotranspiration index (SPEI) and the Biome-BGC model to simulate two types of forest carbon storage to quantify the resistance and resilience of EBF and ENF to drought in the subtropical region of China. The results show that: 1) from 1952 to 2019, the interannual drought in subtropical China showed an increasing trend, with five extreme droughts recorded, of which 2011 was the most severe one; 2) the simulated average carbon storage of the EBF and ENF during 1985-2019 were 130.58 t·hm-2 and 78.49 t·hm-2, respectively. The regions with higher carbon storage of EBF were mainly concentrated in central and southeastern subtropics, where those of ENF mainly distributed in the western subtropic; 3) The median of resistance of EBF was three times higher than that of ENF, indicating the EBF have stronger resistance to extreme drought than ENF. Moreover, the resilience of two typical forest to 2011 extreme drought and the continuous drought events during 2009 - 2011 were similar. The results provided a scientific basis for the response of subtropical forests to drought, and indicating that improve stand quality or expand the plantation of EBF may enhance the resistance to drought in subtropical China, which provided certain reference for forest protection and management under the increasing frequency of drought events in the future.}
+}
+
+@article{li2023spatiotemporal,
+  title = {Spatiotemporal patterns of remotely sensed phenology and their response to climate change and topography in subtropical bamboo forests during 2001-2017: a case study in Zhejiang Province, China},
+  author = {Xuejian Li and Huaqiang Du and Guomo Zhou and Fangjie Mao and Di’en Zhu and Meng Zhang and Yanxin Xu and Lv Zhou and Zihao Huang},
+  journal = {GIScience & Remote Sensing},
+  year = {2023},
+  month = {1},
+  volume = {60},
+  number = {1},
+  pages = {2163575},
+  doi = {10.1080/15481603.2022.2163575},
+  abstract = {Vegetation phenology has long been adapted to environmental change and is highly sensitive to climate change. Shifts in phenology also aﬀect feedbacks of vegetation to environmental factors such as topography and climate by inﬂuencing spatiotemporal fluctuations in productivity, carbon fixation, and the carbon water cycle. However, there are limited studies which explores the combined effects of the climate and terrain on phenology. Bamboo forests exhibit the outstanding phenological phenomena and play an important role in maintaining global carbon balance in climate change. Therefore, the interaction mechanisms of climate and topography on bamboo forest phenology were analyzed in Zhejiang Province, China during 2001–2017. The partial least squares path model was applied to clarify the interplay between the climate and terrain impacts on phenology under land cover/use change. The results revealed that the average start date of the growing season (SOS) significantly advanced by 0.81 days annually, the end date of the growing season (EOS) was delayed by 0.27 days annually, and the length of the growing season (LOS) increased by 1.08 days annually. There were obvious spatial differences in the partial correlation coefficients between the climate factors and phenological metrics. Although the SOS, EOS and LOS were affected by different climatic factors, precipitation was the dominant factor. Due to the sensitivity of the SOS and EOS to precipitation, a 100 mm increase in regional annual precipitation would cause the average SOS to advance by 0.18 days and the EOS to be delayed by 0.12 days. Regarding the terrain factors affecting climate conditions, there were clear differences in the influences of different altitudes, slopes and aspect gradients on bamboo forest phenology. This study further showed that topographic factors mainly affected the interannual variations in phenological metrics under land cover/use change by affecting precipitation. This study clarified the spatial pattern of bamboo forest phenology and the interactive mechanisms between vegetative phenology and environmental conditions, as this information is crucial in assessing the impact of phenological change on the carbon sequestration potential of bamboo forests.}
+}
+
+@article{xuan2023intelligent,
+  title = {Intelligent Estimating the Tree Height in Urban Forests Based on Deep Learning Combined with a Smartphone and a Comparison with UAV-LiDAR},
+  author = {Jie Xuan and Xuejian Li and Huaqiang Du and Guomo Zhou and Fangjie Mao and Jingyi Wang and Bo Zhang and Yulin Gong and Di’en Zhu and Lv Zhou and Zihao Huang and Cenheng Xu and Jinjin Chen and Yongxia Zhou and Chao Chen and Cheng Tan and Jiaqian Sun},
+  journal = {Remote Sensing},
+  year = {2023},
+  volume = {15},
+  number = {1},
+  pages = {97},
+  doi = {10.3390/rs15010097},
+  abstract = {In this paper, a method for extracting the height of urban forest trees based on a smartphone was proposed to efficiently and accurately determine tree heights. First, a smartphone was used to obtain person–tree images, LabelImg was used to label the images, and a dataset was constructed. Secondly, based on a deep learning method called You Only Look Once v5 (YOLOv5) and the small-hole imaging and scale principles, a person–tree scale height measurement model was constructed. This approach supports recognition and mark functions based on the characteristics of a person and a tree in a single image. Finally, tree height measurements were obtained. By using this method, the heights of three species in the validation set were extracted; the range of the absolute error was 0.02 m–0.98 m, and the range of the relative error was 0.20–10.33%, with the RMSE below 0.43 m, the rRMSE below 4.96%, and the R2 above 0.93. The person–tree scale height measurement model proposed in this paper greatly improves the efficiency of tree height measurement while ensuring sufficient accuracy and provides a new method for the dynamic monitoring and investigation of urban forest resources.}
+}
+
+@article{zhang2022estimation,
+  title = {Estimation of Urban Forest Characteristic Parameters Using UAV-Lidar Coupled with Canopy Volume},
+  author = {Bo Zhang and Xuejian Li and Huaqiang Du and Guomo Zhou and Fangjie Mao and Zihao Huang and Lv Zhou and Jie Xuan and Yulin Gong and Chao Chen},
+  journal = {Remote Sensing},
+  year = {2022},
+  month = {12},
+  volume = {14},
+  number = {24},
+  pages = {6375},
+  doi = {10.3390/rs14246375},
+  abstract = {The estimation of characteristic parameters such as diameter at breast height (DBH), aboveground biomass (AGB) and stem volume (V) is an important part of urban forest resource monitoring and the most direct manifestation of the ecosystem functions of forests; therefore, the accurate estimation of urban forest characteristic parameters is valuable for evaluating urban ecological functions. In this study, the height and density characteristic variables of canopy point clouds were extracted as Scheme 1 and combined with the canopy structure variables as Scheme 2 based on unmanned aerial vehicle lidar (UAV-Lidar). We analyzed the spatial distribution characteristics of the canopies of different tree species, and multiple linear regression (MLR), support vector regression (SVR), and random forest (RF) models were used to estimate the DBH, AGB, and V of urban single trees. The estimation accuracy of different models was evaluated based on the field-measured data. The results indicated that the model accuracy of coupling canopy structure variables (R2 = 0.69–0.85, rRMSE = 9.87–24.67%) was higher than that of using only point-cloud-based height and density characteristic variables. The comparison of the results of different models shows that the RF model had the highest estimation accuracy (R2 = 0.76–0.85, rRMSE = 9.87–22.51%), which was better than that of the SVR and MLR models. In the RF model, the estimation accuracy of AGB was the highest (R2 = 0.85, rRMSE = 22.51%), followed by V, with an accuracy of R2 = 0.83, rRMSE = 18.51%, and the accuracy of DBH was the lowest (R2 = 0.76, rRMSE = 9.87%). The results of the study provide an important reference for the estimation of single-tree characteristic parameters in urban forests based on UAV-Lidar.}
+}
+
+@article{zhang2022forest,
+  title = {Forest Damage by Super Typhoon Rammasun and Post-Disturbance Recovery Using Landsat Imagery and the Machine-Learning Method},
+  author = {Xu Zhang and Hongbo Jiao and Guangsheng Chen and Jianing Shen and Zihao Huang and Haiyan Luo},
+  journal = {Remote Sensing},
+  year = {2022},
+  month = {8},
+  volume = {14},
+  number = {15},
+  pages = {3826},
+  doi = {10.3390/rs14153826},
+  abstract = {Typhoon Rammasun landed on the southern coastal region of Guangdong and Hainan Provinces on 18 July 2014, and is the strongest recorded typhoon since the 1970s in China. It caused enormous losses in human lives, property, and crop yields in two provinces; however, its impact on forests and subsequent recovery has not yet been assessed. Here we detected forest damage area and severity from Typhoon Rammasun using Landsat 8 OLI imagery, the Random Forest (RF) machine-learning algorithm, and univariate image differencing (UID) methods, and the controlling factors on damage severity and canopy greenness recovery were further analyzed. The accuracy evaluations against sample plot data indicated that the RF approach can more accurately detect the affected forest area and damage severity than the UID-based methods, with higher overall accuracy (94%), Kappa coefficient (0.92), and regression coefficient (R2 = 0.81; p < 0.01). The affected forest area in Guangdong and Hainan was 13,556 km2 and 3914 km2, accounting for 13.8% and 18.5% total forest area, respectively. The highest affected forest fractions reached 70% in some cities or counties. The proportions of severe damage category accounted for 20.85% and 21.31% of all affected forests in Guangdong and Hainan, respectively. Our study suggests that increasing tree density and choosing less sensitive tree species would reduce damage from typhoons in vulnerable areas such as fringe, scattered, and high-slope forests. The canopy greenness of damaged forests recovered rapidly within three months for both provinces; however, management strategies should still be applied in the severely damaged areas to sustain forest functions since the persistent forest canopy structure and biomass may require a longer time to recover.}
+}
+
+@article{mao2022simulated,
+  title = {Simulated net ecosystem productivity of subtropical forests and its response to climate change in Zhejiang Province, China},
+  author = {Fangjie Mao and Huaqiang Du and Guomo Zhou and Junlong Zheng and Xuejian Li and Yanxin Xu and Zihao Huang and Shiyan Yin},
+  journal = {The Science of The Total Environment},
+  year = {2022},
+  month = {5},
+  volume = {838},
+  number = {Pt 1},
+  pages = {155993},
+  doi = {10.1016/j.scitotenv.2022.155993}
+}
+
+@article{zhang2022spatiotemporal,
+  title = {Spatiotemporal Patterns and Driving Force of Urbanization and Its Impact on Urban Ecology},
+  author = {Meng Zhang and Huaqiang Du and Guomo Zhou and Fangjie Mao and Xuejian Li and Lv Zhou and Di’en Zhu and Yanxin Xu and Zihao Huang},
+  journal = {Remote Sensing},
+  year = {2022},
+  month = {2},
+  volume = {14},
+  number = {5},
+  pages = {1160},
+  doi = {10.3390/rs14051160},
+  abstract = {Urbanization inevitably poses a threat to urban ecology by altering its external structure and internal attributes. Nighttime light (NTL) has become increasingly extensive and practical, offering a special perspective on the world in revealing urbanization. In this study, we applied the Normalized Impervious Surface Index (NISI) constructed by NTL and MODIS NDVI to examine the urbanization process in the Yangtze River Delta (YRD). Geographical detectors combined with factors involving human and natural influences were utilized to investigate the drive mechanism. Urban ecology stress was evaluated based on changes in urban morphological patterns and fractional vegetation cover (FVC). The results showed that the NISI can largely overcome the obstacle of directly coupling NTL data in performing urbanization and has efficient applicability in the long-term pixel scale. Built-up areas in the YRD increased by 2.83 times during the past two decades, from 2053.5 to 7872.5 km2. Urbanization intensity has saturated the city center and is spilling over into the suburbs, which show a “cold to hot” spatial clustering distribution. Economic factors are the primary forces driving urbanization, and road network density is becoming essential as factor that reflects urban infrastructure. Urban geometry pattern changes in fractal dimension (FD) and compactness revealed the ecological stress from changing urban external structure, and internal ecological stress was clear from the negative effect on 63.4% FVC. This impact gradually increased in urban expanded area and synchronously decreased when urbanization saturated the core area. An analysis of ecological stress caused by urbanization from changing physical structure and social attributes can provide evidence for urban management and coordinated development.}
+}
+
+@article{kang2022spatiotemporal,
+  title = {Spatiotemporal Evolution of the Carbon Fluxes from Bamboo Forests and their Response to Climate Change Based on a BEPS Model in China},
+  author = {Fangfang Kang and Xuejian Li and Huaqiang Du and Fangjie Mao and Guomo Zhou and Yanxin Xu and Zihao Huang and Jiayi Ji and Jingyi Wang},
+  journal = {Remote Sensing},
+  year = {2022},
+  month = {1},
+  volume = {14},
+  number = {2},
+  pages = {366},
+  doi = {10.3390/rs14020366},
+  abstract = {Carbon flux is the main basis for judging the carbon source/sink of forest ecosystems. Bamboo forests have gained much attention because of their high carbon sequestration capacity. In this study, we used a boreal ecosystem productivity simulator (BEPS) model to simulate the gross primary productivity (GPP) and net primary productivity (NPP) of bamboo forests in China during 2001–2018, and then explored the spatiotemporal evolution of the carbon fluxes and their response to climatic factors. The results showed that: (1) The simulated and observed GPP values exhibited a good correlation with the determination coefficient (R2), root mean square error (RMSE), and absolute bias (aBIAS) of 0.58, 1.43 g C m−2 day−1, and 1.21 g C m−2 day−1, respectively. (2) During 2001–2018, GPP and NPP showed fluctuating increasing trends with growth rates of 5.20 g C m−2 yr−1 and 3.88 g C m−2 yr−1, respectively. The spatial distribution characteristics of GPP and NPP were stronger in the south and east than in the north and west. Additionally, the trend slope results showed that GPP and NPP mainly increased, and approximately 30% of the area showed a significant increasing trend. (3) Our study showed that more than half of the area exhibited the fact that the influence of the average annual precipitation had positive effects on GPP and NPP, while the average annual minimum and maximum temperatures had negative effects on GPP and NPP. On a monthly scale, our study also demonstrated that the influence of precipitation on GPP and NPP was higher than that of the influence of temperature on them.}
+}
+
+@article{ji2021multiscale,
+  title = {Multiscale leaf area index assimilation for Moso bamboo forest based on Sentinel-2 and MODIS data},
+  author = {Jiayi Ji and Xuejian Li and Huaqiang Du and Fangjie Mao and Weiliang Fan and Yanxin Xu and Zihao Huang and Jingyi Wang and Fangfang Kang},
+  journal = {International Journal of Applied Earth Observation and Geoinformation},
+  year = {2021},
+  month = {9},
+  volume = {104},
+  pages = {102519},
+  doi = {10.1016/j.jag.2021.102519},
+  abstract = {• We constructed HBN algorithm by combining Sentinel-2 and MODIS time series data. • LAI assimilation by HBN algorithm realized multiscale spatiotemporal of MBF LAI. • Assimilated LAI accurately reflected the actual growth trends of MBF. Leaf area index (LAI) is an important driving factor in forest ecosystems carbon cycle, the acquisition of multiscale LAI can illustrate the carbon cycle at different scales and its dynamic response to environmental changes. Moso bamboo forest (MBF) has strong carbon sequestration capability and unique phenological characteristics of on-years and off-years. In this study, based on the MODIS LAI and Sentinel-2 reflectance products in 2018–2019, we coupled the Hierarchical Bayesian Network (HBN) algorithm, LAI dynamic model and PROSAIL model to acquire multiscale spatiotemporal assimilated LAI (500-m, 100-m, 20-m) of MBF. First, the results showed that band7 (B7) and band8a (B8a) of Sentinel-2 were highly sensitive to LAI; the simulated leaf and canopy reflectance by PROSAIL demonstrated higher accuracies and lower errors in these two bands. Second, after applying the Savitzky-Golay smoothing, compared with the observed LAI (Obs_eLAI), the accuracy of MODIS LAI was improved by 121%, and the error was reduced by 24%. Third, there was a significant correlation between the multiscale assimilated LAI (HBN_LAIs) and Obs_eLAI ( R 500 m _ H B N _ L A I 2 = 0.80 , R 100 m _ H B N _ L A I 2 = 0.82 , R 20 m _ H B N _ L A I 2 = 0.80 ). Finally, the assimilated results in 2018 (off-year) were better than those in 2019 (on-year); the variations in multiscale spatiotemporal assimilated LAI were consistent with the actual growth trends of MBF. This study provides a feasible way to accurately obtain multiscale high-resolution LAI for the carbon cycle simulation of bamboo forests.}
+}
+
+@article{luo2021novel,
+  title = {A Novel Query Strategy-Based Rank Batch-Mode Active Learning Method for High-Resolution Remote Sensing Image Classification},
+  author = {Xin Luo and Huaqiang Du and Guomo Zhou and Xuejian Li and Fangjie Mao and Di’en Zhu and Yanxin Xu and Meng Zhang and Shaobai He and Zihao Huang},
+  journal = {Remote Sensing},
+  year = {2021},
+  month = {6},
+  volume = {13},
+  number = {11},
+  pages = {2234},
+  doi = {10.3390/rs13112234},
+  abstract = {An informative training set is necessary for ensuring the robust performance of the classification of very-high-resolution remote sensing (VHRRS) images, but labeling work is often difficult, expensive, and time-consuming. This makes active learning (AL) an important part of an image analysis framework. AL aims to efficiently build a representative and efficient library of training samples that are most informative for the underlying classification task, thereby minimizing the cost of obtaining labeled data. Based on ranked batch-mode active learning (RBMAL), this paper proposes a novel combined query strategy of spectral information divergence lowest confidence uncertainty sampling (SIDLC), called RBSIDLC. The base classifier of random forest (RF) is initialized by using a small initial training set, and each unlabeled sample is analyzed to obtain the classification uncertainty score. A spectral information divergence (SID) function is then used to calculate the similarity score, and according to the final score, the unlabeled samples are ranked in descending lists. The most “valuable” samples are selected according to ranked lists and then labeled by the analyst/expert (also called the oracle). Finally, these samples are added to the training set, and the RF is retrained for the next iteration. The whole procedure is iteratively implemented until a stopping criterion is met. The results indicate that RBSIDLC achieves high-precision extraction of urban land use information based on VHRRS; the accuracy of extraction for each land-use type is greater than 90%, and the overall accuracy (OA) is greater than 96%. After the SID replaces the Euclidean distance in the RBMAL algorithm, the RBSIDLC method greatly reduces the misclassification rate among different land types. Therefore, the similarity function based on SID performs better than that based on the Euclidean distance. In addition, the OA of RF classification is greater than 90%, suggesting that it is feasible to use RF to estimate the uncertainty score. Compared with the three single query strategies of other AL methods, sample labeling with the SIDLC combined query strategy yields a lower cost and higher quality, thus effectively reducing the misclassification rate of different land use types. For example, compared with the Batch_Based_Entropy (BBE) algorithm, RBSIDLC improves the precision of barren land extraction by 37% and that of vegetation by 14%. The 25 characteristics of different land use types screened by RF cross-validation (RFCV) combined with the permutation method exhibit an excellent separation degree, and the results provide the basis for VHRRS information extraction in urban land use settings based on RBSIDLC.}
+}
+
+@article{liu2021spatiotemporal,
+  title = {Spatiotemporal Evolution of Fractional Vegetation Cover and Its Response to Climate Change Based on MODIS Data in the Subtropical Region of China},
+  author = {Hua Liu and Xuejian Li and Fangjie Mao and Meng Zhang and Di’en Zhu and Shaobai He and Zihao Huang and Huaqiang Du},
+  journal = {Remote Sensing},
+  year = {2021},
+  month = {2},
+  volume = {13},
+  number = {5},
+  pages = {913},
+  doi = {10.3390/rs13050913},
+  abstract = {The subtropical vegetation plays an important role in maintaining the structure and function of global ecosystems, and its contribution to the global carbon balance are receiving increasing attention. The fractional vegetation cover (FVC) as an important indicator for monitoring environment change, is widely used to analyze the spatiotemporal pattern of regional and even global vegetation. China is an important distribution area of subtropical vegetation. Therefore, we first used the dimidiate pixel model to extract the subtropical FVC of China during 2001–2018 based on MODIS land surface reflectance data, and then used the linear regression analysis and the variation coefficient to explore its spatiotemporal variations characteristics. Finally, the partial correlation analysis and the partial derivative model were used to analyze the influences and contributions of climate factors on FVC, respectively. The results showed that (1) the subtropical FVC had obvious spatiotemporal heterogeneity; the FVC high-coverage and medium-coverage zones were concentratedly and their combined area accounted for more than 70% of the total study area. (2) The interannual variation in the average subtropical FVC from 2001 to 2018 showed a significant growth trend. (3) In 76.28% of the study area, the regional FVC showed an increasing trend, and the remaining regional FVC showed a decreasing trend. However, the overall fluctuations in the FVC (increasing or decreasing) in the region were relatively stable. (4) The influences of climate factors to the FVC exhibited obvious spatial differences. More than half of all pixels exhibited the influence of the average annual minimum temperature and the annual precipitation had positive on FVC, while the average annual maximum temperature had negative on FVC. (5) The contributions of climate changes to FVC had obvious heterogeneity, and the average annual minimum temperature was the main contribution factor affecting the dynamic variations of FVC.}
+}
+
+@article{li2021phenology,
+  title = {Phenology estimation of subtropical bamboo forests based on assimilated MODIS LAI time series data},
+  author = {Xuejian Li and Huaqiang Du and Guomo Zhou and Fangjie Mao and Meng Zhang and Ning Han and Weiliang Fan and Hua Liu and Zihao Huang and Shaobai He and Tingting Mei},
+  journal = {ISPRS Journal of Photogrammetry and Remote Sensing},
+  year = {2021},
+  month = {2},
+  volume = {173},
+  pages = {262--277},
+  doi = {10.1016/j.isprsjprs.2021.01.018}
+}
+
+@article{li2021spatiotemporal,
+  title = {Spatiotemporal dynamics in assimilated-LAI phenology and its impact on subtropical bamboo forest productivity},
+  author = {Xuejian Li and Huaqiang Du and Guomo Zhou and Fangjie Mao and Junlong Zheng and Hua Liu and Zihao Huang and Shaobai He},
+  journal = {International Journal of Applied Earth Observation and Geoinformation},
+  year = {2021},
+  volume = {96},
+  pages = {102267},
+  doi = {10.1016/j.jag.2020.102267},
+  abstract = {Phenology has a significant effect on forest growth and directly affects the forest ecosystem carbon cycle. Bamboo forests possess strong carbon sequestration capacities. However, it is not clear whether variations in phenology increase or decrease carbon uptake and storage in subtropical bamboo forests. We first extracted the length of the growing season (LOS) by coupling a data assimilation algorithm and MODIS leaf area index (LAI) data, and then the LOS was used to drive the integrated terrestrial ecosystem carbon-budget (InTEC) model to simulate gross primary productivity (GPP) and net ecosystem productivity (NEP) in Zhejiang Province from 2001 to 2017. Our results showed that the LOS estimation using the assimilated LAI time series was more reliable than that of the MODIS LAI and enhanced vegetation index (EVI). The annual average LOS increased on average by 0.76 day yr−1 from 2001 to 2017. The GPP and NEP simulations based on the LAI assimilation-based phenology indicated that bamboo forest ecosystems possess strong carbon sequestration capacities and act as carbon sinks, with mean annual GPP and NEP values of 434.74 ± 257.93 g C m−2 yr−1 and 141.42 ± 82.54 g C m−2 yr−1, respectively, during 2001–2017. An increase of one day in the regional annual LOS increases the annual average GPP and NEP by 1.34 g C m−2 yr−1 and 0.75 g C m−2 yr−1, respectively. Moreover, the interannual variation of NEP was significantly correlated with precipitation and temperature, whereas GPP was not. Our results demonstrated that phenology extraction based on LAI data assimilation should play an important role in the simulation of bamboo forest productivity with ecological process models. The variation in phenology induced by climate change can strengthen the bamboo forest carbon sink, which is of great significance for subtropical forests coping with climate change in the future.}
+}
+
+@article{he2020intelligent,
+  title = {Intelligent Mapping of Urban Forests from High-Resolution Remotely Sensed Imagery Using Object-Based U-Net-DenseNet-Coupled Network},
+  author = {Shaobai He and Huaqiang Du and Guomo Zhou and Xuejian Li and Fangjie Mao and Di’en Zhu and Yanxin Xu and Meng Zhang and Zihao Huang and Hua Liu and Xin Luo},
+  journal = {Remote Sensing},
+  year = {2020},
+  month = {11},
+  volume = {12},
+  number = {23},
+  pages = {3928},
+  doi = {10.3390/rs12233928},
+  abstract = {The application of deep learning techniques, especially deep convolutional neural networks (DCNNs), in the intelligent mapping of very high spatial resolution (VHSR) remote sensing images has drawn much attention in the remote sensing community. However, the fragmented distribution of urban land use types and the complex structure of urban forests bring about a variety of challenges for urban land use mapping and the extraction of urban forests. Based on the DCNN algorithm, this study proposes a novel object-based U-net-DenseNet-coupled network (OUDN) method to realize urban land use mapping and the accurate extraction of urban forests. The proposed OUDN has three parts: the first part involves the coupling of the improved U-net and DenseNet architectures; then, the network is trained according to the labeled data sets, and the land use information in the study area is classified; the final part fuses the object boundary information obtained by object-based multiresolution segmentation into the classification layer, and a voting method is applied to optimize the classification results. The results show that (1) the classification results of the OUDN algorithm are better than those of U-net and DenseNet, and the average classification accuracy is 92.9%, an increase in approximately 3%; (2) for the U-net-DenseNet-coupled network (UDN) and OUDN, the urban forest extraction accuracies are higher than those of U-net and DenseNet, and the OUDN effectively alleviates the classification error caused by the fragmentation of urban distribution by combining object-based multiresolution segmentation features, making the overall accuracy (OA) of urban land use classification and the extraction accuracy of urban forests superior to those of the UDN algorithm; (3) based on the Spe-Texture (the spectral features combined with the texture features), the OA of the OUDN in the extraction of urban land use categories can reach 93.8%, thereby the algorithm achieved the accurate discrimination of different land use types, especially urban forests (99.7%). Therefore, this study provides a reference for feature setting for the mapping of urban land use information from VHSR imagery.}
+}
+
+@article{dong2020application,
+  title = {Application of Convolutional Neural Network on Lei Bamboo Above-Ground-Biomass (AGB) Estimation Using Worldview-2},
+  author = {Luofan Dong and Huaqiang Du and Ning Han and Xuejian Li and Di’en Zhu and Fangjie Mao and Meng Zhang and Junlong Zheng and Hua Liu and Zihao Huang and Shaobai He},
+  journal = {Remote Sensing},
+  year = {2020},
+  month = {3},
+  volume = {12},
+  number = {6},
+  pages = {958},
+  doi = {10.3390/rs12060958},
+  abstract = {Above-ground biomass (AGB) directly relates to the productivity of forests. Precisely, AGB mapping for regional forests based on very high resolution (VHR) imagery is widely needed for evaluation of productivity. However, the diversity of variables and algorithms and the difficulties inherent in high resolution optical imagery make it complex. In this paper, we explored the potentials of the state-of-art algorithm convolutional neural networks (CNNs), which are widely used for its high-level representation, but rarely applied for AGB estimation. Four experiments were carried out to compare the performance of CNNs and other state-of-art Machine Learning (ML) algorithms: (1) performance of CNN using bands, (2) performance of Random Forest (RF), support vector regression (SVR), artificial neural network (ANN) on bands, and vegetation indices (VIs). (3) Performance of RF, SVR, and ANN on gray-level co-occurrence matrices (GLCM), and exploratory spatial data analysis (ESDA), and (4) performance of RF, SVR, and ANN based on all combined data and ESDA+VIs. CNNs reached satisfactory results (with R2 = 0.943) even with limited input variables (i.e., only bands). In comparison, RF and SVR with elaborately designed data obtained slightly better accuracy than CNN. For examples, RF based on GLCM textures reached an R2 of 0.979 and RF based on all combined data reached a close R2 of 0.974. However, the results of ANN were much worse (with the best R2 of 0.885).}
+}
+
+@article{zhang2020spatiotemporal,
+  title = {Spatiotemporal Evolution of Urban Expansion Using Landsat Time Series Data and Assessment of Its Influences on Forests},
+  author = {Meng Zhang and Huaqiang Du and Fangjie Mao and Guomo Zhou and Xuejian Li and Luofan Dong and Junlong Zheng and Di’en Zhu and Hua Liu and Zihao Huang and Shaobai He},
+  journal = {ISPRS International Journal of Geo-Information},
+  year = {2020},
+  month = {1},
+  volume = {9},
+  number = {2},
+  pages = {64},
+  doi = {10.3390/ijgi9020064},
+  abstract = {Analysis of urban land use dynamics is essential for assessing ecosystem functionalities and climate change impacts. The focus of this study is on monitoring the characteristics of urban expansion in Hang-Jia-Hu and evaluating its influences on forests by applying 30-m multispectral Landsat data and a machine learning algorithm. Firstly, remote sensed images were preprocessed with radiation calibration, atmospheric correction and topographic correction. Then, the C5.0 decision tree was used to establish classification trees and then applied to make land use maps. Finally, spatiotemporal changes were analyzed through dynamic degree and land use transfer matrix. In addition, average land use transfer probability matrix (ATPM) was utilized for the prediction of land use area in the next 20 years. The results show that: (1) C5.0 decision tree performed with precise accuracy in land use classification, with an average total accuracy and kappa coefficient of more than 90.04% and 0.87. (2) During the last 20 years, land use in Hang-Jia-Hu has changed extensively. Urban area expanded from 5.84% in 1995 to 21.32% in 2015, which has brought about enormous impacts on cultivated land, with 198,854 hectares becoming urban, followed by forests with 19,823 hectares. (3) Land use area prediction based on the ATPM revealed that urbanization will continue to expand at the expense of cultivated land, but the impact on the forests will be greater than the past two decades. Rationality of urban land structure distribution is important for economic and social development. Therefore, remotely sensed technology combined with machine learning algorithms is of great significance to the dynamic detection of resources in the process of urbanization.}
+}
+
+@article{zhang2019estimating,
+  title = {Estimating Forest Aboveground Carbon Storage in Hang-Jia-Hu Using Landsat TM/OLI Data and Random Forest Model},
+  author = {Meng Zhang and Huaqiang Du and Guomo Zhou and Xuejian Li and Fangjie Mao and Luofan Dong and Junlong Zheng and Hua Liu and Zihao Huang and Shaobai He},
+  journal = {Forests},
+  year = {2019},
+  month = {11},
+  volume = {10},
+  number = {11},
+  pages = {1004},
+  doi = {10.3390/f10111004},
+  abstract = {Dynamic monitoring of carbon storage in forests resources is important for tracking ecosystem functionalities and climate change impacts. In this study, we used multi-year Landsat data combined with a Random Forest (RF) algorithm to estimate the forest aboveground carbon (AGC) in a forest area in China (Hang-Jia-Hu) and analyzed its spatiotemporal changes during the past two decades. Maximum likelihood classification was applied to make land-use maps. Remote sensing variables, such as the spectral band, vegetation indices, and derived texture features, were extracted from 20 Landsat TM and OLI images over five different years (2000, 2004, 2010, 2015, and 2018). These variables were subsequently selected according to their importance and subsequently used in the RF algorithm to build an estimation model of forest AGC. The results showed the following: (1) Verification of classification results showed maximum likelihood can extract land information effectively. Our land cover classification yielded overall accuracies between 86.86% and 89.47%. (2) Additionally, our RF models showed good performance in predicting forest AGC, with R2 from 0.65 to 0.73 in the training and testing phase and a RMSE range between 3.18 and 6.66 Mg/ha. RMSEr in the testing phase ranged from 20.27 to 22.27 with a low model error. (3) The estimation results indicated that forest AGC in the past two decades increased with density at 10.14 Mg/ha, 21.63 Mg/ha, 26.39 Mg/ha, 29.25 Mg/ha, and 44.59 Mg/ha in 2000, 2004, 2010, 2015, and 2018. The total forest AGC storage had a growth rate of 285%. (4) Our study showed that, although forest area decreased in the study area during the time period under study, the total forest AGC increased due to an increment in forest AGC density. However, such an effect is overridden in the vicinity of cities by intense urbanization and the loss of forest covers. Our study demonstrated that the combined use of remote sensing data and machine learning techniques can improve our ability to track the forest changes in support of regional natural resource management practices.}
+}

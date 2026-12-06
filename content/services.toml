@@ -5,8 +5,8 @@ description = "Peer review service for international SCI journals and core geosp
 [review_service]
 title = "Peer Review Service"
 date = "2021.09 - Present"
-summary = "20 verified manuscript reviews across 9 international SCI journals covering Earth observation, forest meteorology, LUCC simulation, and environmental sustainability."
-verify_label = "ORCID Record (20 / 9)"
+summary = "25 verified manuscript reviews across 10 international SCI journals covering Earth observation, forest meteorology, LUCC simulation, and environmental sustainability."
+verify_label = "ORCID Record (25 / 10)"
 verify_url = "https://orcid.org/0000-0002-7443-6515"
 
 [[review_service.journals]]
@@ -16,7 +16,7 @@ category = "Remote Sensing"
 field = "Satellite Earth observation & terrestrial monitoring"
 indexing = "SCI"
 publisher = "Elsevier"
-reviews = "1 review"
+reviews = "2 reviews"
 
 [[review_service.journals]]
 name = "International Journal of Applied Earth Observation and Geoinformation"
@@ -33,7 +33,7 @@ category = "Geosciences"
 field = "Landscape evolution, soil & geo-ecology"
 indexing = "SCI"
 publisher = "Elsevier"
-reviews = "1 review"
+reviews = "2 reviews"
 
 [[review_service.journals]]
 name = "Urban Climate"
@@ -50,7 +50,7 @@ category = "Forestry"
 field = "Forest meteorology, canopy & carbon fluxes"
 indexing = "SCI"
 publisher = "Elsevier"
-reviews = "4 reviews"
+reviews = "6 reviews"
 
 [[review_service.journals]]
 name = "Ecological Indicators"
@@ -84,6 +84,15 @@ category = "Environment"
 field = "Environmental sustainability & carbon accounting"
 indexing = "SCI"
 publisher = "Elsevier"
+reviews = "1 review"
+
+[[review_service.journals]]
+name = "Earth System Science Data"
+short_name = "ESSD"
+category = "Geosciences"
+field = "Earth system reference datasets & open scientific data"
+indexing = "SCI"
+publisher = "Copernicus Publications"
 reviews = "1 review"
 
 [workflows]

@@ -11,18 +11,19 @@ research_interests = [
 ]
 
 [[profile.metrics]]
-value = "1,086"
+value = "1,243"
 label = "总被引"
 url = "https://scholar.google.com/citations?user=HwPlKVIAAAAJ&hl=en"
 
 [[profile.metrics]]
-value = "21"
+value = "23"
 label = "H 指数"
 url = "https://scholar.google.com/citations?user=HwPlKVIAAAAJ&hl=en"
 
 [[profile.metrics]]
 value = "7"
 label = "一作 SCI"
+auto_source = "first_author_count"
 
 [[sections]]
 id = "about"

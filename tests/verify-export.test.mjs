@@ -12,16 +12,16 @@ const basePath = '/zihaonova-prism-academic-homepage';
 const routes = ['research', 'projects', 'publications', 'awards', 'services', 'cv'];
 const assets = [
   'profile/github-avatar.png',
-  'research/forest-age.png',
-  'research/lucc-simulation.png',
-  'research/forest-carbon.png',
-  'papers/huang2023forestAge/page-1.png',
-  'papers/huang2025nepProjection/page-1.png',
-  'papers/huang2025agcStorage/page-2.png',
-  'papers/huang2025ecologicalIndicators/page-1.png',
-  'papers/huang2022futureLUCC/page-1.png',
-  'papers/huang2020bambooLUCC/page-1.png',
-  'papers/huang2025luccReview/page-1.png',
+  'research/forest-age.webp',
+  'research/lucc-simulation.webp',
+  'research/forest-carbon.webp',
+  'papers/huang2023forestAge/page-1.webp',
+  'papers/huang2025nepProjection/page-1.webp',
+  'papers/huang2025agcStorage/page-2.webp',
+  'papers/huang2025ecologicalIndicators/page-1.webp',
+  'papers/huang2022futureLUCC/page-1.webp',
+  'papers/huang2020bambooLUCC/page-1.webp',
+  'papers/huang2025luccReview/page-1.webp',
   'favicon.svg',
 ];
 const run = promisify(execFile);

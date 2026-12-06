@@ -266,16 +266,16 @@ export default function ProjectsPage({
             {/* Header */}
             <div className={embedded ? 'mb-6' : 'mb-8'}>
                 <div className="flex flex-wrap items-baseline justify-between gap-4 mb-3">
-                    <h1 className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary`}>
+                    <h1 className={`${embedded ? 'text-2xl' : 'text-3xl sm:text-4xl'} font-serif font-bold tracking-tight text-primary`}>
                         {config.title}
                     </h1>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-500">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-slate-300 tabular-nums">
                         <FolderGit2 className="h-3.5 w-3.5 text-accent" />
                         {config.items.length} {messages.projects.summaryTotal}
                     </span>
                 </div>
                 {config.description && (
-                    <p className={`${embedded ? 'text-base' : 'text-lg'} text-neutral-600 dark:text-neutral-500 max-w-3xl leading-relaxed`}>
+                    <p className={`${embedded ? 'text-base' : 'text-lg'} text-neutral-600 dark:text-slate-400 max-w-2xl leading-relaxed`}>
                         {config.description}
                     </p>
                 )}
@@ -395,7 +395,7 @@ export default function ProjectsPage({
                                     fundingLabel={messages.projects.funding}
                                 />
 
-                                <p className="text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed flex-1">
+                                <p className="text-sm text-neutral-600 dark:text-slate-400 leading-relaxed flex-1">
                                     {project.summary}
                                 </p>
 
@@ -404,7 +404,7 @@ export default function ProjectsPage({
                                         {project.tags.map((tag) => (
                                             <span
                                                 key={tag}
-                                                className="text-xs text-neutral-500 bg-neutral-50 dark:bg-neutral-800/60 px-2 py-0.5 rounded border border-neutral-100 dark:border-neutral-800"
+                                                className="text-xs text-neutral-600 dark:text-slate-300 bg-neutral-50 dark:bg-neutral-800/60 px-2 py-0.5 rounded border border-neutral-100 dark:border-neutral-800"
                                             >
                                                 {tag}
                                             </span>

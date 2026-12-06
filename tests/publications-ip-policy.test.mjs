@@ -25,7 +25,10 @@ test('defines PatentItem, SoftwareItem, and bilingual i18n labels', () => {
     'patentee',
     'registrationNumber',
     'viewRecord',
+    'coreOutputsTab',
     'papersTab',
+    'coauthoredTab',
+    'coauthoredNotice',
     'patentsTab',
     'softwareTab',
   ]) {
@@ -53,18 +56,22 @@ test('renders #patents and #software sections below papers in PublicationsList w
   );
 });
 
-test('supports Option 1b segmented section tabs in PublicationsList and software count in TOML', () => {
+test('supports Option 1b segmented section tabs with Core Outputs and Co-authored in PublicationsList', () => {
   const pageTypes = read('src/types/page.ts');
   const list = read('src/components/publications/PublicationsList.tsx');
 
   assert.match(pageTypes, /count\?:\s*number/);
-  assert.match(list, /useState<'all'\s*\|\s*'papers'\s*\|\s*'patents'\s*\|\s*'software'>\('all'\)/);
-  assert.match(list, /activeSection === 'all' \|\| activeSection === 'papers'/);
+  assert.match(pageTypes, /coauthored_source\?:\s*string/);
+  assert.match(list, /useState<'all'\s*\|\s*'papers'\s*\|\s*'coauthored'\s*\|\s*'patents'\s*\|\s*'software'>\('all'\)/);
+  assert.match(list, /messages\.publications\.coreOutputsTab/);
+  assert.match(list, /messages\.publications\.coauthoredTab/);
+  assert.match(list, /activeSection === 'all' \|\| activeSection === 'papers' \|\| activeSection === 'coauthored'/);
   assert.match(list, /activeSection === 'all' \|\| activeSection === 'patents'/);
   assert.match(list, /activeSection === 'all' \|\| activeSection === 'software'/);
 
   for (const file of ['content/publications.toml', 'content_zh/publications.toml']) {
     const data = parse(read(file));
+    assert.equal(data.coauthored_source, 'coauthored.bib', `${file} should declare coauthored_source = "coauthored.bib"`);
     const sw = data.software?.find((item) => item.id === 'software-copyrights-5');
     assert.equal(sw?.count, 5, `${file} software-copyrights-5 should declare count = 5`);
   }
