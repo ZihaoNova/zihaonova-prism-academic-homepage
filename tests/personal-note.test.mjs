@@ -107,3 +107,24 @@ test('PersonalNotePopover implements accessible upward popover, constellation SV
   assert.match(profile, /import PersonalNotePopover from ['"]@\/components\/home\/PersonalNotePopover['"]/);
   assert.match(profile, /\{personalNote && <PersonalNotePopover personalNote=\{personalNote\} \/>\}/);
 });
+
+test('PersonalNotePopover renders monochrome SVG glyph for default symbol to prevent color emoji fallback', () => {
+  const popover = read('src/components/home/PersonalNotePopover.tsx');
+  assert.match(popover, /SymbolMark/);
+  assert.match(popover, /['"]\\u2651['"]|['"]♑['"]/);
+  assert.match(popover, /<svg[\s\S]*?stroke="currentColor"[\s\S]*?<path/);
+});
+
+test('PersonalNotePopover meets light-mode contrast, focus-visible ring, and close button target size', () => {
+  const popover = read('src/components/home/PersonalNotePopover.tsx');
+
+  // Closed trigger pill uses neutral-600 (not neutral-500) on light surface
+  assert.match(popover, /text-neutral-600 dark:text-slate-300 hover:text-primary/);
+  // Close button uses neutral-600, >=24px target (p-1.5 -m-1.5 around h-3.5 w-3.5), and focus-visible ring
+  assert.match(
+    popover,
+    /aria-label=\{messages\.projects\.close\}[\s\S]*?p-1\.5 -m-1\.5[\s\S]*?text-neutral-600 dark:text-slate-300[\s\S]*?focus-visible:ring-2/,
+  );
+  // First tag uses darker accent in light mode for readable contrast
+  assert.match(popover, /text-accent-dark dark:text-accent/);
+});

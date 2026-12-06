@@ -22,6 +22,32 @@ const CONSTELLATION_STARS = [
   { cx: 56, cy: 21, r: 1.4, opacity: 0.7 },
 ];
 
+function SymbolMark({ symbol, className }: { symbol: string; className?: string }) {
+  if (symbol === '\u2651') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className || 'h-3.5 w-3.5 text-accent shrink-0'}
+        aria-hidden="true"
+      >
+        <path d="M4 7.5 L6 7.5 L9.2 15.5 L12.4 7.5 C13.3 6.2 15.2 6.8 15.2 9.2 L15.2 16.2 C15.2 18.4 13.6 19.8 11.8 19.8" />
+        <circle cx="17.6" cy="15.8" r="2.4" />
+      </svg>
+    );
+  }
+
+  return (
+    <span className="text-accent leading-none shrink-0" aria-hidden="true">
+      {symbol}
+    </span>
+  );
+}
+
 export default function PersonalNotePopover({ personalNote }: PersonalNotePopoverProps) {
   const messages = useMessages();
   const prefersReducedMotion = useReducedMotion();
@@ -66,12 +92,10 @@ export default function PersonalNotePopover({ personalNote }: PersonalNotePopove
         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
           isOpen
             ? 'bg-white dark:bg-slate-900 border-accent/60 text-primary shadow-sm'
-            : 'bg-neutral-100/80 dark:bg-neutral-800/80 border-neutral-200/80 dark:border-slate-700/70 text-neutral-500 dark:text-slate-400 hover:text-primary hover:border-accent/50'
+            : 'bg-neutral-100/80 dark:bg-neutral-800/80 border-neutral-200/80 dark:border-slate-700/70 text-neutral-600 dark:text-slate-300 hover:text-primary hover:border-accent/50'
         }`}
       >
-        <span className="text-accent leading-none" aria-hidden="true">
-          {personalNote.symbol}
-        </span>
+        <SymbolMark symbol={personalNote.symbol} className="h-3.5 w-3.5 text-accent shrink-0" />
         <span>{personalNote.trigger_label}</span>
       </button>
 
@@ -90,9 +114,7 @@ export default function PersonalNotePopover({ personalNote }: PersonalNotePopove
             <div className="relative rounded-xl border border-accent/35 dark:border-accent/40 bg-white dark:bg-slate-900 p-4 shadow-xl text-left space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-accent text-sm leading-none shrink-0" aria-hidden="true">
-                    {personalNote.symbol}
-                  </span>
+                  <SymbolMark symbol={personalNote.symbol} className="h-4 w-4 text-accent shrink-0" />
                   <span className="text-xs font-semibold tracking-wide text-primary truncate">
                     {personalNote.badge}
                   </span>
@@ -104,7 +126,7 @@ export default function PersonalNotePopover({ personalNote }: PersonalNotePopove
                     triggerRef.current?.focus();
                   }}
                   aria-label={messages.projects.close}
-                  className="p-1 -m-1 rounded-md text-neutral-400 dark:text-slate-400 hover:text-primary hover:bg-neutral-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                  className="p-1.5 -m-1.5 rounded-md text-neutral-600 dark:text-slate-300 hover:text-primary hover:bg-neutral-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors cursor-pointer shrink-0"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -143,7 +165,7 @@ export default function PersonalNotePopover({ personalNote }: PersonalNotePopove
                       key={tag}
                       className={
                         index === 0
-                          ? 'px-2 py-0.5 rounded-full text-xs bg-accent/12 text-accent font-medium'
+                          ? 'px-2 py-0.5 rounded-full text-xs bg-accent/12 text-accent-dark dark:text-accent font-medium'
                           : 'px-2 py-0.5 rounded-full text-xs border border-neutral-200 dark:border-slate-700 text-neutral-600 dark:text-slate-300'
                       }
                     >
