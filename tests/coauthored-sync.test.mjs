@@ -157,19 +157,19 @@ test('buildCoauthoredEntries and formatBibTeXDocument produce valid parseable Bi
   assert.equal(parsed[1].entryTags.abstract, 'Bamboo study.');
 });
 
-test('content/coauthored.bib contains 44 verified peer-reviewed co-authored entries with zero overlap and zero preprints', () => {
+test('content/coauthored.bib contains verified peer-reviewed co-authored entries with zero overlap and zero preprints', () => {
   const coreBib = read('content/publications.bib');
   const coBib = read('content/coauthored.bib');
 
   const coreParsed = bibtexParse.toJSON(coreBib);
   const coParsed = bibtexParse.toJSON(coBib);
 
-  assert.equal(coParsed.length, 44);
+  assert.ok(coParsed.length >= 44, `Expected at least 44 co-authored entries, got ${coParsed.length}`);
 
   const coreDois = new Set(coreParsed.map((e) => normalizeDoi(e.entryTags.doi)));
   const coDois = coParsed.map((e) => normalizeDoi(e.entryTags.doi));
 
-  assert.equal(new Set(coDois).size, 44, 'Every co-authored entry must have a unique DOI');
+  assert.equal(new Set(coDois).size, coParsed.length, 'Every co-authored entry must have a unique DOI');
   for (const doi of coDois) {
     assert.ok(doi, 'Every co-authored entry must have a DOI');
     assert.equal(isPreprintDoi(doi), false, `Must not include preprint DOI: ${doi}`);

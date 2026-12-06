@@ -134,3 +134,15 @@ test('grants only the required Pages permissions without overrides', () => {
 test('does not use npm installation, scripts, or caching', () => {
   assert.doesNotMatch(workflow, /\bnpm\s+(?:install|run)\b|cache:\s*npm\b/);
 });
+
+test('schedules periodic ORCID sync and allows manual sync_orcid dispatch without syncing on normal pushes', () => {
+  assert.match(workflow, /^  schedule:\s*\n    - cron: '[^']+'/m);
+  assert.match(workflow, /workflow_dispatch:\s*\n    inputs:\s*\n      sync_orcid:/m);
+  const syncStep = steps.find((step) => /run: pnpm run sync:all\s*$/m.test(step)) ?? '';
+  assert.ok(syncStep, 'Missing sync:all step');
+  assert.match(syncStep, /if: \$\{\{ github\.event_name == 'schedule' \|\| \(github\.event_name == 'workflow_dispatch' && inputs\.sync_orcid\) \}\}/);
+  const installIdx = workflow.indexOf('run: pnpm install --frozen-lockfile');
+  const syncIdx = workflow.indexOf('run: pnpm run sync:all');
+  const testIdx = workflow.indexOf('run: pnpm run test:node');
+  assert.ok(installIdx < syncIdx && syncIdx < testIdx, 'sync:all must run after install and before test:node');
+});

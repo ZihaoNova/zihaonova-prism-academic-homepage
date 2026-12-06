@@ -113,8 +113,14 @@ test('Profile tooltips avoid left overflow and 1st-author metric & ORCID review 
   assert.equal(aboutZh.profile.metrics[1].value, '23');
   assert.match(read('content/bio.md'), /\*\*1,243\*\*[\s\S]*\*\*23\*\* \(Google Scholar\)/);
   assert.match(read('content_zh/bio.md'), /\*\*1,243次\*\*[\s\S]*\*\*23\*\* \(Google Scholar\)/);
-  assert.equal(servicesEn.review_service.verify_label, 'ORCID Record (25 / 10)');
-  assert.equal(servicesZh.review_service.verify_label, 'ORCID 审稿记录 (25 篇 / 10 刊)');
-  assert.equal(servicesEn.review_service.journals.length, 10);
-  assert.equal(servicesZh.review_service.journals.length, 10);
+  const enLabelMatch = String(servicesEn.review_service.verify_label || '').match(/^ORCID Record \((\d+) \/ (\d+)\)$/);
+  const zhLabelMatch = String(servicesZh.review_service.verify_label || '').match(/^ORCID 审稿记录 \((\d+) 篇 \/ (\d+) 刊\)$/);
+  assert.ok(enLabelMatch, `Unexpected EN ORCID verify_label: ${servicesEn.review_service.verify_label}`);
+  assert.ok(zhLabelMatch, `Unexpected ZH ORCID verify_label: ${servicesZh.review_service.verify_label}`);
+  assert.ok(Number(enLabelMatch[1]) >= 25, 'Expected at least 25 verified reviews in EN services');
+  assert.ok(Number(zhLabelMatch[1]) >= 25, 'Expected at least 25 verified reviews in ZH services');
+  assert.equal(Number(enLabelMatch[2]), servicesEn.review_service.journals.length);
+  assert.equal(Number(zhLabelMatch[2]), servicesZh.review_service.journals.length);
+  assert.ok(servicesEn.review_service.journals.length >= 10);
+  assert.ok(servicesZh.review_service.journals.length >= 10);
 });

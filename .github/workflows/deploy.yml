@@ -5,6 +5,16 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      sync_orcid:
+        description: Sync ORCID & OpenAlex data before building
+        required: false
+        type: boolean
+        default: true
+  schedule:
+    # Runs monthly on the 1st at 02:00 UTC (10:00 Beijing time).
+    # For every 6 months instead, use: '0 2 1 1,7 *'
+    - cron: '0 2 1 * *'
 
 concurrency:
   group: pages
@@ -38,6 +48,10 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Sync ORCID & OpenAlex data
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_orcid) }}
+        run: pnpm run sync:all
 
       - name: Test Node policies
         run: pnpm run test:node
