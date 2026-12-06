@@ -14,7 +14,7 @@
 ## 2. Goals, Non-goals & Anti-goals
 
 - **Goals:**
-  - **Deterministic spacing across locales:** Share a single CSS Grid cell (`grid-cols-1` / `col-start-1 row-start-1`) with `Research Interests` so the top gap below `Scholar Metrics` stays fixed at `mb-3.5` (`14px`) in both English and Chinese, and `Research Interests` fades out completely (`opacity-0`) with zero corner bleed underneath.
+  - **Deterministic zero-reflow height across locales:** Keep `Research Interests` in normal document flow and overlay `PersonalNote` with `absolute inset-0` so clicking `Off the Record` causes `0px` height change (zero browser scroll-anchoring jump) while locking the top gap below `Scholar Metrics` at `mb-3.5` (`14px`) in both English and Chinese.
   - **Refined observatory aesthetic:** Match PRISM's `rounded-lg` slate/ivory card geometry, soft warm-gold (`accent`) inner highlight, monochrome `SymbolMark` SVG, and astronomical Capricornus chart (ecliptic dashed arc, field stars, and 4-point anchor star glints).
   - **Meaningful, non-redundant copy:** Omit repetitive/academic tag pills; pair a concise personal quote with a single hairline-separated persona footnote explaining the Capricorn × INFJ duality.
   - Clean desktop, mobile, and print ergonomics (click-to-toggle, click-outside and `Escape` to close; in `@media print`, `Research Interests` remains visible and the easter egg hides).
@@ -42,5 +42,5 @@
    - **EN (`content/about.toml`):**
      - `trigger_label = "Off the Record"`
      - `badge = "Capricorn · INFJ"`
-     - `quote = "Drawn to slow variables and long horizons—in forest rings as in life. Quiet at first, always open to sincere conversation."`
-     - `footnote = "Capricornian discipline · INFJ quiet empathy"`
+     - `quote = "Drawn to slow variables and long horizons—in forest rings as in life. Quiet at first, open to sincere dialogue."`
+     - `footnote = "Capricornian order · INFJ warmth"`

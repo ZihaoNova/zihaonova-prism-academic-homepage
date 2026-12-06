@@ -66,8 +66,8 @@ test('bilingual about.toml files define concise persona footnote and omit redund
     trigger_label: 'Off the Record',
     badge: 'Capricorn · INFJ',
     quote:
-      'Drawn to slow variables and long horizons—in forest rings as in life. Quiet at first, always open to sincere conversation.',
-    footnote: 'Capricornian discipline · INFJ quiet empathy',
+      'Drawn to slow variables and long horizons—in forest rings as in life. Quiet at first, open to sincere dialogue.',
+    footnote: 'Capricornian order · INFJ warmth',
   });
 
   assert.deepEqual(normalizePersonalNote(aboutZh.profile?.personal_note), {
@@ -94,13 +94,14 @@ test('homepage data layer defines ProfilePersonalNote and threads personalNote t
   assert.match(homeClient, /personalNote=\{data\.personalNote\}/);
 });
 
-test('PersonalNotePopover uses shared grid slot over Research Interests, star-chart SVG, dismissal handlers, and print preservation', () => {
+test('PersonalNotePopover locks Research Interests height via absolute inset-0 overlay to prevent layout shift', () => {
   const popover = read('src/components/home/PersonalNotePopover.tsx');
   const profile = read('src/components/home/Profile.tsx');
 
-  // Shared single-cell CSS Grid overlay prevents top-gap drift and underlying card bleed
-  assert.match(popover, /grid grid-cols-1/);
-  assert.match(popover, /col-start-1 row-start-1/);
+  // Absolute inset-0 over in-flow Research Interests guarantees 0px height change (zero scroll-anchoring jump)
+  assert.match(popover, /className="relative"/);
+  assert.match(popover, /absolute inset-0 z-10 flex print:hidden/);
+  assert.doesNotMatch(popover, /col-start-1 row-start-1/);
   assert.doesNotMatch(popover, /bottom-full/);
 
   // Underlying Research Interests stays visible in print even if popover was open

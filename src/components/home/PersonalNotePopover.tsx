@@ -94,11 +94,11 @@ export default function PersonalNotePopover({ personalNote, children }: Personal
 
   return (
     <div ref={containerRef} className="mb-6">
-      <div className="grid grid-cols-1">
+      <div className="relative">
         {children && (
           <div
             aria-hidden={isOpen || undefined}
-            className={`col-start-1 row-start-1 transition-all duration-200 print:!opacity-100 print:!scale-100 ${
+            className={`transition-all duration-200 print:!opacity-100 print:!scale-100 ${
               isOpen ? 'opacity-0 scale-[0.98] pointer-events-none select-none' : 'opacity-100 scale-100'
             }`}
           >
@@ -112,13 +112,13 @@ export default function PersonalNotePopover({ personalNote, children }: Personal
               id={popoverId}
               role="region"
               aria-label={personalNote.badge}
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985, y: 4 }}
-              animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985, y: 3 }}
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985 }}
+              animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985 }}
               transition={{ duration: prefersReducedMotion ? 0.1 : 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="col-start-1 row-start-1 z-10 flex print:hidden"
+              className={children ? 'absolute inset-0 z-10 flex print:hidden' : 'relative z-10 flex print:hidden'}
             >
-              <div className="w-full h-full rounded-lg p-4 flex flex-col justify-between gap-2.5 text-left bg-gradient-to-b from-white via-slate-50/95 to-slate-100/90 dark:from-slate-800 dark:via-slate-800/95 dark:to-slate-900/95 border border-accent/30 dark:border-accent/25 shadow-sm dark:shadow-lg ring-1 ring-inset ring-accent/10">
+              <div className="w-full h-full rounded-lg px-4 py-3.5 flex flex-col justify-between text-left bg-gradient-to-b from-white via-slate-50/95 to-slate-100/90 dark:from-slate-800 dark:via-slate-800/95 dark:to-slate-900/95 border border-accent/30 dark:border-accent/25 shadow-sm dark:shadow-lg ring-1 ring-inset ring-accent/10">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-accent/12 text-accent-dark dark:text-accent shrink-0">
@@ -141,7 +141,7 @@ export default function PersonalNotePopover({ personalNote, children }: Personal
                   </button>
                 </div>
 
-                <svg viewBox="0 0 220 52" className="w-full h-11 text-accent select-none" aria-hidden="true">
+                <svg viewBox="0 0 220 52" className="w-full h-9 text-accent select-none shrink-0" aria-hidden="true">
                   <ellipse cx="110" cy="26" rx="76" ry="20" fill="currentColor" fillOpacity="0.05" />
                   <path
                     d="M 16 39 Q 110 13 204 33"
@@ -202,12 +202,12 @@ export default function PersonalNotePopover({ personalNote, children }: Personal
                   />
                 </svg>
 
-                <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                <p className="text-xs leading-normal text-slate-700 dark:text-slate-200">
                   {personalNote.quote}
                 </p>
 
                 {footnoteParts.length > 0 && (
-                  <div className="pt-2 border-t border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <div className="pt-1.5 border-t border-slate-200/80 dark:border-slate-700/60 text-xs leading-tight text-slate-600 dark:text-slate-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                     {footnoteParts.map((part, index) => (
                       <span key={`${part}-${index}`} className="inline-flex items-center gap-1.5">
                         {index > 0 && (
